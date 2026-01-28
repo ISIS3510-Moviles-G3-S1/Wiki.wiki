@@ -7,6 +7,18 @@ After discussing the problems in the padlet and giving somo ideas of our own, we
 * Campus interactive map application
 
 # 2. Individual Interviews
+Each one of the team members 
+<html>
+<body>
+<!--StartFragment-->
+Member | Problem | Interview Structure | Interview Audio | Interview Situations
+-- | -- | -- | -- | --
+Felipe Mesa| Food waste in Bogota | Structure | Audio | Situations
+Joseph Linares | Los Andes parking app |  Structure | Audio | Situations
+Isabella Caputi | Clothes in Universidad de los Andes |  Structure | Audio | Situations
+Mariana Pineda | Clothes in Universidad de los Andes |  Structure | Audio | Situations
+Giuliana Volpi | Campus interactive map application |  Structure | Audio | Situations
+Sofia Vasquez | Campus interactive map application |  Structure | [Audio](https://drive.google.com/drive/folders/1wIiRuwvogLhhA08j6bfdNbXJz-7Ddlmn)| Situations
 
 # 3. Interviews Summary
 
