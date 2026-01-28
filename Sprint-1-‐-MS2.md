@@ -7,7 +7,7 @@ After discussing the problems in the padlet and giving somo ideas of our own, we
 * Campus interactive map application
 
 # 2. Individual Interviews
-Each one of the team members 
+After each one of the team members performed and analyzed their interview, we had the following results:
 
 Member | Problem | Interview Structure | Interview Audio | Interview Situations
 -- | -- | -- | -- | --
