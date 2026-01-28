@@ -1,5 +1,5 @@
 # 1. Problems Selected
-After discussing the problems in the padlet and giving somo ideas of our own, we decided on the following 4 problems:
+After discussing the problems in the padlet and giving some ideas of our own, we decided on the following 4 problems:
 
 * Clothes in Universidad de los Andes
 * Los Andes parking app
