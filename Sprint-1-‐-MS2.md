@@ -8,9 +8,7 @@ After discussing the problems in the padlet and giving somo ideas of our own, we
 
 # 2. Individual Interviews
 Each one of the team members 
-<html>
-<body>
-<!--StartFragment-->
+
 Member | Problem | Interview Structure | Interview Audio | Interview Situations
 -- | -- | -- | -- | --
 Felipe Mesa| Food waste in Bogota | Structure | Audio | Situations
