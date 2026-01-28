@@ -1,1 +1,1 @@
-- [Sprint 1](#sprint-1---ms2)
+- [Micro Sprint 2](#sprint-1---ms2)
