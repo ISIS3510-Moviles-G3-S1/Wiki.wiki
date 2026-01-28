@@ -16,7 +16,7 @@ Joseph Linares | Los Andes parking app |  Template| Audio | Situations
 Isabella Caputi | Clothes in Universidad de los Andes |  Template| Audio | Situations
 Mariana Pineda | Clothes in Universidad de los Andes |  Template| Audio | Situations
 Giuliana Volpi | Campus interactive map application |  Template | Audio | Situations
-Sofia Vasquez | Campus interactive map application |  [Template](https://github.com/ISIS3510-Moviles-G3/Wiki/blob/main/Sprint%201/MS2/Interviews%20Templates/SofiaVasquez-Interview-Template.pdf)| [Audio](https://drive.google.com/file/d/1zunGpKZWNJUhEG-ANOcTISL4AHXDyuKI/view?usp=sharing)| Situations
+Sofia Vasquez | Campus interactive map application |  [Template](https://github.com/ISIS3510-Moviles-G3/Wiki/blob/main/Sprint%201/MS2/Interviews%20Templates/SofiaVasquez-Interview-Template.pdf)| [Audio](https://drive.google.com/file/d/1zunGpKZWNJUhEG-ANOcTISL4AHXDyuKI/view?usp=sharing)| [Situations](https://github.com/ISIS3510-Moviles-G3/Wiki/blob/main/Sprint%201/MS2/Interviews%20Situations/Sofia%20Vasquez%20Situations.pdf)
 
 # 3. Interviews Summary
 
