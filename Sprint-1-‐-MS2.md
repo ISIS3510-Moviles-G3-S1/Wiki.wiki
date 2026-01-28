@@ -16,7 +16,7 @@ Joseph Linares | Los Andes parking app |  Structure | Audio | Situations
 Isabella Caputi | Clothes in Universidad de los Andes |  Structure | Audio | Situations
 Mariana Pineda | Clothes in Universidad de los Andes |  Structure | Audio | Situations
 Giuliana Volpi | Campus interactive map application |  Structure | Audio | Situations
-Sofia Vasquez | Campus interactive map application |  Structure | [Audio](https://drive.google.com/drive/folders/1wIiRuwvogLhhA08j6bfdNbXJz-7Ddlmn)| Situations
+Sofia Vasquez | Campus interactive map application |  Structure | [Audio](https://drive.google.com/file/d/1zunGpKZWNJUhEG-ANOcTISL4AHXDyuKI/view?usp=sharing)| Situations
 
 # 3. Interviews Summary
 
