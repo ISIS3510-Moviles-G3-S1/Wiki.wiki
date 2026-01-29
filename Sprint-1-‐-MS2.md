@@ -27,7 +27,7 @@ Joseph Linares | Los Andes parking app | Audio
 Isabella Caputi | Clothes in Universidad de los Andes| Audio 
 Mariana Pineda | Clothes in Universidad de los Andes| Audio 
 Giuliana Volpi | Campus interactive map application | Audio 
-Sofia Vasquez | Campus interactive map application | Audio 
+Sofia Vasquez | Campus interactive map application | [Audio](https://drive.google.com/file/d/1I6jQ5iWbIsbpwt5L6drKakBmK9wbSHCM/view?usp=sharing)
 
 # 4. Campus interactive map application - Journey Map
 This section presents a journey map developed for the campus interactive map application problem space. The journey map illustrates a representative user’s experience throughout a specific navigation process, capturing actions, emotions, pain points, and opportunities for improvement. This visualization helps us understand the user journey in context and identify critical moments where design interventions could improve the overall experience.
