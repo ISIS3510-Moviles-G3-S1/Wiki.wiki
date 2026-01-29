@@ -32,6 +32,8 @@ Sofia Vasquez | Campus interactive map application | [Audio](https://drive.googl
 # 4. Campus interactive map application - Journey Map
 This section presents a journey map developed for the campus interactive map application problem space. The journey map illustrates a representative user’s experience throughout a specific navigation process, capturing actions, emotions, pain points, and opportunities for improvement. This visualization helps us understand the user journey in context and identify critical moments where design interventions could improve the overall experience.
 
+<img width="1980" height="1172" alt="image" src="https://github.com/user-attachments/assets/f73ffe0e-f82c-4e67-ad2c-5578d5f73aeb" />
+[Canva](https://www.canva.com/design/DAG_thZd828/gCJGgfOo9rhtV1aB1z8img/edit?utm_content=DAG_thZd828&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 
 # 5. Clothes in Universidad de los Andes - Journey Map
 In this section, we present a journey map related to the “Clothes in Universidad de los Andes” problem space. The journey map describes a representative user’s process and experience within this context, highlighting key activities, emotional responses, challenges, and unmet needs. This analysis supports a deeper understanding of the problem and helps identify potential opportunities for improvement from a user-centered perspective.
