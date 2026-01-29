@@ -7,7 +7,7 @@ After discussing the problems in the padlet and giving some ideas of our own, we
 * Campus interactive map application
 
 # 2. Individual Interviews
-After each one of the team members performed and analyzed their interview, we had the following results:
+As part of the research process, each team member conducted and analyzed an individual interview related to a specific problem. These interviews allowed us to collect qualitative insights directly from users, helping us understand their behaviors, experiences, and challenges in different contexts. The results are the following:
 
 Member | Problem | Interview Structure | Interview Audio | Interview Situations
 -- | -- | -- | -- | --
@@ -19,10 +19,23 @@ Giuliana Volpi | Campus interactive map application |  [Template](https://github
 Sofia Vasquez | Campus interactive map application |  [Template](https://github.com/ISIS3510-Moviles-G3/Wiki/blob/main/Sprint%201/MS2/Interviews%20Templates/SofiaVasquez-Interview-Template.pdf)| [Audio](https://drive.google.com/file/d/1zunGpKZWNJUhEG-ANOcTISL4AHXDyuKI/view?usp=sharing)| [Situations](https://github.com/ISIS3510-Moviles-G3/Wiki/blob/main/Sprint%201/MS2/Interviews%20Situations/Sofia%20Vasquez%20Situations.pdf)
 
 # 3. Interviews Summary
+After completing the individual interviews, we synthesized the most relevant from each interview: 
+Member | Problem | Summary 
+-- | -- | -- 
+Felipe Mesa| Food waste in Bogota | Audio 
+Joseph Linares | Los Andes parking app | Audio 
+Isabella Caputi | Clothes in Universidad de los Andes| Audio 
+Mariana Pineda | Clothes in Universidad de los Andes| Audio 
+Giuliana Volpi | Campus interactive map application | Audio 
+Sofia Vasquez | Campus interactive map application | Audio 
 
 # 4. Campus interactive map application - Journey Map
+This section presents a journey map developed for the campus interactive map application problem space. The journey map illustrates a representative user’s experience throughout a specific navigation process, capturing actions, emotions, pain points, and opportunities for improvement. This visualization helps us understand the user journey in context and identify critical moments where design interventions could improve the overall experience.
+
 
 # 5. Clothes in Universidad de los Andes - Journey Map
+In this section, we present a journey map related to the “Clothes in Universidad de los Andes” problem space. The journey map describes a representative user’s process and experience within this context, highlighting key activities, emotional responses, challenges, and unmet needs. This analysis supports a deeper understanding of the problem and helps identify potential opportunities for improvement from a user-centered perspective.
+
 
 # 6. Clothes in Universidad de los Andes - Brainstorming
 
