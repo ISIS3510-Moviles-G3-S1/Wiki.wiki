@@ -60,10 +60,6 @@ The sticky notes were grouped by similarity (communication, trust, navigation, p
 Solution Consolidation
 From each cluster, we defined concrete and feasible solutions that could be integrated into the application, ensuring alignment with the users’ expectations and behaviors identified in the interviews.
 ## 6.1 Clothes in Universidad de los Andes
-
-## 6.2 Campus Map
-
-# 7. Clothes in Universidad de los Andes - Prototype
 Based on the brainstorming, the following solutions were derived for UniMarket:
 
 User Communication & Trust
@@ -90,3 +86,23 @@ Support & Sustainability
 - Option to upload or take photos of clothes directly in the app.
 
 These solutions address the main issues identified in the journey maps, such as lack of trust, inefficient communication, and difficulty finding suitable items.
+
+## 6.2 Campus Map
+For the Campus Map problem, the brainstorming led to the following solutions:
+
+Navigation & Orientation
+- Indoor building navigation.
+- Fastest/shortest path to a specific classroom.
+-Campus facility finder (bathrooms, offices, services).
+
+Integration with Academic Life
+- Schedule-integrated map system to guide students to their next class.
+- Digital help request feature for students who are lost.
+
+AI & Visual Support
+- Photo-based building recognition.
+- Smart guidance based on user location and schedule.
+
+These solutions directly respond to the frustrations identified in interviews, especially among new students, such as getting lost, wasting time between classes, and not knowing where to ask for help.
+
+# 7. Clothes in Universidad de los Andes - Prototype
