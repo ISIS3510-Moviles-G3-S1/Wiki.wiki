@@ -26,7 +26,7 @@ Felipe Mesa| Food waste in Bogota | Audio
 Joseph Linares | Los Andes parking app | Audio 
 Isabella Caputi | Clothes in Universidad de los Andes| Audio 
 Mariana Pineda | Clothes in Universidad de los Andes| Audio 
-Giuliana Volpi | Campus interactive map application | [Audio] (https://drive.google.com/drive/folders/1wIiRuwvogLhhA08j6bfdNbXJz-7Ddlmn)
+Giuliana Volpi | Campus interactive map application | [Audio](https://drive.google.com/drive/folders/1wIiRuwvogLhhA08j6bfdNbXJz-7Ddlmn)
 Sofia Vasquez | Campus interactive map application | [Audio](https://drive.google.com/file/d/1I6jQ5iWbIsbpwt5L6drKakBmK9wbSHCM/view?usp=sharing)
 
 # 4. Campus interactive map application - Journey Map
