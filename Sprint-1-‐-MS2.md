@@ -48,18 +48,24 @@ In this section, we present a journey map related to the “Clothes in Universid
 The brainstorming process happened after analysing the user interviews, personas, and journey maps. The goal was to identify concrete digital solutions that respond to real user needs detected during the research phase.
 For each problem, the team followed the same structured procedure:
 
-Problem Framing
+_Problem Framing_
+
 Based on the interviews and journey maps, we identified key pain points such as lack of communication between users, uncertainty about product quality, difficulty navigating campus buildings, and inefficiency in finding locations or help.
 
-Individual Idea Generation
+_Individual Idea Generation_
+
 Each team member wrote ideas independently on sticky notes. The ideas focused on features, services, and technological solutions that could directly improve the user experience described in the journeys.
 
-Idea Clustering
+_Idea Clustering_
+
 The sticky notes were grouped by similarity (communication, trust, navigation, personalization, payments, AI support, etc.). This allowed us to identify recurring themes and prioritize the most relevant needs.
 
-Solution Consolidation
+_Solution Consolidation_
+
 From each cluster, we defined concrete and feasible solutions that could be integrated into the application, ensuring alignment with the users’ expectations and behaviors identified in the interviews.
 ## 6.1 Clothes in Universidad de los Andes
+![unimarket brainstorm](https://github.com/user-attachments/assets/e66e37fd-4b97-4a99-83cc-b9cab81f156b)
+
 Based on the brainstorming, the following solutions were derived for UniMarket:
 
 User Communication & Trust
@@ -88,6 +94,9 @@ Support & Sustainability
 These solutions address the main issues identified in the journey maps, such as lack of trust, inefficient communication, and difficulty finding suitable items.
 
 ## 6.2 Campus Map
+![campus brainstorm](https://github.com/user-attachments/assets/3c456b57-c4c4-4a83-ad91-7fb45208234a)
+ 
+
 For the Campus Map problem, the brainstorming led to the following solutions:
 
 Navigation & Orientation
