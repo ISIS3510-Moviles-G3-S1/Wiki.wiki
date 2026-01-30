@@ -157,7 +157,7 @@ Through this convergence process, patterns emerged showing that several high-imp
 
 Based on the results of the convergent selection process, the team selected UniMarket as the final solution to move forward. This decision was supported by multiple factors identified during brainstorming and convergence.
 
-First, UniMarket addressed a clear and recurring user need identified during interviews and journey maps: the difficulty of safely, efficiently, and confidently exchanging or acquiring clothes within the university community. Many of the most voted ideas—such as in-app chat, user profiles with ratings, AI-based clothes quality recognition, and multiple transaction methods—naturally converged into a unified platform concept.
+First, UniMarket addressed a clear and recurring user need identified during interviews and journey maps: the difficulty of safely, efficiently, and confidently exchanging or acquiring clothes within the university community. Many of the most voted ideas such as in-app chat, user profiles with ratings, AI-based clothes quality recognition, and multiple transaction methods naturally trasnformed into a unified platform concept.
 
 Second, UniMarket stood out as a solution that balanced all four convergence categories:
 
