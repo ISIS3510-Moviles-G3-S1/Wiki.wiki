@@ -24,7 +24,7 @@ Member | Problem | Summary
 -- | -- | -- 
 Felipe Mesa| Food waste in Bogota | Audio 
 Joseph Linares | Los Andes parking app | Audio 
-Isabella Caputi | Clothes in Universidad de los Andes| [Audio] (https://drive.google.com/file/d/1omtR5uPC073RzwTZu5T1PozseGFeOntP/view?usp=sharing) 
+Isabella Caputi | Clothes in Universidad de los Andes| [Audio](https://drive.google.com/file/d/1omtR5uPC073RzwTZu5T1PozseGFeOntP/view?usp=sharing) 
 Mariana Pineda | Clothes in Universidad de los Andes| Audio
 Giuliana Volpi | Campus interactive map application | [Audio](https://drive.google.com/file/d/1CF0zbiVBIHIA2W9M5gaeqyhTKhv08UuB/view)
 Sofia Vasquez | Campus interactive map application | [Audio](https://drive.google.com/file/d/1I6jQ5iWbIsbpwt5L6drKakBmK9wbSHCM/view?usp=sharing)
