@@ -41,6 +41,11 @@ This section presents a journey map developed for the campus interactive map app
 In this section, we present a journey map related to the “Clothes in Universidad de los Andes” problem space. The journey map describes a representative user’s process and experience within this context, highlighting key activities, emotional responses, challenges, and unmet needs. This analysis supports a deeper understanding of the problem and helps identify potential opportunities for improvement from a user-centered perspective.
 
 
-# 6. Clothes in Universidad de los Andes - Brainstorming
+# 6. Brainstorming
+
+## 6.0 Brainstorming Methodology
+## 6.1 Clothes in Universidad de los Andes
+
+## 6.2 Campus Map
 
 # 7. Clothes in Universidad de los Andes - Prototype
