@@ -60,6 +60,20 @@ _Idea Clustering_
 
 The sticky notes were grouped by similarity (communication, trust, navigation, personalization, payments, AI support, etc.). This allowed us to identify recurring themes and prioritize the most relevant needs.
 
+_Convergent Selection_
+
+To move from ideas to actionable solutions, the team applied a convergence process using four categories, as defined in the workshop:
+
+* The Rational Choice: ideas that were feasible and realistic given current resources.
+
+* The Most Likely to Delight: ideas expected to create strong user engagement.
+
+* The Darling: ideas the team was personally excited about.
+
+* The Long Shot: high-risk ideas with high potential impact.
+
+This categorization allowed the team to balance innovation, feasibility, and user value when selecting solutions to develop further.
+
 _Solution Consolidation_
 
 From each cluster, we defined concrete and feasible solutions that could be integrated into the application, ensuring alignment with the users’ expectations and behaviors identified in the interviews.
@@ -113,5 +127,50 @@ AI & Visual Support
 - Smart guidance based on user location and schedule.
 
 These solutions directly respond to the frustrations identified in interviews, especially among new students, such as getting lost, wasting time between classes, and not knowing where to ask for help.
+
+## 6.3 Convergent Selection
+
+After completing the divergent ideation and clustering phases, the team moved into a convergent selection process to evaluate and prioritize the generated ideas. This step aimed to narrow down the broad set of possibilities into actionable and meaningful solutions, following the convergence framework introduced during the workshop.
+
+Using the post-its generated during brainstorming, ideas were categorized into four groups:
+
+* The Rational Choice: Solutions that were technically feasible, realistic to implement, and aligned with available resources.
+
+* The Most Likely to Delight: Ideas expected to strongly engage users and significantly improve their experience.
+
+* The Darling: Concepts that the team felt personally excited about and motivated to develop.
+
+* The Long Shot: High-risk ideas with potentially high impact, but requiring more resources or advanced technology.
+
+Unimarket:
+![unimarket division](https://github.com/user-attachments/assets/c297627d-b95a-482d-a30b-1d8e5e625f93)
+
+Campus map:
+![campus division](https://github.com/user-attachments/assets/f990e42c-d129-46eb-8de1-6bbc04628f59)
+
+
+Each team member participated in a voting process, assigning votes to the ideas they considered most valuable across these categories. This allowed us to balance feasibility, innovation, and user impact. The post-its visible in the brainstorming boards reflect this process, with features distributed across the four categories, such as AI-based quality recognition, integrated communication channels, navigation support, personalization, and sustainability features.
+
+Through this convergence process, patterns emerged showing that several high-impact ideas clustered around the clothing exchange and resale problem at Universidad de los Andes, particularly those related to trust, communication, personalization, and sustainability.
+
+## 6.4 Selection of Final Solution: UniMarket
+
+Based on the results of the convergent selection process, the team selected UniMarket as the final solution to move forward. This decision was supported by multiple factors identified during brainstorming and convergence.
+
+First, UniMarket addressed a clear and recurring user need identified during interviews and journey maps: the difficulty of safely, efficiently, and confidently exchanging or acquiring clothes within the university community. Many of the most voted ideas—such as in-app chat, user profiles with ratings, AI-based clothes quality recognition, and multiple transaction methods—naturally converged into a unified platform concept.
+
+Second, UniMarket stood out as a solution that balanced all four convergence categories:
+
+* It was a Rational Choice, as it can be implemented incrementally using existing technologies.
+
+* It was Likely to Delight, offering personalization, recommendations, and social interaction.
+
+* It became the team’s Darling, due to its strong social and sustainability impact.
+
+* It incorporated elements of a Long Shot, such as AI-based validation and recommendation systems.
+
+Finally, UniMarket allows for scalability and future expansion, including sustainability initiatives like clothes waste collection points and community incentives for donations. These aspects align with both user needs and broader institutional values.
+
+For these reasons, UniMarket was selected as the final solution to be prototyped and further developed in the next stages of the project.
 
 # 7. Clothes in Universidad de los Andes - Prototype
