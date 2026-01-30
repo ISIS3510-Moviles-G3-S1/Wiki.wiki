@@ -14,7 +14,7 @@ Member | Problem | Interview Structure | Interview Audio | Interview Situations
 Felipe Mesa| Food waste in Bogota | Structure | Audio | Situations
 Joseph Linares | Los Andes parking app |  Template| Audio | Situations
 Isabella Caputi | Clothes in Universidad de los Andes |  Template| [Audio](https://drive.google.com/file/d/1jhvWdFLEP2vjya98txtS-x7FjBDDaNKq/view?usp=sharing) | Situations
-Mariana Pineda | Clothes in Universidad de los Andes |  [Template](https://github.com/ISIS3510-Moviles-G3/Wiki/blob/main/Sprint%201/MS2/Interviews%20Templates/MarianaPineda-Interview-Template.pdf)| [Audio](https://drive.google.com/drive/folders/1wIiRuwvogLhhA08j6bfdNbXJz-7Ddlmn) | [Situations](https://github.com/ISIS3510-Moviles-G3/Wiki/blob/main/Sprint%201/MS2/Interviews%20Situations/Mariana%20Pineda%20Situations.pdf)
+Mariana Pineda | Clothes in Universidad de los Andes |  [Template](https://github.com/ISIS3510-Moviles-G3/Wiki/blob/main/Sprint%201/MS2/Interviews%20Templates/MarianaPineda-Interview-Template.pdf)| [Audio](https://drive.google.com/file/d/1AaE--T9M3o8xKLnLEUzMIWT1i8Zu5m0j/view?usp=drive_link) | [Situations](https://github.com/ISIS3510-Moviles-G3/Wiki/blob/main/Sprint%201/MS2/Interviews%20Situations/Mariana%20Pineda%20Situations.pdf)
 Giuliana Volpi | Campus interactive map application |  [Template](https://github.com/ISIS3510-Moviles-G3/Wiki/blob/main/Sprint%201/MS2/Interviews%20Templates/VolpiGiuliana-Interview-Template.pdf) | [Audio](https://drive.google.com/file/d/1cbf7hMhnRVpZ-5w_mxUMUJ2XawqLeLxP/view) | [Situations](https://github.com/ISIS3510-Moviles-G3/Wiki/blob/main/Sprint%201/MS2/Interviews%20Situations/VolpiGiuliana-Situations.pdf)
 Sofia Vasquez | Campus interactive map application |  [Template](https://github.com/ISIS3510-Moviles-G3/Wiki/blob/main/Sprint%201/MS2/Interviews%20Templates/SofiaVasquez-Interview-Template.pdf)| [Audio](https://drive.google.com/file/d/1zunGpKZWNJUhEG-ANOcTISL4AHXDyuKI/view?usp=sharing)| [Situations](https://github.com/ISIS3510-Moviles-G3/Wiki/blob/main/Sprint%201/MS2/Interviews%20Situations/Sofia%20Vasquez%20Situations.pdf)
 
@@ -25,7 +25,7 @@ Member | Problem | Summary
 Felipe Mesa| Food waste in Bogota | Audio 
 Joseph Linares | Los Andes parking app | Audio 
 Isabella Caputi | Clothes in Universidad de los Andes| [Audio](https://drive.google.com/file/d/1omtR5uPC073RzwTZu5T1PozseGFeOntP/view?usp=sharing) 
-Mariana Pineda | Clothes in Universidad de los Andes| Audio
+Mariana Pineda | Clothes in Universidad de los Andes| [Audio](https://drive.google.com/file/d/1Ne01AHVtfdtknuRD7u8s9z9-0zsixrk6/view?usp=drive_link)
 Giuliana Volpi | Campus interactive map application | [Audio](https://drive.google.com/file/d/1CF0zbiVBIHIA2W9M5gaeqyhTKhv08UuB/view)
 Sofia Vasquez | Campus interactive map application | [Audio](https://drive.google.com/file/d/1I6jQ5iWbIsbpwt5L6drKakBmK9wbSHCM/view?usp=sharing)
 
@@ -39,6 +39,7 @@ This section presents a journey map developed for the campus interactive map app
 
 # 5. Clothes in Universidad de los Andes - Journey Map
 In this section, we present a journey map related to the “Clothes in Universidad de los Andes” problem space. The journey map describes a representative user’s process and experience within this context, highlighting key activities, emotional responses, challenges, and unmet needs. This analysis supports a deeper understanding of the problem and helps identify potential opportunities for improvement from a user-centered perspective.
+<img width="1266" height="682" alt="Screen Shot 2026-01-30 at 5 14 05 PM" src="https://github.com/user-attachments/assets/15cd0439-f462-41f1-a901-5348625990a4" />
 
 [Canva](https://www.canva.com/design/DAG_thZd828/gCJGgfOo9rhtV1aB1z8img/edit?utm_content=DAG_thZd828&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 
