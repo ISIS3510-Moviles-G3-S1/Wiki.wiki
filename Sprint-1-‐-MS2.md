@@ -12,7 +12,7 @@ As part of the research process, each team member conducted and analyzed an indi
 Member | Problem | Interview Structure | Interview Audio | Interview Situations
 -- | -- | -- | -- | --
 Felipe Mesa| Food waste in Bogota | Structure | Audio | Situations
-Joseph Linares | Los Andes parking app |  Template| Audio | Situations
+Joseph Linares | Los Andes parking app |  Template| [Audio](https://drive.google.com/file/d/194IhEyJaJ1K8A2RzaE6JuEJlNxfhPG1U/view?usp=drive_link) | Situations
 Isabella Caputi | Clothes in Universidad de los Andes |  [Template](https://github.com/ISIS3510-Moviles-G3/Wiki/blob/main/Sprint%201/MS2/Interviews%20Templates/IsabellaCaputi-Interview-Template.pdf)| [Audio](https://drive.google.com/file/d/1jhvWdFLEP2vjya98txtS-x7FjBDDaNKq/view?usp=sharing) | [Situations](https://github.com/ISIS3510-Moviles-G3/Wiki/blob/main/Sprint%201/MS2/Interviews%20Situations/Isabella%20Caputi%20-%20Situations.pdf)
 Mariana Pineda | Clothes in Universidad de los Andes |  [Template](https://github.com/ISIS3510-Moviles-G3/Wiki/blob/main/Sprint%201/MS2/Interviews%20Templates/MarianaPineda-Interview-Template.pdf)| [Audio](https://drive.google.com/file/d/1AaE--T9M3o8xKLnLEUzMIWT1i8Zu5m0j/view?usp=drive_link) | [Situations](https://github.com/ISIS3510-Moviles-G3/Wiki/blob/main/Sprint%201/MS2/Interviews%20Situations/Mariana%20Pineda%20Situations.pdf)
 Giuliana Volpi | Campus interactive map application |  [Template](https://github.com/ISIS3510-Moviles-G3/Wiki/blob/main/Sprint%201/MS2/Interviews%20Templates/VolpiGiuliana-Interview-Template.pdf) | [Audio](https://drive.google.com/file/d/1cbf7hMhnRVpZ-5w_mxUMUJ2XawqLeLxP/view) | [Situations](https://github.com/ISIS3510-Moviles-G3/Wiki/blob/main/Sprint%201/MS2/Interviews%20Situations/VolpiGiuliana-Situations.pdf)
@@ -23,7 +23,7 @@ After completing the individual interviews, we synthesized the most relevant fro
 Member | Problem | Summary 
 -- | -- | -- 
 Felipe Mesa| Food waste in Bogota | Audio 
-Joseph Linares | Los Andes parking app | [Audio](https://drive.google.com/file/d/194IhEyJaJ1K8A2RzaE6JuEJlNxfhPG1U/view?usp=drive_link)
+Joseph Linares | Los Andes parking app | [Audio]()
 Isabella Caputi | Clothes in Universidad de los Andes| [Audio](https://drive.google.com/file/d/1omtR5uPC073RzwTZu5T1PozseGFeOntP/view?usp=sharing) 
 Mariana Pineda | Clothes in Universidad de los Andes| [Audio](https://drive.google.com/file/d/1Ne01AHVtfdtknuRD7u8s9z9-0zsixrk6/view?usp=drive_link)
 Giuliana Volpi | Campus interactive map application | [Audio](https://drive.google.com/file/d/1CF0zbiVBIHIA2W9M5gaeqyhTKhv08UuB/view)
