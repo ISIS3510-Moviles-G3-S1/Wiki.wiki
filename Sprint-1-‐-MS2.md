@@ -11,7 +11,7 @@ As part of the research process, each team member conducted and analyzed an indi
 
 Member | Problem | Interview Structure | Interview Audio | Interview Situations
 -- | -- | -- | -- | --
-Felipe Mesa| Food waste in Bogota | [Template]() | [Audio](https://drive.google.com/file/d/1IoKgHfsf_7TWB69We1PPWF0iP_szgklG/view?usp=share_link) | [Situations]()
+Felipe Mesa| Food waste in Bogota | [Template]() | [Audio](https://drive.google.com/file/d/1R3L4Y_MpbIYpni3eHQ8V1EdDXiQb8b7f/view?usp=sharing) | [Situations]()
 Joseph Linares | Los Andes parking app | [Template](https://github.com/ISIS3510-Moviles-G3/Wiki/blob/main/Sprint%201/MS2/Interviews%20Templates/JosephLinares-Interview-Template.pdf) | [Audio](https://drive.google.com/file/d/194IhEyJaJ1K8A2RzaE6JuEJlNxfhPG1U/view?usp=drive_link) | [Situations](https://github.com/ISIS3510-Moviles-G3/Wiki/blob/main/Sprint%201/MS2/Interviews%20Situations/Joseph%20Linares%20-%20Situations.pdf)
 Isabella Caputi | Clothes in Universidad de los Andes |  [Template](https://github.com/ISIS3510-Moviles-G3/Wiki/blob/main/Sprint%201/MS2/Interviews%20Templates/IsabellaCaputi-Interview-Template.pdf)| [Audio](https://drive.google.com/file/d/1jhvWdFLEP2vjya98txtS-x7FjBDDaNKq/view?usp=sharing) | [Situations](https://github.com/ISIS3510-Moviles-G3/Wiki/blob/main/Sprint%201/MS2/Interviews%20Situations/Isabella%20Caputi%20-%20Situations.pdf)
 Mariana Pineda | Clothes in Universidad de los Andes |  [Template](https://github.com/ISIS3510-Moviles-G3/Wiki/blob/main/Sprint%201/MS2/Interviews%20Templates/MarianaPineda-Interview-Template.pdf)| [Audio](https://drive.google.com/file/d/1AaE--T9M3o8xKLnLEUzMIWT1i8Zu5m0j/view?usp=drive_link) | [Situations](https://github.com/ISIS3510-Moviles-G3/Wiki/blob/main/Sprint%201/MS2/Interviews%20Situations/Mariana%20Pineda%20Situations.pdf)
@@ -22,7 +22,7 @@ Sofia Vasquez | Campus interactive map application |  [Template](https://github.
 After completing the individual interviews, we synthesized the most relevant from each interview: 
 Member | Problem | Summary 
 -- | -- | -- 
-Felipe Mesa| Food waste in Bogota | [Audio](https://drive.google.com/file/d/1IoKgHfsf_7TWB69We1PPWF0iP_szgklG/view?usp=share_link)
+Felipe Mesa| Food waste in Bogota | [Audio](https://drive.google.com/file/d/1K6AB1iMntmjRU4c4N7zmlBBJw_6PCfyN/view?usp=sharing)
 Joseph Linares | Los Andes parking app | [Audio](https://drive.google.com/file/d/1vKsmGimWXPNmGcEgFZknPptob9O2bF5H/view?usp=drive_link)
 Isabella Caputi | Clothes in Universidad de los Andes| [Audio](https://drive.google.com/file/d/1omtR5uPC073RzwTZu5T1PozseGFeOntP/view?usp=sharing) 
 Mariana Pineda | Clothes in Universidad de los Andes| [Audio](https://drive.google.com/file/d/1Ne01AHVtfdtknuRD7u8s9z9-0zsixrk6/view?usp=drive_link)
