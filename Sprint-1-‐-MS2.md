@@ -23,7 +23,7 @@ After completing the individual interviews, we synthesized the most relevant fro
 Member | Problem | Summary 
 -- | -- | -- 
 Felipe Mesa| Food waste in Bogota | Audio 
-Joseph Linares | Los Andes parking app | [Audio](https://drive.google.com/drive/folders/1wIiRuwvogLhhA08j6bfdNbXJz-7Ddlmn)
+Joseph Linares | Los Andes parking app | [Audio](https://drive.google.com/file/d/194IhEyJaJ1K8A2RzaE6JuEJlNxfhPG1U/view?usp=drive_link)
 Isabella Caputi | Clothes in Universidad de los Andes| [Audio](https://drive.google.com/file/d/1omtR5uPC073RzwTZu5T1PozseGFeOntP/view?usp=sharing) 
 Mariana Pineda | Clothes in Universidad de los Andes| [Audio](https://drive.google.com/file/d/1Ne01AHVtfdtknuRD7u8s9z9-0zsixrk6/view?usp=drive_link)
 Giuliana Volpi | Campus interactive map application | [Audio](https://drive.google.com/file/d/1CF0zbiVBIHIA2W9M5gaeqyhTKhv08UuB/view)
