@@ -176,4 +176,7 @@ Finally, UniMarket allows for scalability and future expansion, including sustai
 For these reasons, UniMarket was selected as the final solution to be prototyped and further developed in the next stages of the project.
 
 # 7. Clothes in Universidad de los Andes - Prototype
-[Link](https://git-scuff-37939701.figma.site/)
+[![Watch the video](https://img.youtube.com/vi/nAUw1feiUe4/maxresdefault.jpg)](https://youtu.be/nAUw1feiUe4)
+
+### [Watch this video on YouTube](https://youtu.be/nAUw1feiUe4)
+[Try it out!](https://git-scuff-37939701.figma.site/)
