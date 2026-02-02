@@ -1,1 +1,5 @@
-- [Micro Sprint 2](Sprint-1-‐-MS2)
+- [Micro Sprint 2](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/wiki/Sprint-1-%E2%80%90-MS2)
+
+- [Micro Sprint 3](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/wiki/Sprint-1-%E2%80%90-MS3)
+
+
