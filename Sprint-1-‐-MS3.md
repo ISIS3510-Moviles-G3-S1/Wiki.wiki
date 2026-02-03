@@ -134,7 +134,7 @@ Additionally, UniMarket successfully balanced all four convergence categories:
 For these reasons, UniMarket was selected as the final solution to be prototyped and further developed in the next stages of the project.
 
 # Empathy Maps
-In the following table has the links for each empathy map that correspond to a different prospective user:
+The following table has the links for each empathy map that correspond to a different prospective user:
 
 Member | Empathy Map
 -- | --
