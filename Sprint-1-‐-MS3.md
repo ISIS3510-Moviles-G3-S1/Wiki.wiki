@@ -143,7 +143,7 @@ Joseph Linares | Empathy Map
 Isabella Caputi | Empathy Map
 Mariana Pineda | Empathy Map
 Giuliana Volpi | Empathy Map
-Sofia Vasquez | Empathy Map
+Sofia Vasquez | [text](url)
 
 # Personas
 
