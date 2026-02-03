@@ -143,7 +143,7 @@ Joseph Linares | Empathy Map
 Isabella Caputi | Empathy Map
 Mariana Pineda | Empathy Map
 Giuliana Volpi | Empathy Map
-Sofia Vasquez | [text](url)
+Sofia Vasquez | [Empathy Map](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Sofia%20Vasquez%20-%20Empathy%20Map.png)
 
 # Personas
 
