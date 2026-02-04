@@ -141,7 +141,7 @@ Member | Empathy Map
 Felipe Mesa |Empathy Map
 Joseph Linares | Empathy Map
 Isabella Caputi | [Empathy Map](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Isabella%20Caputi%20-%20Empathy%20Map.png)
-Mariana Pineda | Empathy Map
+Mariana Pineda | [Empathy Map](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Empathy%20Map%20Mariana%20Pineda.pdf)
 Giuliana Volpi | [Empathy Map](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Giuliana%20Volpi%20-%20Empathy%20Map.png)
 Sofia Vasquez | [Empathy Map](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Sofia%20Vasquez%20-%20Empathy%20Map.png)
 
