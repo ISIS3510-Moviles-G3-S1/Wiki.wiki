@@ -135,6 +135,13 @@ Giuliana Volpi | [Empathy Map](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/bl
 Sofia Vasquez | [Empathy Map](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Sofia%20Vasquez%20-%20Empathy%20Map.png)
 
 # Personas
+The following table has the links for each persona:
+
+Member | Persona Made  | Diagram
+-- | --  | --
+Felipe Mesa and Mariana Pineda| Seller  | Diagram
+Isabella Caputi and Giuliana Volpi| Buyer | Diagram
+Joseph Linares and Sofia Vasquez| Volunteer| Diagram
 
 
 # Description of Solution
