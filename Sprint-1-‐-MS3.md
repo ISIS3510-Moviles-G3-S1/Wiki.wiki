@@ -56,7 +56,9 @@ After idea generation, the smart features were grouped according to their purpos
 This organization helped clarify how each smart feature addressed a specific user pain point.
 
 _Evidence_
-<img width="3023" height="2240" alt="Brainstorming smart features" src="https://github.com/user-attachments/assets/d6ed1a14-a39e-4bd5-8b71-4df855d0509d" />
+<img alt="Brainstorming smart features"
+     src="https://github.com/user-attachments/assets/d6ed1a14-a39e-4bd5-8b71-4df855d0509d"
+     style="max-width: 100%; height: auto;" />
 
 
 # 2. Decision Process – Divergence and Convergence of Smart Features
