@@ -1,98 +1,126 @@
 # 1.Brainstorming process
 ## 1.1 Brainstorming Methodology
 
-The brainstorming process happened after analysing the user interviews and journey maps. The goal was to identify concrete digital solutions that respond to real user needs detected during the research phase.
-For each problem, the team followed the same structured procedure:
+After analyzing the interviews and journey maps for the UniMarket solution, the team conducted a brainstorming session focused specifically on identifying smart (AI-driven) features that could reduce user effort and friction when participating in sustainable clothing practices.
+
+The goal of this brainstorming was to explore how intelligent systems could support users in decision-making, reduce perceived effort, increase trust, and improve overall usability.
 
 _Problem Framing_
 
-Based on the interviews and journey maps, we identified key pain points such as lack of communication between users, uncertainty about product quality, difficulty navigating campus buildings, and inefficiency in finding locations or help.
+From the research phase, we identified that users are willing to participate in sustainable clothing exchange, but often avoid it due to:
+
+* Perceived effort (taking photos, writing descriptions, searching)
+
+* Lack of trust in second-hand items
+
+* Difficulty finding items that match their style
+
+* Low motivation to actively engage
+
+These insights guided the brainstorming toward automation, personalization, and intelligent assistance.
 
 _Individual Idea Generation_
 
-Each team member wrote ideas independently on sticky notes. The ideas focused on features, services, and technological solutions that could directly improve the user experience described in the journeys.
+Each team member independently proposed ideas using sticky notes, focusing on how AI or smart systems could simplify the user experience. The ideas emphasized reducing manual tasks, improving trust, and supporting user decisions.
+
+Key ideas generated during this phase included:
+
+* AI-based photo recognition to analyze clothing items
+
+* Automatic tagging (size, color, style, category)
+
+* See how the clothes look on you (outfit inspiration)
+
+* Smart recommendations based on user preferences and behavior using tags
+
+* Image-based search (“shop the look”)
+
+* Quality validation through image analysis
+
+* Rating and badge systems supported by AI insights (app mascot that tells you how good of a user you are)
+
+Screenshots of the brainstorming boards are included as evidence of this ideation process.
 
 _Idea Clustering_
 
-The sticky notes were grouped by similarity (communication, trust, navigation, personalization, payments, AI support, etc.). This allowed us to identify recurring themes and prioritize the most relevant needs.
+After idea generation, the smart features were grouped according to their purpose:
 
-_Convergent Selection_
+* Automation: photo analysis, automatic tags
 
-To move from ideas to actionable solutions, the team applied a convergence process using four categories, as defined in the workshop:
+* Personalization: recommendations, preference-based filtering
 
-* The Rational Choice: ideas that were feasible and realistic given current resources.
+* Trust & Validation: quality recognition, ratings, badges
 
-* The Most Likely to Delight: ideas expected to create strong user engagement.
+* Discovery: image-based search, “shop the look” functionality
 
-* The Darling: ideas the team was personally excited about.
-
-* The Long Shot: high-risk ideas with high potential impact.
-
-This categorization allowed the team to balance innovation, feasibility, and user value when selecting solutions to develop further.
-
-SMART SOLUTIONS:
+This organization helped clarify how each smart feature addressed a specific user pain point.
 
 
-# 2. Decision process
-## 2.1 Divergence and Convergence Strategy
+# 2. Decision Process – Divergence and Convergence of Smart Features
+## 2.1 Divergence Strategy
+
+During the divergent phase, all proposed smart features were considered without restriction. The team explored both simple and advanced AI solutions, including high-effort ideas (e.g., full outfit generation) and low-effort ones (e.g., auto-tagging).
 
 After completing the brainstorming process, we moved into a structured decision-making phase based on the divergence and convergence strategy taught in class.
 
 During the **divergent** phase, all generated ideas from both problem spaces were considered equally, without filtering or prioritization. This allowed the team to explore a wide range of possible solutions and avoid prematurely discarding innovative or unconventional ideas.
 
-The **convergent** phase focused on evaluating and narrowing down the ideas using the four categories introduced in the workshop:
+## 2.2 Convergence Strategy
+To converge toward feasible and valuable smart features, the team applied the four-category convergence technique taught in class:
 
-* The Rational Choice: ideas that were feasible and achievable with available resources
+_The Rational Choice:_
 
-* The Most Likely to Delight: ideas expected to strongly engage users
+* Automatic clothing tagging (size, type, color)
 
-* The Darling: ideas the team was most motivated to develop
+* Preference-based filters
 
-* The Long Shot: high-risk ideas with potentially high rewards
+* Rating and badge systems
 
+_The Most Likely to Delight:_
 
+* Smart recommendations
 
-## 2.2 Selection of Final Solution: UniMarket
+* Image-based search (“shop the look”)
 
-Based on the divergent and convergence results, the team selected UniMarket as the solution to be developed during the semester.
+_The Darling:_
 
-UniMarket addressed a clear and recurring need identified during interviews and journey maps: the difficulty of safely, efficiently, and confidently exchanging or acquiring clothes within the university community. Many of the most valued ideas—such as in-app chat, user profiles with ratings, AI-based clothes quality recognition, and flexible transaction methods—naturally converged into a single, coherent platform.
+* AI-based quality recognition and approval
 
-Additionally, UniMarket successfully balanced all four convergence categories:
+* Outfit combination suggestions
 
-* It was a Rational Choice, due to its technical feasibility
+_The Long Shot:_
 
-* It was Likely to Delight, through personalization and social interaction
+* Fully automated outfit generation
 
-* It became the team’s Darling, because of its community and sustainability impact
+* Advanced similarity search using deep image models
 
-* It incorporated Long Shot elements, such as AI-based validation and recommendations
+Each team member participated in voting across these categories. This process allowed the team to balance technical feasibility, user value, and innovation.
 
+## 2.3 Selection of Final Smart Features
+Based on the convergence results, the team selected a set of core smart features to integrate into UniMarket:
+* AI-based photo recognition for clothing analysis
 
-Each team member participated in a voting process, assigning votes to the ideas they considered most valuable across these categories. This allowed us to balance feasibility, innovation, and user impact. The post-its visible in the brainstorming boards reflect this process, with features distributed across the four categories, such as AI-based quality recognition, integrated communication channels, navigation support, personalization, and sustainability features.
+* Automatic tagging and categorization
 
-Through this convergence process, patterns emerged showing that several high-impact ideas clustered around the clothing exchange and resale problem at Universidad de los Andes, particularly those related to trust, communication, personalization, and sustainability.
+* Smart recommendations based on user preferences
 
+* Image-based similarity search
 
-## 2.2 Selection of Final Solution: UniMarket
+* Quality validation supported by AI
 
-Based on the divergent and convergence results, the team selected UniMarket as the solution to be developed during the semester.
+* Rating and badge system to increase trust
 
-UniMarket addressed a clear and recurring need identified during interviews and journey maps: the difficulty of safely, efficiently, and confidently exchanging or acquiring clothes within the university community. Many of the most valued ideas—such as in-app chat, user profiles with ratings, AI-based clothes quality recognition, and flexible transaction methods—naturally converged into a single, coherent platform.
+These features were selected because they:
 
-Additionally, UniMarket successfully balanced all four convergence categories:
+* Reduce effort for “lazy but willing” users
 
-* It was a Rational Choice, due to its technical feasibility
+* Increase trust in second-hand clothing
 
-* It was Likely to Delight, through personalization and social interaction
+* Improve discovery and personalization
 
-* It became the team’s Darling, because of its community and sustainability impact
+* Align with the technological scope of the project
 
-* It incorporated Long Shot elements, such as AI-based validation and recommendations
-
-For these reasons, UniMarket was selected as the final solution to be prototyped and further developed in the next stages of the project.
-
-# Empathy, UniMarket was selected as the final solution to be prototyped and further developed in the next stages of the project.
+By focusing on smart features, UniMarket transforms sustainability into a low-effort, intelligent, and attractive experience, encouraging participation without demanding active commitment from users.
 
 # Empathy Maps
 The following table has the links for each empathy map that correspond to a different prospective user:
