@@ -68,13 +68,6 @@ Additionally, UniMarket successfully balanced all four convergence categories:
 
 * It incorporated Long Shot elements, such as AI-based validation and recommendations
 
-For these reasons
-Unimarket:
-![unimarket division](https://github.com/user-attachments/assets/c297627d-b95a-482d-a30b-1d8e5e625f93)
-
-Campus map:
-![campus division](https://github.com/user-attachments/assets/f990e42c-d129-46eb-8de1-6bbc04628f59)
-
 
 Each team member participated in a voting process, assigning votes to the ideas they considered most valuable across these categories. This allowed us to balance feasibility, innovation, and user impact. The post-its visible in the brainstorming boards reflect this process, with features distributed across the four categories, such as AI-based quality recognition, integrated communication channels, navigation support, personalization, and sustainability features.
 
