@@ -151,4 +151,11 @@ Joseph Linares and Sofia Vasquez| Volunteer| [Diagram](https://github.com/ISIS35
 # Description of Solution
 
 
+The proposed solution is UniMarket, a university-based second-hand clothing platform that uses smart, AI-driven features to reduce the effort and friction associated with sustainable clothing practices. The solution addresses key barriers identified during research, such as perceived effort, lack of trust, low motivation, and difficulty finding items that match users’ style. UniMarket focuses on making sustainability convenient and accessible for university students.
+
+The platform integrates AI-based photo recognition to automatically analyze clothing images and generate tags such as size, color, category, and style, reducing the manual work required from users. In addition, smart recommendations and image-based similarity search help buyers easily discover relevant items based on their preferences and visual cues, improving the overall browsing and decision-making experience.
+
+To increase trust and engagement, UniMarket incorporates AI-supported quality validation along with a rating and badge system that highlights reliable users and high-quality items. By combining automation, personalization, and trust-building mechanisms, UniMarket transforms second-hand clothing exchange into a low-effort and attractive alternative to fast fashion within the university context.
+
+
 
