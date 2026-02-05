@@ -1,7 +1,7 @@
 # 1.Brainstorming process
 ## 1.1 Brainstorming Methodology
 
-After analyzing the interviews and journey maps for the UniMarket solution, the team conducted a brainstorming session focused specifically on identifying smart (AI-driven) features that could reduce user effort and friction when participating in sustainable clothing practices.
+After analyzing the interviews and journey maps for the UniMarket solution, the team conducted a brainstorming session focused specifically on identifying ****smart features**** that could reduce user effort and friction when participating in sustainable clothing practices.
 
 The goal of this brainstorming was to explore how intelligent systems could support users in decision-making, reduce perceived effort, increase trust, and improve overall usability.
 
