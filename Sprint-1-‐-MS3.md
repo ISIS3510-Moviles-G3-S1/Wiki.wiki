@@ -155,7 +155,7 @@ The proposed solution is UniMarket, a university-based second-hand clothing plat
 
 The platform integrates AI-based photo recognition to automatically analyze clothing images and generate tags such as size, color, category, and style, reducing the manual work required from users. In addition, smart recommendations and image-based similarity search help buyers easily discover relevant items based on their preferences and visual cues, improving the overall browsing and decision-making experience.
 
-To increase trust and engagement, UniMarket incorporates AI-supported quality validation along with a rating and badge system that highlights reliable users and high-quality items. By combining automation, personalization, and trust-building mechanisms, UniMarket transforms second-hand clothing exchange into a low-effort and attractive alternative to fast fashion within the university context.
+To increase motivation and trust, UniMarket introduces an interactive app mascot that provides feedback on users’ sustainable actions. The mascot evaluates behaviors such as selling, buying second-hand, or donating clothes and responds with messages, levels, and small rewards. This gamified approach encourages consistent participation, helps users feel recognized for their efforts, and makes sustainable behavior more engaging and rewarding.
 
 
 
