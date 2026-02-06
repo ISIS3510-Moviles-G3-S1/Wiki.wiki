@@ -87,6 +87,8 @@ _The Most Likely to Delight:_
 
 * Image-based search (“shop the look”)
 
+* Interactive Mascot that gives small rewards to users
+
 _The Darling:_
 
 * AI-based quality recognition and approval
