@@ -140,7 +140,7 @@ The following table has the links for each persona:
 
 Member | Persona Made  | Diagram
 -- | --  | --
-Felipe Mesa and Mariana Pineda| Seller  | Diagram
+Felipe Mesa and Mariana Pineda| Seller  | [Diagram](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Personas/Seller%20Persona.jpg)
 Isabella Caputi and Giuliana Volpi| Buyer | [Diagram](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Personas/Caputi%20Volpi%20Persona.jpeg)
 Joseph Linares and Sofia Vasquez| Volunteer| [Diagram](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Personas/Persona%20Volunteer%20-%20Joseph%20and%20Sofia.png)
 
