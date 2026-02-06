@@ -78,7 +78,8 @@ _The Rational Choice:_
 
 * Preference-based filters
 
-* Rating and badge systems
+* Interactive app mascot that provides feedback with small rewards
+
 
 _The Most Likely to Delight:_
 
