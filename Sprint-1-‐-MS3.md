@@ -108,11 +108,7 @@ Based on the convergence results, the team selected a set of core smart features
 
 * Smart recommendations based on user preferences
 
-* Image-based similarity search
-
-* Quality validation supported by AI
-
-* Rating and badge system to increase trust
+* Interactive app mascot that provides feedback with small rewards
 
 These features were selected because they:
 
