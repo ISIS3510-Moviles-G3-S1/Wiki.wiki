@@ -128,7 +128,7 @@ The following table has the links for each empathy map that correspond to a diff
 
 Member | Empathy Map
 -- | --
-Felipe Mesa |Empathy Map
+Felipe Mesa |[Empathy Map](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Empathy%20Map%20-%20Felipe%20Mesa.png)
 Joseph Linares | [Empathy Map](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Joseph%20Linares%20-%20Empathy%20Map.pdf)
 Isabella Caputi | [Empathy Map](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Isabella%20Caputi%20-%20Empathy%20Map.pdf)
 Mariana Pineda | [Empathy Map](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Empathy%20map%20Mariana%20Pineda.png)
