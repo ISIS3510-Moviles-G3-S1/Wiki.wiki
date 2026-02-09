@@ -3,7 +3,7 @@
 # Solution
 
 # Analytics Persona
-[Analytics Persona](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Personas/Data%20Persona.jpg)
+In the following link is the access of the [Analytics Persona](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Personas/Data%20Persona.jpg)
 
 # Problems-Alternative-Solutions
 | Member | Problem | Alternative| Solution|
