@@ -14,7 +14,7 @@
 | Joseph Linares | Problema | Alternativa | Solución |
 | Isabella Caputi | Problema | Alternativa | Solución |
 | Isabella Caputi | Problema | Alternativa | Solución |
-| Mariana Pineda | Seller has the desire of selling clothes but does not trust the current resale platforms because users are anonymous and exists a fear regarding scams or unsafe interactions. | Keeps clothes stores or just trows them to the trash instead of using an online platform | A university-verified clothing exchange platform, so that the users are authenticated via institutional email, with this profiles are verified and transactions are controlled by safe in-app payment systems |
+| Mariana Pineda | Seller has the desire of selling clothes but does not trust the current resale platforms because users are anonymous and exists a fear regarding scams or unsafe interactions. | Keeps clothes stored or just trows them to the trash instead of giving them a second life, allowing someone to buy it | A university-verified clothing exchange platform, so that the users are authenticated via institutional email, with this profiles are verified and transactions are controlled by safe in-app payment systems |
 | Mariana Pineda  | Problema | Alternativa | Solución |
 | Giuliana Volpi | Problema | Alternativa | Solución |
 | Giuliana Volpi | Problema | Alternativa | Solución |
