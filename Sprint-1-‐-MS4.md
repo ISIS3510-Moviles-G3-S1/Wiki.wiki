@@ -1,6 +1,10 @@
 # Problem
+University students are generally aware of the environmental impact of fast fashion and express interest in more sustainable clothing practices. However, in practice, many avoid participating in second-hand clothing exchanges due to high perceived effort, lack of trust in item quality, difficulty finding clothes that match their style, and low motivation to stay engaged. Existing second-hand solutions within university contexts are often fragmented, poorly organized, and time-consuming, leading students to default to buying new clothes despite their sustainability concerns.
 
 # Solution
+UniMarket is a university-based second-hand clothing platform designed to reduce the effort, friction, and lack of motivation associated with sustainable fashion practices among students. The solution integrates AI-based photo recognition to automatically analyze clothing images and generate tags such as size, color, category, and style, significantly reducing the manual work required to create listings. To support discovery and personalization, UniMarket includes smart recommendations based on user preferences and behavior, as well as image-based similarity search, allowing users to find items that match their style more easily.
+
+To increase trust and long-term engagement, UniMarket incorporates AI-assisted quality validation and an interactive app mascot that provides feedback, levels, and small rewards based on users’ sustainable actions, such as selling, buying second-hand, or donating clothes. By combining automation, personalization, trust-building mechanisms, and gamified motivation, UniMarket transforms sustainable clothing exchange into a low-effort, engaging, and accessible experience for university students.
 
 # Analytics Persona
 In the following link is the access of the [Analytics Persona](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Personas/Data%20Persona.jpg)
