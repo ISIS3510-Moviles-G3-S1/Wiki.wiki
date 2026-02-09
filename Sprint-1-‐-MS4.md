@@ -22,5 +22,6 @@
 | Sofia Vasquez | Problema | Alternativa | Solución |
 
 # Context Canvas 
+This is the [link](https://drive.google.com/file/d/1Mt9md8TxtQk6BjCrmTJ6ShhdokXcvr7g/view?usp=sharing) to visualize the context canvas
 
 # VD Map
