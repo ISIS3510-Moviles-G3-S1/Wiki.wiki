@@ -32,17 +32,17 @@ This is the [link](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Spri
 
 # Business Questions
 
-| Member | Type of Question| Question| 
-|----------|----------|----------|
-| Sofia Vasquez | 1 | Question| 
-| Isabella Caputi | 2 | Question| 
-| Isabella Caputi | 2 | Question| 
-| Isabella Caputi | 2 | Question| 
-| Isabella Caputi | 2 | Question| 
-| Giuliana Volpi | 3 | Question| 
-| Giuliana Volpi | 3 | Question| 
-| Giuliana Volpi | 3 | Question| 
-| Sofia Vasquez | 4 | Question| 
-| Sofia Vasquez | 5 | Question| 
+| Member | Type of Question| Question| Explanation| 
+|----------|----------|----------|----------|
+| Sofia Vasquez | 1 | Question| Explanation| 
+| Isabella Caputi | 2 | **Are there items currently available that match the user’s style preferences and size?**| This question directly supports the smart recommendation system and automatic tagging features. The answer is presented to the user through personalized content on the home or discovery screen. If relevant items are not consistently identified, it indicates a need to improve preference modeling or tagging accuracy, directly influencing the evolution of these functionalities. |
+| Isabella Caputi | 2 | **How easy is it for the user to find relevant items using smart recommendations and filters?**| This question evaluates the effectiveness of smart recommendations, automatic tagging, and categorization in supporting item discovery. The answer is reflected directly in the user interface through recommendation ranking, filters, and highlighted items. If users struggle to find relevant products, it indicates that these features require improvement or redesign, making this question directly related to updating core user-facing functionalities.| 
+| Isabella Caputi | 2 | **Are the quality indicators clear and reliable enough for the buyer to trust the condition of a listed item?**| This question focuses on the usefulness of AI-assisted quality indicators derived from image analysis and seller data. The answer determines whether these indicators effectively support buyer trust and decision-making. If users do not perceive them as reliable or understandable, the quality validation feature may need to be improved, simplified, or removed, which is a defining characteristic of Type 2 questions.| 
+| Isabella Caputi | 2 | **Has the user recently completed a sustainable action that should trigger feedback or a reward?**| This question supports the interactive mascot and reward system, which provides immediate feedback after actions such as selling, buying, or donating clothes. The usefulness of this information determines whether gamification effectively motivates continued participation or whether these features should be updated or deprecated.| 
+| Giuliana Volpi | 3 | Question| Explanation| 
+| Giuliana Volpi | 3 | Question| Explanation| 
+| Giuliana Volpi | 3 | Question| Explanation| 
+| Sofia Vasquez | 4 | Question| Explanation| 
+| Sofia Vasquez | 5 | Question| Explanation| 
 
 # VD Map
