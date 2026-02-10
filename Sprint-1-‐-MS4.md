@@ -26,7 +26,7 @@ In the following link is the access of the [Analytics Persona](https://github.co
 | Sofia Vasquez | Students who want to buy second-hand clothes often struggle to find items that match their personal style and hesitate to trust the quality of pre-owned clothing. Poor categorization, limited filters, and lack of validation make browsing frustrating and reduce confidence in purchasing second-hand items. | Many students continue buying new clothes from fast-fashion brands because it is easier, faster, and more predictable. Others browse multiple second-hand platforms or rely on personal recommendations, which is inefficient and limits their options.|A smart discovery and validation system that uses visual similarity, personalized preferences, and quality indicators to help users find relevant items and build trust. By improving discovery and confidence, the system makes second-hand clothing a more attractive and reliable alternative to buying new items.|
 
 # Context Canvas 
-This is the [link](https://drive.google.com/file/d/1Mt9md8TxtQk6BjCrmTJ6ShhdokXcvr7g/view?usp=sharing) to visualize the context canvas
+This is the [link](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/tree/main/Sprint%201/MS4) to visualize the context canvas
 
 
 # Business Questions
