@@ -27,6 +27,8 @@ In the following link is the access of the [Analytics Persona](https://github.co
 
 # Context Canvas 
 This is the [link](https://drive.google.com/file/d/1Mt9md8TxtQk6BjCrmTJ6ShhdokXcvr7g/view?usp=sharing) to visualize the context canvas
+<img width="2020" height="1332" alt="Context Canvas " src="https://github.com/user-attachments/assets/5074ce38-9807-4d92-8810-fc5602bf1843" />
+
 
 # Business Questions
 
