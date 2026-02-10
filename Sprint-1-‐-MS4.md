@@ -33,7 +33,7 @@ This is the [link](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Spri
 
 | Member | Type of Question| Question| Explanation| 
 |----------|----------|----------|----------|
-| Sofia Vasquez | 1 | Question| Explanation| 
+| Sofia Vasquez | 1 | **What is the average time (in milliseconds) it takes for the app to generate automatic tags after a user uploads a clothing photo?**| This question focuses on app telemetry and performance. Measuring the response time of the AI tagging process helps the development team detect delays or performance issues that could negatively affect user experience. The data is internal and used only by the development team.| 
 | Isabella Caputi | 2 | **Are there items currently available that match the user’s style preferences and size?**| This question directly supports the smart recommendation system and automatic tagging features. The answer is presented to the user through personalized content on the home or discovery screen. If relevant items are not consistently identified, it indicates a need to improve preference modeling or tagging accuracy, directly influencing the evolution of these functionalities. |
 | Isabella Caputi | 2 | **How easy is it for the user to find relevant items using smart recommendations and filters?**| This question evaluates the effectiveness of smart recommendations, automatic tagging, and categorization in supporting item discovery. The answer is reflected directly in the user interface through recommendation ranking, filters, and highlighted items. If users struggle to find relevant products, it indicates that these features require improvement or redesign, making this question directly related to updating core user-facing functionalities.| 
 | Isabella Caputi | 2 | **Are the quality indicators clear and reliable enough for the buyer to trust the condition of a listed item?**| This question focuses on the usefulness of AI-assisted quality indicators derived from image analysis and seller data. The answer determines whether these indicators effectively support buyer trust and decision-making. If users do not perceive them as reliable or understandable, the quality validation feature may need to be improved, simplified, or removed, which is a defining characteristic of Type 2 questions.| 
@@ -41,7 +41,7 @@ This is the [link](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Spri
 | Giuliana Volpi | 3 | Question| Explanation| 
 | Giuliana Volpi | 3 | Question| Explanation| 
 | Giuliana Volpi | 3 | Question| Explanation| 
-| Sofia Vasquez | 4 | Question| Explanation| 
-| Sofia Vasquez | 5 | Question| Explanation| 
+| Sofia Vasquez | 4 | **Which clothing categories and styles are most frequently uploaded and exchanged by users during a semester?**| This question helps the business understand how aggregated user data can create value. The information can be used to establish partnerships with sustainable brands, campus stores, or university initiatives without exposing personal user data.| 
+| Sofia Vasquez | 5 | **Do users who interact with the sustainability mascot perform more sustainable actions (uploads, purchases, or donations) than users who do not interact with it?**| This question combines feature analysis and user experience improvement. It evaluates whether the mascot effectively increases engagement and sustainable behavior, supporting decisions about keeping, improving, or removing the feature.| 
 
 # VD Map
