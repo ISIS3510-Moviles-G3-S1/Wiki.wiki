@@ -31,6 +31,7 @@ This is the [link](https://drive.google.com/file/d/1Mt9md8TxtQk6BjCrmTJ6ShhdokXc
 # Business Questions
 
 | Member | Type of Question| Question| 
+|----------|----------|----------|
 | Sofia Vasquez | 1 | Question| 
 | Isabella Caputi | 2 | Question| 
 | Isabella Caputi | 2 | Question| 
