@@ -45,3 +45,7 @@ This is the [link](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Spri
 | Sofia Vasquez | 5 | **Which smart feature (AI tagging, smart recommendations, or mascot interaction) contributes most to user retention after 30 days?**| This question combines Type 3 (Feature analysis) by evaluating which feature should be prioritized and Type 4 (Business impact) since retention directly affects growth and long-term profitability.| 
 
 # VD Map
+
+<img width="1237" height="1122" alt="image" src="https://github.com/user-attachments/assets/52f03c81-d466-45b2-88b3-a901514984d4" />
+
+Link to the VDM if the image is not that clear
