@@ -48,4 +48,4 @@ This is the [link](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Spri
 
 <img width="1237" height="1122" alt="image" src="https://github.com/user-attachments/assets/52f03c81-d466-45b2-88b3-a901514984d4" />
 
-Link to the VDM if the image is not that clear
+Link to the [VDM](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS4/VDM.drawio%20(1).png) if the image is not that clear
