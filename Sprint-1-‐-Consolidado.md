@@ -29,9 +29,24 @@ To increase trust and long-term engagement, UniMarket incorporates AI-assisted q
 # Context Canvas 
 This is the [link](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS4/Context%20Canvas%20.png) to visualize the context canvas
 
+# Personas
+
 Member | Persona Made  | Diagram
 -- | --  | --
 Felipe Mesa and Mariana Pineda| Seller  | [Diagram](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Personas/Seller%20Persona.jpg)
 Isabella Caputi and Giuliana Volpi| Buyer | [Diagram](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Personas/Caputi%20Volpi%20Persona.jpeg)
 Joseph Linares and Sofia Vasquez| Volunteer| [Diagram](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Personas/Persona%20Volunteer%20-%20Joseph%20and%20Sofia.png)
+
+# Empathy Maps
+The following table has the links for each empathy map that correspond to a different prospective user:
+
+Member | Empathy Map
+-- | --
+Felipe Mesa |[Empathy Map](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Empathy%20Map%20-%20Felipe%20Mesa.png)
+Joseph Linares | [Empathy Map](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Joseph%20Linares%20-%20Empathy%20Map.pdf)
+Isabella Caputi | [Empathy Map](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Isabella%20Caputi%20-%20Empathy%20Map.pdf)
+Mariana Pineda | [Empathy Map](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Empathy%20map%20Mariana%20Pineda.png)
+Giuliana Volpi | [Empathy Map](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Giuliana%20Volpi%20-%20Empathy%20Map.png)
+Sofia Vasquez | [Empathy Map](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Empathy%20Maps/Sofia%20Vasquez%20-%20Empathy%20Map.png)
+
 
