@@ -4,4 +4,4 @@
 
 - [Micro Sprint 4](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/wiki/Sprint-1-%E2%80%90-MS4)
 
-- [Sprint 1 consolidado](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/wiki/Sprint-1-%E2%80%90-S1_Consolidado)
+- [Sprint 1 consolidado](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/wiki/Sprint-1-%E2%80%90-Consolidado)
