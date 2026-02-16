@@ -70,6 +70,8 @@ Sofia Vasquez | [Empathy Map](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blo
 
 Link to the [VDM](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS4/VDM.drawio%20(1).png) if the image is not that clear
 
+# FS functional scenario
 
+# QS quality scenarios
 
 
