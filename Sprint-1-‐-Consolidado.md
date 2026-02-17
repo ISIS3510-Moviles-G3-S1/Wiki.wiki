@@ -72,6 +72,15 @@ Link to the [VDM](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprin
 
 # FS functional scenario
 
+
+ |# | Scenario name | App status and context | Changes in the context (User Action) | System reaction
+ |-- | -- | -- | -- | --
+1 | Seller creates AI-assisted listing | The user (Juanita) is logged in and on the “Sell Item” screen at home with Wi-Fi. She wants to quickly publish a denim jacket she no longer uses. | She takes 3 photos of the jacket and taps “Upload”. | The app analyzes the images using AI, detects category (Jacket), color (Blue), size (M), and condition (Good). It automatically generates tags, suggests a price range, and creates a ready-to-edit draft listing.
+2 | User explores personalized recommendations | The user (Laura) is logged in on the home screen between classes. She has previously saved her size (S/M), preferred styles (casual/sporty), and budget (< COP 60,000). | She scrolls through the “For You” section and taps on a recommended hoodie. | The app displays AI-generated recommendations based on her saved preferences and browsing history. It explains why the item matches her profile and shows similar alternatives.
+3 | Automatic tagging for item management | The user (Scott) is logged in and wants to donate unused T-shirts during a busy weekday. | He uploads photos of two T-shirts and confirms submission. | The app automatically assigns tags (T-shirt, Cotton, Casual, Size L), categorizes the items, and organizes them in his inventory without requiring manual classification.
+4 | User receives sustainability mascot feedback | The user  has completed a second-hand purchase within the campus community. | The user opens the app and taps on the Profile section to check activity. | The sustainability mascot appears, updates the user’s sustainability points, assigns a badge.
+
+
 # QS quality scenarios
 
 
