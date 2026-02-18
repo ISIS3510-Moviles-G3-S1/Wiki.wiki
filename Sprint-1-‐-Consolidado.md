@@ -9,6 +9,39 @@ To increase trust and long-term engagement, UniMarket incorporates AI-assisted q
 # Revenue Model
 
 # Value Proposal
+UniMarket makes sustainable fashion effortless, trustworthy, and personalized for university students.
+
+We provide a campus-based second-hand clothing platform that reduces the time, effort, and uncertainty associated with buying or selling pre-owned clothes. Through AI-powered automation and smart recommendations, UniMarket transforms sustainable consumption into a convenient, safe, and engaging experience.
+
+**The Value We Deliver**
+
+1. Reduce Effort
+
+* AI-based photo recognition automatically generates tags and listing details.
+
+* Smart recommendations help users find relevant items without long searches.
+
+2. Increase Trust
+
+* Campus-focused community (students only).
+
+* Structured listings with automatic categorization.
+
+* Secure in-app payment system.
+
+3. Personalized Experience
+
+* Recommendations based on style, budget, and sustainability preferences.
+
+* Mascot-driven feedback and small rewards to encourage sustainable actions.
+
+4. Make Sustainability Convenient
+
+* Reduces textile waste.
+
+* Encourages reuse within a trusted university ecosystem.
+
+* Turns sustainable actions into measurable impact.
 
 # Problems-Alternative-Solutions
 | Member | Problem | Alternative| Solution|
@@ -75,9 +108,9 @@ Link to the [VDM](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprin
 
  |# | Scenario name | App status and context | Changes in the context (User Action) | System reaction
  |-- | -- | -- | -- | --
-1 | Seller creates AI-assisted listing | The user (Juanita) is logged in and on the “Sell Item” screen at home with Wi-Fi. She wants to quickly publish a denim jacket she no longer uses. | She takes 3 photos of the jacket and taps “Upload”. | The app analyzes the images using AI, detects category (Jacket), color (Blue), size (M), and condition (Good). It automatically generates tags, suggests a price range, and creates a ready-to-edit draft listing.
-2 | User explores personalized recommendations | The user (Laura) is logged in on the home screen between classes. She has previously saved her size (S/M), preferred styles (casual/sporty), and budget (< COP 60,000). | She scrolls through the “For You” section and taps on a recommended hoodie. | The app displays AI-generated recommendations based on her saved preferences and browsing history. It explains why the item matches her profile and shows similar alternatives.
-3 | Automatic tagging for item management | The user (Scott) is logged in and wants to donate unused T-shirts during a busy weekday. | He uploads photos of two T-shirts and confirms submission. | The app automatically assigns tags (T-shirt, Cotton, Casual, Size L), categorizes the items, and organizes them in his inventory without requiring manual classification.
+1 | Seller creates AI-assisted listing | The user is logged in and on the “Sell Item” screen at home with Wi-Fi. She wants to quickly publish a denim jacket she no longer uses. | She takes 3 photos of the jacket and taps “Upload”. | The app analyzes the images using AI, detects category (Jacket), color (Blue), size (M), and condition (Good). It automatically generates tags, suggests a price range, and creates a ready-to-edit draft listing.
+2 | User explores personalized recommendations | The user is logged in on the home screen between classes. She has previously saved her size (S/M), preferred styles (casual/sporty), and budget (< COP 60,000). | She scrolls through the “For You” section and taps on a recommended hoodie. | The app displays AI-generated recommendations based on her saved preferences and browsing history. It explains why the item matches her profile and shows similar alternatives.
+3 | Automatic tagging for item management | The user is logged in and wants to donate unused T-shirts during a busy weekday. | He uploads photos of two T-shirts and confirms submission. | The app automatically assigns tags (T-shirt, Cotton, Casual, Size L), categorizes the items, and organizes them in his inventory without requiring manual classification.
 4 | User receives sustainability mascot feedback | The user has completed a second-hand purchase within the campus community. | The user opens the app and taps on the Profile section to check activity. | The sustainability mascot appears, updates the user’s sustainability points, assigns a badge.
 5 | Buyer uses image-based similarity search | The user is logged in on the home screen between classes. She recently saw a beige oversized blazer on campus and wants to find something similar within the app. | She opens the “Find Similar” feature and uploads a photo from her gallery. | The app analyzes the visual characteristics of the image (color, category, silhouette), prioritizes items that match her saved size and style preferences, and displays results with a visible similarity score.
 6 | Seller receives performance-based listing suggestions | The user is logged in at home and checks her profile. She has an item listed for 10 days without receiving offers. | She taps on a notification that says “Improve your listing to sell faster.” | The app displays engagement analytics (views, saves, comparison with similar items), suggests a competitive price range, offers automatic photo enhancement, and updates the listing with optimized tags and description.
