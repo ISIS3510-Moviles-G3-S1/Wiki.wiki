@@ -8,6 +8,8 @@ To increase trust and long-term engagement, UniMarket incorporates AI-assisted q
 
 # Revenue Model
 
+We want the application to work with transaction-based fees and advertising income. Our main purpose is to maintain the application accesible to the students but generating an income so the app can be improved. One of the revenue sources will be a small commission charged with every transaction, when a seller successfully completes a transaction, a percentage of the final price (CUANTO PLANEAMOS) will be deducted as a service fee. Additionally, our second approach is advertising focused on university students, our idea is to include this advertising without interrupting the main functionalities of the application. Therefore, we will focus on non-intrusive ads that sit between the feed items or like a banner in the lower part of the screen. 
+
 # Value Proposal
 UniMarket makes sustainable fashion effortless, trustworthy, and personalized for university students.
 
