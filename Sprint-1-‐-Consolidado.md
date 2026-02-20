@@ -69,8 +69,9 @@ This is the [link](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Spri
 Member | Persona Made  | Diagram
 -- | --  | --
 Felipe Mesa and Mariana Pineda| Seller  | [Diagram](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Personas/Seller%20Persona.jpg)
-Isabella Caputi and Giuliana Volpi| Buyer | [Diagram](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Personas/Caputi%20Volpi%20Persona.jpeg)
+Isabella Caputi| Buyer | [Diagram](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Personas/Caputi%20Volpi%20Persona.jpeg)
 Joseph Linares and Sofia Vasquez| Volunteer| [Diagram](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Personas/Persona%20Volunteer%20-%20Joseph%20and%20Sofia.png)
+Giuliana Volpi| Analytics Persona | [Diagram](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS3/Personas/Data%20Persona.jpg)
 
 # Empathy Maps
 The following table has the links for each empathy map that correspond to a different prospective user:
