@@ -62,7 +62,10 @@ We provide a campus-based second-hand clothing platform that reduces the time, e
 | Sofia Vasquez | Students who want to buy second-hand clothes often struggle to find items that match their personal style and hesitate to trust the quality of pre-owned clothing. Poor categorization, limited filters, and lack of validation make browsing frustrating and reduce confidence in purchasing second-hand items. | Many students continue buying new clothes from fast-fashion brands because it is easier, faster, and more predictable. Others browse multiple second-hand platforms or rely on personal recommendations, which is inefficient and limits their options.|A smart discovery and validation system that uses visual similarity, personalized preferences, and quality indicators to help users find relevant items and build trust. By improving discovery and confidence, the system makes second-hand clothing a more attractive and reliable alternative to buying new items.|
 
 # Context Canvas 
-This is the [link](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS4/Context%20Canvas%20.png) to visualize the context canvas
+
+<img width="1496" height="1121" alt="image" src="https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS4/Context%20Canvas%20.png" />
+
+Link to the [context canvas](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS4/Context%20Canvas%20.png) if the image is not that clear
 
 # Personas
 
@@ -148,5 +151,5 @@ Link to the [VDM](http://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint
 
 
 
-# Etics Video
+# Ethics Video
 
