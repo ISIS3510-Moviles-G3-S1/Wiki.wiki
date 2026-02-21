@@ -105,9 +105,9 @@ Sofia Vasquez | [Empathy Map](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blo
 
 # VD Map
 
-<img width="1237" height="1122" alt="image" src="https://github.com/user-attachments/assets/52f03c81-d466-45b2-88b3-a901514984d4" />
+<img width="1496" height="1121" alt="image" src="https://github.com/user-attachments/assets/011cc7d6-8688-41d9-a15a-c97ce0f00403" />
 
-Link to the [VDM](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS4/VDM.drawio%20(1).png) if the image is not that clear
+Link to the [VDM](http://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS4/VDM%20Final.drawio.png) if the image is not that clear
 
 # FS functional scenario
 
