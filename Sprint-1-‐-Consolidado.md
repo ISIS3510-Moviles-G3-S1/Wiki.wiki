@@ -63,7 +63,7 @@ We provide a campus-based second-hand clothing platform that reduces the time, e
 
 # Context Canvas 
 
-<img width="1496" height="1121" alt="image" src="https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS4/Context%20Canvas%20.png" />
+<img alt="image" src="https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS4/Context%20Canvas%20.png" />
 
 Link to the [context canvas](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS4/Context%20Canvas%20.png) if the image is not that clear
 
