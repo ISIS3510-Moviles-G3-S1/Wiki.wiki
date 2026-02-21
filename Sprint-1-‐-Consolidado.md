@@ -63,9 +63,10 @@ We provide a campus-based second-hand clothing platform that reduces the time, e
 
 # Context Canvas 
 
-<img alt="image" src="https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS4/Context%20Canvas%20.png" />
 
-Link to the [context canvas](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS4/Context%20Canvas%20.png) if the image is not that clear
+![](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS4/Context%20Canvas%20Final.png)
+
+Link to the [context canvas](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint%201/MS4/Context%20Canvas%20Final.png) if the image is not that clear
 
 # Personas
 
@@ -149,7 +150,7 @@ Link to the [VDM](http://github.com/ISIS3510-Moviles-G3-S1/Wiki/blob/main/Sprint
 11 | Conflicting simultaneous purchase attempts on the same item | Two verified buyers (María and Sebastián) are both viewing the same listing for a limited item at the same time. The item has only one unit available. | Both users tap "Buy Now" within milliseconds of each other. | The app applies optimistic locking on the item record. The first confirmed transaction reserves the item and marks it as "Sold," while the second user immediately receives a notification stating the item is no longer available. The second user is offered similar items via the recommendation engine. No duplicate transactions are processed and both users receive clear, timely feedback. |
 12 | Large image upload on a limited data connection | The seller is logged in and creating a new listing while on mobile data with limited bandwidth. She selects 5 high-resolution photos from her gallery to attach to the listing. | She taps "Upload Photos" without connecting to Wi-Fi. | The app detects the connection type and automatically compresses the images to an optimized size before uploading, without visibly degrading quality in the listing preview. A subtle banner informs the user that images are being optimized for upload. If the upload is interrupted, the already-uploaded photos are preserved and only the remaining ones are retried, preventing redundant data usage. |
 
-
-
 # Ethics Video
+[![Watch the video](https://img.youtube.com/vi/lLRBVj0N6YA/maxresdefault.jpg)](https://youtu.be/lLRBVj0N6YA)
 
+### [Watch this video on YouTube](https://youtu.be/lLRBVj0N6YA)
