@@ -1,1 +1,1 @@
-* [Micro Sprint 6](url)
+* [Micro Sprint 6](https://github.com/ISIS3510-Moviles-G3-S1/Wiki/wiki/Sprint-2-%E2%80%90-MS6)
