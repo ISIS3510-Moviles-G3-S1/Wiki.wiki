@@ -1,1 +1,1 @@
-Color Palette
+* [Micro Sprint 6](url)
