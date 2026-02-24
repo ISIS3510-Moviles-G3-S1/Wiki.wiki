@@ -47,10 +47,6 @@ Muted Teal — #7C9885
 Dry Sage — #B5B682
 <img width="200" height="200" alt="Screenshot 2026-02-22 212151" src="https://github.com/user-attachments/assets/cdce6172-9893-418b-82e4-c66b687f0285" />
 
-Soft Peach — #FEDC97
-<img width="200" height="200" alt="Screenshot 2026-02-22 212159" src="https://github.com/user-attachments/assets/133b67d5-8c3e-4686-96fb-41f8806edf9c" />
-
-
 Together, these colours communicate sustainability, approachability, and optimism.
 
 ### **1. Muted Teal — #7C9885**
@@ -68,20 +64,6 @@ _Role in the UI:_
 _Rationale_
 
 Dry Sage reinforces the sustainable theme but introduces warmth and softness. It represents growth, organic materials, natural fibers and eco-conscious fashion. Dry Sage feels handcrafted and authentic, aligning with second-hand and slow fashion values.
-
-### 3. **Soft Peach — #FEDC97**
-_Role in the UI:_
-...
-
-_Rationale_
-
-Soft Peach adds warmth, optimism, energy and approachability. It prevents the palette from feeling too earthy or muted. The warm undertone creates balance and makes interactive elements feel inviting rather than corporate. Psychologically, warm tones encourage action, making it effective for:
-
-* “Browse Items”
-
-* “Start Selling”
-
-* Reward notifications
 
 ## 2.2 Fonts
 
