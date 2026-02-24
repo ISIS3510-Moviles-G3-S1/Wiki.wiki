@@ -46,12 +46,13 @@ Muted Teal - #7C9885
 
 <img width="200" height="200" alt="Screenshot 2026-02-22 212147" src="https://github.com/user-attachments/assets/88f27720-7e0a-4ed5-891d-e5b765acb6fb" />
 
-White Smoke - #F2F2F2
+Dry Sage - #B5B682
 
 
 <img width="200" height="200" alt="Screenshot 2026-02-22 212151" src="https://github.com/user-attachments/assets/cdce6172-9893-418b-82e4-c66b687f0285" />
 
-Dry Sage - #B5B682
+White Smoke - #F2F2F2
+
 
 <img width="200" height="200" alt="image" src="https://github.com/user-attachments/assets/851afc3f-29f9-4495-8a22-81fd9e6d68d8" />
 
@@ -90,6 +91,17 @@ Dry Sage acts as the secondary and accent colour. In the screenshots, it appears
 _Rationale_
 
 Dry Sage reinforces the sustainable theme but introduces warmth and softness. It represents growth, organic materials, natural fibers and eco-conscious fashion. Dry Sage feels handcrafted and authentic, aligning with second-hand and slow fashion values.
+### 3.  **White Smoke - #F2F2F2**
+_Role in the UI:_ White Smoke is used specifically for secondary text and description content, such as:
+* Product descriptions
+
+* Supporting information
+
+* Subtext under titles
+
+_Rationale_
+
+White Smoke functions as a soft, high-contrast neutral for text displayed on darker surfaces. Because it is slightly gray, it reduces visual strain, prevents harsh contrast and creates subtle text hierarchy
 
 ## 2.2 Fonts
 UniMarket’s typography system is designed to balance modern clarity, warmth, and readability. The combination of Poppins and Manrope creates a clear visual hierarchy while maintaining a friendly and accessible tone aligned with a student-focused sustainability platform.
