@@ -46,14 +46,19 @@ Muted Teal - #7C9885
 
 <img width="200" height="200" alt="Screenshot 2026-02-22 212147" src="https://github.com/user-attachments/assets/88f27720-7e0a-4ed5-891d-e5b765acb6fb" />
 
-Dry Sage - #B5B682
+White Smoke - #F2F2F2
 
 
 <img width="200" height="200" alt="Screenshot 2026-02-22 212151" src="https://github.com/user-attachments/assets/cdce6172-9893-418b-82e4-c66b687f0285" />
 
+Dry Sage - #B5B682
+
+<img width="200" height="200" alt="image" src="https://github.com/user-attachments/assets/851afc3f-29f9-4495-8a22-81fd9e6d68d8" />
+
+
 Together, these colours communicate sustainability, approachability, and optimism.
 
-### **1. Muted Teal — #7C9885**
+### **1. Muted Teal - #7C9885**
 
 _Role in the UI:_
 Muted Teal functions as the primary brand colour. Based on the interface screenshots, it is used in:
@@ -72,9 +77,15 @@ _Rationale_
 
 Muted Teal represents sustainability, calmness, stability and trust. Unlike a bright green, this muted tone avoids feeling overly environmental or aggressive. It creates a modern, soft foundation that feels natural and grounded, ideal for a sustainable fashion platform. This colour also reduces visual fatigue, provides strong contrast for light typography and feels mature and trustworthy. 
 
-### 2. **Dry Sage — #B5B682**
+### 2. **Dry Sage - #B5B682**
 _Role in the UI:_
+Dry Sage acts as the secondary and accent colour. In the screenshots, it appears in:
 
+* Primary call-to-action buttons 
+
+* Highlighted navigation states
+
+* Prices
 
 _Rationale_
 
