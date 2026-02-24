@@ -41,25 +41,40 @@ UniMarket’s colour palette is inspired by sustainability, warmth, and campus c
 
 The palette consists of:
 
-Muted Teal — #7C9885
+Muted Teal - #7C9885
+
+
 <img width="200" height="200" alt="Screenshot 2026-02-22 212147" src="https://github.com/user-attachments/assets/88f27720-7e0a-4ed5-891d-e5b765acb6fb" />
 
-Dry Sage — #B5B682
+Dry Sage - #B5B682
+
+
 <img width="200" height="200" alt="Screenshot 2026-02-22 212151" src="https://github.com/user-attachments/assets/cdce6172-9893-418b-82e4-c66b687f0285" />
 
 Together, these colours communicate sustainability, approachability, and optimism.
 
 ### **1. Muted Teal — #7C9885**
-_Role in the UI:_
-...
 
+_Role in the UI:_
+Muted Teal functions as the primary brand colour. Based on the interface screenshots, it is used in:
+* Button backgrounds (Home screen)
+
+* Headings and primary titles
+
+* Navigation elements
+
+* Icons and subtle accents
+
+* Structural UI elements
+
+* Highlighted states in bottom navigation
 _Rationale_
 
 Muted Teal represents sustainability, calmness, stability and trust. Unlike a bright green, this muted tone avoids feeling overly environmental or aggressive. It creates a modern, soft foundation that feels natural and grounded, ideal for a sustainable fashion platform. This colour also reduces visual fatigue, provides strong contrast for light typography and feels mature and trustworthy. 
 
 ### 2. **Dry Sage — #B5B682**
 _Role in the UI:_
- ...
+
 
 _Rationale_
 
