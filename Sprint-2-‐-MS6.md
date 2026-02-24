@@ -66,6 +66,63 @@ _Rationale_
 Dry Sage reinforces the sustainable theme but introduces warmth and softness. It represents growth, organic materials, natural fibers and eco-conscious fashion. Dry Sage feels handcrafted and authentic, aligning with second-hand and slow fashion values.
 
 ## 2.2 Fonts
+UniMarket’s typography system is designed to balance modern clarity, warmth, and readability. The combination of Poppins and Manrope creates a clear visual hierarchy while maintaining a friendly and accessible tone aligned with a student-focused sustainability platform.
+
+The system uses:
+
+**Poppins** for headings
+
+**Manrope** for body text and UI content
+
+## 1. Headings - Poppins
+`h1, h2, h3, h4, h5, h6 
+{ font-family: 'Poppins', sans-serif;
+}`
+
+
+_Role in the UI_
+
+* Page titles
+
+* Section headings
+
+* Product names
+
+* Key highlights (e.g., prices, scores)
+
+_Rationale_
+
+Poppins is a geometric sans-serif typeface with strong structure and modern character. It provides, clear hierarchy, strong visual presence, it is modern, digital-friendly aesthetics and has a clean rounded form that feel approachable. We use it for:
+
+* Hero titles (“Your Campus, Your Closet.”)
+
+* Product names (“Vintage Levi’s Denim Jacket”)
+
+* Section labels (“Browse”, “Seller”, “Description”)
+
+* Poppins establishes brand identity and visual impact.
+
+## 2. Body Text - Manrope
+`body {
+  @apply bg-background text-foreground;
+  font-family: 'Manrope', sans-serif;
+}`
+
+_Role in the UI_
+
+* Descriptions
+
+* Product details
+
+* Seller information
+
+* Navigation labels
+
+* General UI text
+
+_Rationale_
+
+Manrope is a highly readable, modern sans-serif designed for digital interfaces. It has great legibility at small sizes, clean spacing, soft curves that feel human and approachable and strong performance across devices. It ensures that longer content, such as product descriptions and AI explanations, remain easy to scan and comfortable to read on mobile screens. Manrope supports usability and accessibility.
 
 ## 2.3 Icons and images
 
