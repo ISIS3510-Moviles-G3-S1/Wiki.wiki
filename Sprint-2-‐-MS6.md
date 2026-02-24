@@ -74,7 +74,7 @@ The system uses:
 
 **Manrope** for body text and UI content
 
-## 1. Headings - Poppins
+### 1. Headings - Poppins
 `h1, h2, h3, h4, h5, h6 
 { font-family: 'Poppins', sans-serif;
 }`
@@ -102,7 +102,7 @@ Poppins is a geometric sans-serif typeface with strong structure and modern char
 
 * Poppins establishes brand identity and visual impact.
 
-## 2. Body Text - Manrope
+### 2. Body Text - Manrope
 `body {
   @apply bg-background text-foreground;
   font-family: 'Manrope', sans-serif;
