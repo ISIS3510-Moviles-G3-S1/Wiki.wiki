@@ -37,6 +37,10 @@ We provide a campus-based second-hand clothing platform that reduces the time, e
 # 2. UI/UX Design Details
 
 ## 2.1 Colour palette and its rationale
+<img width="200" height="200" alt="Black and White Minimalist Fashion Store Logo (1)" src="https://github.com/user-attachments/assets/ab5c9fe2-0504-4f62-9fa4-11f7fef90b13" />
+
+
+
 UniMarket’s colour palette is inspired by sustainability, warmth, and campus community. The selected tones reflect environmental consciousness while maintaining a modern, friendly, and trustworthy aesthetic.
 
 The palette consists of:
