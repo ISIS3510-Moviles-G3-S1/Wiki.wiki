@@ -195,7 +195,9 @@ The minimalist icon style was selected to maintain a clean and modern interface,
 
 ### Images
 Product images are central to the UniMarket experience. They are displayed in card previews, product detail pages, listing creation preview and browse grid layouts.
+
 <img width="300" height="500" alt="image" src="https://github.com/user-attachments/assets/8a46a83f-e8c1-4c1d-9f76-c4b9df640acd" />
+
 
 Images used are High-quality with rounded corners (to soften the interface) with clean white or neutral backgrounds when possible.
 
