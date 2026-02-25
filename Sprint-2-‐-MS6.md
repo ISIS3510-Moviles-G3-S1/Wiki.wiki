@@ -216,5 +216,56 @@ Images serve as the primary decision-making element in the marketplace. They:
 Because UniMarket is a fashion platform, visuals are prioritized over dense text. Images are complemented by condition tags (e.g., “Like New”, “Good”), price highlights and eco-reward indicators, this shows that images remain the focal point while the UI structure with supports for clarity and credibility.
 
 ## 2.4 UI prototype
+The UniMarket UI prototype represents the main user journey within the application. It includes the core screens required to browse, sell, and manage second-hand fashion items in a simple and intuitive way.
+
+Key Screens Include:
+
+**1. Home Screen:** The entry point of the app. It displays the brand message, featured content, and provides quick access to browsing items. It also includes the bottom navigation bar for accessing other sections.
+
+**2. Browse Screen:** Allows users to explore available items. It displays products in a grid format with images, price, and condition tags. Users can scroll, search, and select items to view more details.
+
+**3. Product Detail Screen:** This screen shows complete information about a selected item, including:
+
+* Product image
+
+* Title and price
+
+* Condition and category
+
+* Seller information
+
+* Item description
+
+* Action button (Buy, Swap, or Donate)
+
+**4. Sell / Create Listing Screen:** The Sell screen allows users to upload and publish an item. It includes:
+
+* Photo upload (drag-and-drop or file selection)
+
+* AI tagging simulation
+
+* Input fields (title, price, size, color, etc.)
+
+* Condition selector
+
+* Exchange type selection (Sell, Swap, Donate)
+
+* Live preview of the listing
+
+**5. Profile Screen:** Displays user information and activity. It includes:
+
+* User avatar and rating
+
+* XP points and level progress
+
+* Badges and rewards
+
+* Activity feed
+
+* User’s active and sold listings
+
+**6. Navigation System:** The application uses a bottom navigation bar to access the main sections: Home, Browse, Sell and Profile
+
+This structure ensures users can easily navigate between core functionalities.
 
 ## 2.5 Navigational patterns
