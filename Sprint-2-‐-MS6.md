@@ -167,6 +167,51 @@ _Rationale_
 Manrope is a highly readable, modern sans-serif designed for digital interfaces. It has great legibility at small sizes, clean spacing, soft curves that feel human and approachable and strong performance across devices. It ensures that longer content, such as product descriptions and AI explanations, remain easy to scan and comfortable to read on mobile screens. Manrope supports usability and accessibility.
 
 ## 2.3 Icons and images
+Icons and images in UniMarket are designed to enhance usability, reinforce sustainability values, and support intuitive navigation. The visual language prioritizes clarity, simplicity, and consistency to ensure a cohesive user experience across mobile screens.
+
+### Icons
+UniMarket uses a minimal, line-based icon system. The icons are, simple and geometric, lightweight and modern,easily recognizable and consistent in stroke width. This ensures visual coherence and avoids unnecessary visual noise. Emojis are used only for the representation of the badge system.
+
+<img width="590" height="51" alt="image" src="https://github.com/user-attachments/assets/160897b0-ec48-4ef0-a09f-0be27aecac44" />
+<img width="37" height="49" alt="image" src="https://github.com/user-attachments/assets/8de19559-1792-41e2-9ccd-40b373c21f6a" />
+<img width="581" height="488" alt="image" src="https://github.com/user-attachments/assets/db6c6135-8a19-49f8-8bed-f6b3c906a2e1" />
+
+
+_Role in the UI_
+
+Icons are used to:
+
+* Support navigation (Home, Browse, Sell, Profile)
+
+* Indicate actions (Upload, Edit, Delete, View)
+
+* Communicate states (Success, AI processing, Rewards)
+
+* Reinforce sustainability (leaf, recycle, eco indicators)
+
+_Rationale_
+
+The minimalist icon style was selected to maintain a clean and modern interface, reduce cognitive load, support mobile usability and align with contemporary digital marketplace design.
+
+### Images
+Product images are central to the UniMarket experience. They are displayed in card previews, product detail pages, listing creation preview and browse grid layouts.
+<img width="300" height="500" alt="image" src="https://github.com/user-attachments/assets/8a46a83f-e8c1-4c1d-9f76-c4b9df640acd" />
+
+Images used are High-quality with rounded corners (to soften the interface) with clean white or neutral backgrounds when possible.
+
+_Role in the UI_
+
+Images serve as the primary decision-making element in the marketplace. They:
+
+* Communicate product quality
+
+* Increase trust between users
+
+* Encourage interaction
+
+* Support sustainability storytelling
+
+Because UniMarket is a fashion platform, visuals are prioritized over dense text. Images are complemented by condition tags (e.g., “Like New”, “Good”), price highlights and eco-reward indicators, this shows that images remain the focal point while the UI structure with supports for clarity and credibility.
 
 ## 2.4 UI prototype
 
