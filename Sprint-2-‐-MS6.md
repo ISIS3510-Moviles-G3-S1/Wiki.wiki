@@ -292,9 +292,26 @@ This structure ensures users can easily navigate between core functionalities.
 ## 2.5 Navigational patterns
 
 ** Bottom tab Navigation **
+
 We are using a bottom navigation bar that has 4 main icons and therefore, functionalities: 
-* Home: Going to the main page of the app
-* Browse: Searching for specific items that are being sold.
-* Sell: the main page for sellers in our app
-* Profile: go to the profile of each of the users. 
+* Home: Going to the main page of the app -> the house icon
+* Browse: Searching for specific items that are being sold -> the magnifying glass icon
+* Create: upload or take a picture -> the big center + button
+* Listing: goes to all the items a user has uploaded -> the list icon
+* Profile: go to the profile of each of the users -> the person icon
+
+<img width="421" height="108" alt="image" src="https://github.com/user-attachments/assets/8be28cc1-fa0a-4a4b-8a30-e30afd53c70f" />
+
+The application implements a persistent bottom tab navigation pattern to provide immediate access to its core sections: Home, Browse, Create/List, Listings, and Profile. This design decision prioritizes speed, predictability, and user friendly interaction, which are essential in mobile-first interfaces. By keeping the primary sections visible at all times, the system reduces cognitive load and eliminates the need for hidden menus or complex hierarchies.
+
+** Center action button ** 
+This is a shortcut in the bottom navigation bar, it encapsulates the main function of our application that is uploading the items to sell. It is the biggest button in the navigation bar and has a different color from the other icons. 
+<img width="80" height="75" alt="image" src="https://github.com/user-attachments/assets/5ef92d13-8af6-4c38-bda6-2ecb86505541" />
+
+The central action button represents the prioritization of content creation within the application. By visually emphasizing the “List an Item” function, the design communicates that the priority of the application in the content the users have to share. This pattern reduces friction for high-value actions and encourages participation by making the creation process immediately accessible from any screen. 
+
+
+
+
+
 
