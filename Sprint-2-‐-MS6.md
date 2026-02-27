@@ -172,8 +172,10 @@ Icons and images in UniMarket are designed to enhance usability, reinforce susta
 ### Icons
 UniMarket uses a minimal, line-based icon system. The icons are, simple and geometric, lightweight and modern,easily recognizable and consistent in stroke width. This ensures visual coherence and avoids unnecessary visual noise. Emojis are used only for the representation of the badge system.
 
-<img width="590" height="51" alt="image" src="https://github.com/user-attachments/assets/160897b0-ec48-4ef0-a09f-0be27aecac44" />
+<img width="672" height="101" alt="image" src="https://github.com/user-attachments/assets/29001930-36b0-43bf-810d-4917816cdf70" />
+
 <img width="37" height="49" alt="image" src="https://github.com/user-attachments/assets/8de19559-1792-41e2-9ccd-40b373c21f6a" />
+
 <img width="581" height="488" alt="image" src="https://github.com/user-attachments/assets/db6c6135-8a19-49f8-8bed-f6b3c906a2e1" />
 
 
