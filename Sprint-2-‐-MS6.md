@@ -291,4 +291,10 @@ This structure ensures users can easily navigate between core functionalities.
 
 ## 2.5 Navigational patterns
 
-The main navigation system in the app is the bottom navigation bar. This bar consist of four main buttons where the user can access different app views.
+** Bottom tab Navigation **
+We are using a bottom navigation bar that has 4 main icons and therefore, functionalities: 
+* Home: Going to the main page of the app
+* Browse: Searching for specific items that are being sold.
+* Sell: the main page for sellers in our app
+* Profile: go to the profile of each of the users. 
+
