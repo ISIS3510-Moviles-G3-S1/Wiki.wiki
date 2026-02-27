@@ -227,6 +227,8 @@ The prototype was initially created using Lovable, which allowed us to rapidly d
 Instructions to open:
 
 To properly visualize the mobile layout, you have to do right click and select inspect. On the upper left side, click the dimensions and select any mobile phone display.
+
+
 <img width="400" height="972" alt="image" src="https://github.com/user-attachments/assets/e2e6c8de-49aa-49fe-8cf3-29c01745d441" />
 
 
