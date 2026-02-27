@@ -290,3 +290,5 @@ Key Screens Include:
 This structure ensures users can easily navigate between core functionalities.
 
 ## 2.5 Navigational patterns
+
+The main navigation system in the app is the bottom navigation bar. This bar consist of four main buttons where the user can access different app views.
