@@ -220,6 +220,23 @@ Because UniMarket is a fashion platform, visuals are prioritized over dense text
 ## 2.4 UI prototype
 The UniMarket UI prototype represents the main user journey within the application. It includes the core screens required to browse, sell, and manage second-hand fashion items in a simple and intuitive way.
 
+The prototype was initially created using Lovable, which allowed us to rapidly design and structure the main user interface screens. After the initial design phase, the project was exported and uploaded to GitHub in order to extend its functionality and implement additional features beyond the original prototype capabilities. The project was uploaded to GitHub Pages on the following link:
+
+[Prototype](https://sofiavasqueztoro.github.io/Prototipe-UniMarket/)
+
+Instructions to open:
+
+To properly visualize the mobile layout, you have to do right click and select inspect. On the upper left side, click the dimensions and select any mobile phone display.
+<img width="400" height="972" alt="image" src="https://github.com/user-attachments/assets/e2e6c8de-49aa-49fe-8cf3-29c01745d441" />
+
+
+
+This ensures that the interface is displayed as intended in its mobile-first format.
+
+<img width="500" height="600" alt="image" src="https://github.com/user-attachments/assets/3c470e3f-6a1e-4165-9acb-a869531808f6" />
+
+
+
 Key Screens Include:
 
 **1. Home Screen:** The entry point of the app. It displays the brand message, featured content, and provides quick access to browsing items. It also includes the bottom navigation bar for accessing other sections.
