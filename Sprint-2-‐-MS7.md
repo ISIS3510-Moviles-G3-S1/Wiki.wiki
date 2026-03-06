@@ -34,6 +34,40 @@ We provide a campus-based second-hand clothing platform that reduces the time, e
 * Turns sustainable actions into measurable impact.
 
 
+## 1.1 How Smart Features Generate Value
+
+UniMarket integrates intelligent features that automate tasks, personalize interactions, and improve the overall marketplace experience.
+
+**AI Tagging and Image Recognition**
+
+When users upload a photo of a clothing item, the system automatically detects attributes such as category, color, and style. This reduces the time and effort required to create listings while improving the quality and consistency of item descriptions. As a result, sellers can publish items faster and buyers can search for products more efficiently.
+
+**Smart Recommendations**
+
+The platform analyzes user preferences, browsing behavior, and previous interactions to recommend relevant items. This reduces search friction and increases the likelihood that users will discover clothing that matches their style, size, and budget.
+
+**Mascot Interaction and Feedback**
+
+The UniMarket mascot provides interactive feedback, small rewards, and sustainability tips. This feature increases engagement while reinforcing sustainable behaviors, making the experience more enjoyable and motivating for students.
+
+
+## 1.2 How Context-Aware System (CAS) Features Generate Value
+
+UniMarket also uses context-aware capabilities to adapt the platform to the user’s environment and situation.
+
+**Campus-Based Context**
+
+The platform verifies that users belong to the university community, creating a trusted environment where students can safely buy and sell items. This reduces perceived risk and increases trust among users.
+
+**Location Awareness for Meetups**
+
+Contextual information about campus locations allows users to coordinate safe and convenient meetups for item exchanges. This simplifies the logistics of second-hand transactions and reduces delivery costs.
+
+**User Context and Preferences**
+
+The system adapts recommendations and interactions based on user preferences, budget, and sustainability interests. By understanding the user's context, UniMarket can deliver more relevant content and features.
+
+
 # 2. UI/UX Design Details
 
 ## 2.1 Colour palette and its rationale
