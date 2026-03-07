@@ -370,3 +370,17 @@ https://github.com/ISIS3510-Moviles-G3-S1/UniMarket-Dart.git
 # 4 Native Prototype Swift
 
 https://github.com/ISIS3510-Moviles-G3-S1/UniMarket-Swift.git
+
+<img width="392" height="779" alt="image" src="https://github.com/user-attachments/assets/de7bfeeb-df7a-4c63-b2cc-dd858b3bfb75" />
+
+<img width="388" height="780" alt="image" src="https://github.com/user-attachments/assets/a76f4b60-8653-493d-8a63-dc8da3f15e9d" />
+
+<img width="379" height="781" alt="image" src="https://github.com/user-attachments/assets/a5f01ccd-f642-4c21-86dc-a3f92576e476" />
+
+<img width="381" height="782" alt="Screenshot 2026-03-06 at 8 13 49 PM" src="https://github.com/user-attachments/assets/ca594d22-7848-4d0d-a522-ae0661dc1762" />
+
+<img width="385" height="768" alt="image" src="https://github.com/user-attachments/assets/fc03c5c9-0a41-4117-9838-9ca00c880aab" />
+
+<img width="377" height="770" alt="image" src="https://github.com/user-attachments/assets/4af504d1-efdb-46a9-8c5b-c82f4a2c26e1" />
+
+<img width="383" height="772" alt="image" src="https://github.com/user-attachments/assets/7fcdad20-62cf-4e9d-b3cb-4174536f84b9" />
