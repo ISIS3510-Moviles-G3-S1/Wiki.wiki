@@ -367,6 +367,16 @@ The home screen functions as a navigational hub, presenting multiple calls-to-ac
 
 https://github.com/ISIS3510-Moviles-G3-S1/UniMarket-Dart.git
 
+
+<img width="400" height="800" alt="Screenshot 2026-03-06 211022" src="https://github.com/user-attachments/assets/09101848-8de9-4bb4-8c5b-ee2f18889c12" />
+<img width="400" height="800" alt="Screenshot 2026-03-06 211031" src="https://github.com/user-attachments/assets/151fdf5b-7365-47a4-888a-a9bfc6160ed2" />
+<img width="400" height="800" alt="Screenshot 2026-03-06 211037" src="https://github.com/user-attachments/assets/cd4868f2-2b69-4ded-a1c1-6e2943de722b" />
+<img width="400" height="800" alt="Screenshot 2026-03-06 211044" src="https://github.com/user-attachments/assets/73e59bf9-bf08-48e9-91de-9d47abc0dfd7" />
+<img width="400" height="800" alt="Screenshot 2026-03-06 211050" src="https://github.com/user-attachments/assets/a5fb440c-11c7-4f1e-9267-e7b1c45fae65" />
+<img width="400" height="800" alt="Screenshot 2026-03-06 211059" src="https://github.com/user-attachments/assets/65df1fd2-b2b1-488d-89f8-ea70f59349e5" />
+<img width="400" height="800" alt="Screenshot 2026-03-06 211105" src="https://github.com/user-attachments/assets/00cb19e5-da5d-493b-9a86-0208ca0d46b7" />
+
+
 # 4 Native Prototype Swift
 
 https://github.com/ISIS3510-Moviles-G3-S1/UniMarket-Swift.git
