@@ -1,4 +1,8 @@
-1. Value Proposition of the Solution
-UniMarket makes sustainable fashion effortless, trustworthy, and personalized for university students.
+# Description
+This sprint focuses on refining, validating, and implementing the proposed mobile app solution while adhering to best design and development practices. The sprint is structured as follows:
 
-We provide a campus-based second-hand clothing platform that reduces the time, effort, and uncertainty associated with buying or selling pre-owned clothes. Through AI-powered automation and smart recommendations, UniMarket transforms sustainable consumption into a convenient, safe, and engaging experience.
+* UI/UX Design and Validation (MS5)
+
+* Initial Development/ Native Development (MS6)
+
+* Architectural Design and Patterns (MS7)
