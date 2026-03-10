@@ -14,7 +14,7 @@ This sprint focuses on refining, validating, and implementing the proposed mobil
 ### 3.1 Context Model
 <img width="976" height="581" alt="image" src="https://github.com/user-attachments/assets/8c84e54f-a1a9-42e2-bd7f-4a4263c3a720" />
 
-Link: https://app.diagrams.net/#G11OHh-qgHkkVC53CNCePinYaHOHi3FVtJ#%7B%22pageId%22%3A%22Cl6KH3T8S2_ZWt8yjlgH%22%7D
+Para mejor visualizacion: https://app.diagrams.net/#G11OHh-qgHkkVC53CNCePinYaHOHi3FVtJ#%7B%22pageId%22%3A%22Cl6KH3T8S2_ZWt8yjlgH%22%7D
 
 El diagrama de contexto presenta a UniMarket como una aplicación móvil que permite a estudiantes universitarios comprar, vender o donar ropa de segunda mano dentro de la comunidad universitaria. El sistema interactúa principalmente con dos actores externos: los estudiantes, quienes utilizan la plataforma para publicar y explorar prendas, y el administrador, encargado de gestionar usuarios y moderar publicaciones. Para su funcionamiento, la plataforma se integra con servicios externos como autenticación mediante Firebase Authentication, procesamiento de pagos a través de Mercado Pago, almacenamiento de imágenes, reconocimiento automático de prendas y servicios de notificaciones push. Además, la información de usuarios, prendas y transacciones se almacena en una base de datos central, que permite gestionar los datos de la plataforma de manera eficiente.
 
