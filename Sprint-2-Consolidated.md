@@ -11,5 +11,10 @@ This sprint focuses on refining, validating, and implementing the proposed mobil
 ## 1. Implemented Business Questions
 ## 2. Analytics Pipeline
 ## 3. Architectural design
+### 3.1 Domain Model
+<img width="792" height="1330" alt="Domian Diagram drawio" src="https://github.com/user-attachments/assets/62c064be-7e88-4ce0-886f-b3f23fab108d" />
+This domain model of UniMarket represents the core entities and relationships that support the platform’s goal of enabling university students to easily buy, sell, or donate second-hand clothing within a trusted campus community. At the center of the model is the UserProfile, which stores user information such as name, university, rating, transactions, avatar, and experience points (XP). Each user accumulates XP through activities recorded as ActivityItem, allowing the system to track user interactions and support gamification features such as Levels and ProfileBadges, which reward sustainable actions and engagement within the platform. The UserActivity entity records the user’s most recent interaction, enabling context-aware features like activity tracking and personalized feedback. Users can take on different roles through the Profile specialization, such as Seller or Donor. Sellers can publish multiple Listings, which represent clothing items available for sale or exchange, while donors can publish listings intended for donation. Each listing contains summarized information (name, price, condition, category, style, etc.) and can expand into a detailed ItemDetail entity that includes richer attributes such as AI-generated tags, descriptions, style classification, images, and an AI score that supports smart recommendation features. Additionally, users can manage their active listings through MyListing, which tracks the status and images of items they have published. Overall, the domain structure supports UniMarket’s smart features, such as AI-assisted item descriptions and recommendations, while also enabling gamification and activity tracking that encourage sustainable fashion practices within the university ecosystem.
+
+
 ## 4. List of implemented features 
 ## 5. Ethics Component
