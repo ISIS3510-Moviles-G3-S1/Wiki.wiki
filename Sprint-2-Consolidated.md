@@ -12,7 +12,7 @@ This sprint focuses on refining, validating, and implementing the proposed mobil
 ## 2. Analytics Pipeline
 ## 3. Architectural design
 ### 3.1 Context Model
-<img width="976" height="581" alt="image" src="https://github.com/user-attachments/assets/8c84e54f-a1a9-42e2-bd7f-4a4263c3a720" />
+<img width="1968" height="1197" alt="image" src="https://github.com/user-attachments/assets/6e5a1faf-6383-41f5-ad2c-cd061ce8e59a" />
 
 Para mejor visualizacion: https://app.diagrams.net/#G11OHh-qgHkkVC53CNCePinYaHOHi3FVtJ#%7B%22pageId%22%3A%22Cl6KH3T8S2_ZWt8yjlgH%22%7D
 
