@@ -12,11 +12,9 @@ This sprint focuses on refining, validating, and implementing the proposed mobil
 ## 2. Analytics Pipeline
 ## 3. Architectural design
 ### 3.1 Context Model
-<img width="1568" height="697" alt="image" src="https://github.com/user-attachments/assets/6e5a1faf-6383-41f5-ad2c-cd061ce8e59a" />
+<img width="1568" height="670" alt="image" src="https://github.com/user-attachments/assets/6e5a1faf-6383-41f5-ad2c-cd061ce8e59a" />
 
-Para mejor visualizacion: https://app.diagrams.net/#G11OHh-qgHkkVC53CNCePinYaHOHi3FVtJ#%7B%22pageId%22%3A%22Cl6KH3T8S2_ZWt8yjlgH%22%7D
-
-El diagrama de contexto presenta a UniMarket como una aplicación móvil que permite a estudiantes universitarios comprar, vender o donar ropa de segunda mano dentro de la comunidad universitaria. El sistema interactúa principalmente con dos actores externos: los estudiantes, quienes utilizan la plataforma para publicar y explorar prendas, y el administrador, encargado de gestionar usuarios y moderar publicaciones. Para su funcionamiento, la plataforma se integra con servicios externos como autenticación mediante Firebase Authentication, procesamiento de pagos a través de Mercado Pago, almacenamiento de imágenes, reconocimiento automático de prendas y servicios de notificaciones push. Además, la información de usuarios, prendas y transacciones se almacena en una base de datos central, que permite gestionar los datos de la plataforma de manera eficiente.
+The context diagram presents UniMarket as a mobile application that enables university students to buy, sell, or donate second-hand clothing within the university community. The system primarily interacts with two external actors: students, who use the platform to publish and browse clothing items, and the administrator, who is responsible for managing users and moderating posts. For its operation, the platform integrates with external services such as authentication through Firebase Authentication, payment processing via Mercado Pago, image storage, automatic clothing recognition, and push notification services. Additionally, information related to users, clothing items, and transactions is stored in a central database, which allows the platform’s data to be managed efficiently.
 
 ### 3.2 Domain Model
 <img width="792" height="1330" alt="Domian Diagram drawio (1)" src="https://github.com/user-attachments/assets/c36a874e-0aac-45f9-8ed1-807ff381b2c1" />
