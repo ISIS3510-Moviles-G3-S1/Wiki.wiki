@@ -28,8 +28,142 @@ The context diagram presents UniMarket as a mobile application that enables univ
 
 This domain model of UniMarket represents the core entities and relationships that support the platform’s goal of enabling university students to easily buy, sell, or donate second-hand clothing within a trusted campus community. At the center of the model is the UserProfile, which stores user information such as name, university, rating, transactions, avatar, and experience points (XP). Each user accumulates XP through activities recorded as ActivityItem, allowing the system to track user interactions and support gamification features such as Levels and ProfileBadges, which reward sustainable actions and engagement within the platform. The UserActivity entity records the user’s most recent interaction, enabling context-aware features like activity tracking and personalized feedback. Users can take on different roles through the Profile specialization, such as Seller or Donor. Sellers can publish multiple Listings, which represent clothing items available for sale or exchange, while donors can publish listings intended for donation. Each listing contains summarized information (name, price, condition, category, style, etc.) and can expand into a detailed ItemDetail entity that includes richer attributes such as AI-generated tags, descriptions, style classification, images, and an AI score that supports smart recommendation features. Additionally, users can manage their active listings through MyListing, which tracks the status and images of items they have published. Overall, the domain structure supports UniMarket’s smart features, such as AI-assisted item descriptions and recommendations, while also enabling gamification and activity tracking that encourage sustainable fashion practices within the university ecosystem.
 
+## 4. Architectural Patterns
 
-## 4. List of implemented features 
+### 4.1 Flutter
+### 4.1.1 Strategy Design Pattern - Context-Aware
+To implement the context-aware functionality in UniMarket, the Strategy design pattern was adopted. The Strategy pattern defines a family of behaviors, encapsulates each one in a separate class, and allows them to be used interchangeably. In this solution, the "family of algorithms" corresponds to different theming rules that determine how the application interface should be rendered depending on the time of day.
+
+**1. Abstract Strategy - ThemeStrategy**
+
+ThemeStrategy acts as the abstract interface that defines the common contract for all theming behaviors. This interface allows the rest of the system to interact with different theme-selection strategies in a uniform way without needing to know their internal logic.
+
+```dart
+// lib/core/theme/theme_strategy.dart
+
+abstract class ThemeStrategy {
+  /// Returns the ThemeData associated with this strategy.
+  ThemeData getTheme();
+
+  /// Returns true when this strategy is the correct choice for [now].
+  bool isActiveFor(DateTime now);
+} 
+```
+**2. Concrete Strategies - DayThemeStrategy and NightThemeStrategy**
+
+DayThemeStrategy and NightThemeStrategy represent the concrete strategies. Each encapsulates a specific theming rule.
+
+* DayThemeStrategy applies the light theme during daytime hours (6:00 AM – 6:59 PM).
+
+* NightThemeStrategy applies the dark theme during nighttime hours (7:00 PM – 5:59 AM).
+
+Each strategy independently determines when it should be active and returns the appropriate ThemeData configuration. Importantly, these strategies are independent of one another and do not contain references to each other.
+
+```dart
+// lib/core/theme/day_theme_strategy.dart
+
+class DayThemeStrategy implements ThemeStrategy {
+  static const int _startHour = 6;   // 6:00 AM
+  static const int _endHour   = 19;  // exclusive — covers up to 6:59 PM
+
+  @override
+  ThemeData getTheme() => AppTheme.lightTheme;
+
+  @override
+  bool isActiveFor(DateTime now) {
+    final hour = now.hour;
+    return hour >= _startHour && hour < _endHour;
+  }
+}
+```
+```dart
+// lib/core/theme/night_theme_strategy.dart
+
+class NightThemeStrategy implements ThemeStrategy {
+  static const int _nightStartHour  = 19; // 7:00 PM
+  static const int _morningEndHour  = 6;  // 6:00 AM
+
+  @override
+  ThemeData getTheme() => AppTheme.darkTheme;
+
+  // The nighttime window wraps around midnight, so an OR condition is used
+  // instead of a simple range comparison.
+  @override
+  bool isActiveFor(DateTime now) {
+    final hour = now.hour;
+    return hour >= _nightStartHour || hour < _morningEndHour;
+  }
+}
+```
+**3. Context - ThemeContext**
+ThemeContext acts as the context object that manages which strategy is currently active. Instead of containing conditional logic to decide which theme to apply, it delegates the decision entirely to the selected strategy. This keeps the context simple and focused on coordinating the strategies rather than implementing them.
+
+ThemeContext also extends ChangeNotifier so that the Flutter widget tree rebuilds automatically whenever the active strategy changes. A background timer polls every minute so the theme switches at the correct hour even when the user keeps the app open across the 6 AM or 7 PM boundary.
+
+
+```dart
+// lib/core/theme/theme_context.dart
+
+class ThemeContext extends ChangeNotifier {
+  final List<ThemeStrategy> _autoStrategies;
+  ThemeStrategy _currentStrategy;
+  Timer? _pollingTimer;
+  bool _manualOverride = false;
+
+  ThemeContext({List<ThemeStrategy>? strategies})
+      : _autoStrategies = strategies ?? [DayThemeStrategy(), NightThemeStrategy()],
+        _currentStrategy = _resolve(
+          strategies ?? [DayThemeStrategy(), NightThemeStrategy()],
+          DateTime.now(),
+        ) {
+    _startPolling();
+  }
+
+  // Delegates to the active strategy — no theme logic lives here.
+  ThemeData get currentTheme => _currentStrategy.getTheme();
+
+  // Manual override: swap the strategy at runtime (e.g., user preference).
+  void setStrategy(ThemeStrategy strategy) {
+    _manualOverride = true;
+    _pollingTimer?.cancel();
+    _applyStrategy(strategy);
+  }
+
+  // Revert to automatic time-based selection.
+  void clearManualOverride() {
+    _manualOverride = false;
+    _autoSwitch();
+    _startPolling();
+  }
+
+  static ThemeStrategy _resolve(List<ThemeStrategy> strategies, DateTime now) {
+    return strategies.firstWhere(
+      (s) => s.isActiveFor(now),
+      orElse: () => strategies.last,
+    );
+  }
+
+  void _startPolling() {
+    _pollingTimer?.cancel();
+    _pollingTimer = Timer.periodic(const Duration(minutes: 1), (_) {
+      if (!_manualOverride) _autoSwitch();
+    });
+  }
+
+  void _autoSwitch() {
+    final best = _resolve(_autoStrategies, DateTime.now());
+    if (best.runtimeType != _currentStrategy.runtimeType) {
+      _applyStrategy(best);
+    }
+  }
+
+  void _applyStrategy(ThemeStrategy strategy) {
+    _currentStrategy = strategy;
+    notifyListeners();
+  }
+}
+```
+## 5. List of implemented features 
 ### c. Functionality that is context aware
 
 For the context-aware functionality, UniMarket implements an automatic theme adaptation mechanism that switches between light mode and dark mode depending on the time of day. The application automatically activates dark mode from 7:00 PM to 6:00 AM, while light mode is used during daytime hours.
@@ -38,4 +172,4 @@ This feature is considered context-aware because it uses contextual information 
 
 As a result, users can interact with the platform more comfortably without needing to manually adjust the theme settings, creating a more seamless and personalized user experience.
 
-## 5. Ethics Component
+## 6. Ethics Component
