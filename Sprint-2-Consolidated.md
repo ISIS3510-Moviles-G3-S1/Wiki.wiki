@@ -168,6 +168,64 @@ class ThemeContext extends ChangeNotifier {
   }
 }
 ```
+
+### 4.1.2 Decorator Design Pattern 
+To implement the feature that answers type 2 questions in UniMarket, the Decorator design pattern was adopted. The Decorator pattern allows behaviors to be added to individual objects dynamically, without affecting the behavior of other objects from the same class. In this solution, the “family of algorithms” corresponds to different recommendation and filtering rules that determine how items are prioritized and displayed to the user based on their interaction history.
+
+1. Abstract Component – RecommendationComponent
+RecommendationComponent acts as the abstract interface that defines the contract for all recommendation behaviors. This interface allows the system to interact with different recommendation decorators in a uniform way, enabling flexible composition of filtering and prioritization logic.
+
+```
+abstract class RecommendationComponent {
+  List<Listing> getRecommendations();
+}
+```
+
+2. Concrete Decorators – FrequentCategoryDecorator, NewItemDecorator, etc.
+Each decorator encapsulates a specific rule for filtering or prioritizing items. For example:
+FrequentCategoryDecorator filters items to show those from the categories the user interacts with most.
+NewItemDecorator prioritizes items uploaded recently.
+SavedItemDecorator can highlight or filter items the user has favorited.
+Decorators can be combined dynamically, allowing the recommendation system to answer questions like: “What are the categories the user interacts with most frequently, and how many new items have been uploaded to each of those categories?”
+
+```
+class FrequentCategoryDecorator implements RecommendationComponent {
+  final RecommendationComponent base;
+  final List<String> frequentCategories;
+
+  FrequentCategoryDecorator(this.base, this.frequentCategories);
+
+  @override
+  List<Listing> getRecommendations() {
+    return base.getRecommendations().where((l) => frequentCategories.contains(l.category)).toList();
+  }
+}
+```
+
+3. Context – RecommendationService
+RecommendationService acts as the context object that manages which decorators are applied. Instead of containing hardcoded logic for recommendations, it composes decorators based on real-time user interaction data (such as viewed categories, saved items, and upload dates). This enables the system to flexibly answer type 2 questions and adapt recommendations as the user interacts with the platform.
+
+```
+class RecommendationService {
+  RecommendationComponent _component;
+
+  RecommendationService({required List<Listing> allItems, required List<String> userFrequentCategories, ...}) {
+    _component = FrequentCategoryDecorator(
+      NewItemDecorator(
+        BaseRecommendationComponent(allItems),
+        ... // new item logic
+      ),
+      userFrequentCategories,
+    );
+  }
+
+  List<Listing> getRecommendations() => _component.getRecommendations();
+}
+```
+
+By using the Decorator pattern, UniMarket’s recommendation system can dynamically combine multiple rules and filters, providing context-aware answers to type 2 questions. This approach keeps the codebase modular and extensible, allowing new recommendation behaviors to be added without modifying existing logic. As a result, users receive personalized recommendations and insights (such as frequent categories and new item counts) directly within the “For You” page, enhancing their experience and engagement.
+
+
 ## 5. List of implemented features 
 
 ### b. Functionality that answers type 2 questions
