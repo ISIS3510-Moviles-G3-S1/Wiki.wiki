@@ -36,6 +36,26 @@ This domain model of UniMarket represents the core entities and relationships th
 ## 4. Architectural Patterns
 
 ### 4.1 Flutter
+### **MVVM Architectural Pattern**
+
+UniMarket follows the MVVM (Model–View–ViewModel) architectural pattern to organize the application into clear and independent layers. This pattern separates the data structure, the business logic, and the user interface, which improves maintainability, scalability, and testability in the mobile application.
+
+**1. Model Layer**
+
+The Model layer is responsible for representing the application data and defining its structure. In UniMarket, this layer is implemented through classes located in lib/models/ and lib/data/, such as Listing, Seller, ItemDetail, and ProfileModel. These classes describe the shape of the information handled by the application, including products, users, and profile-related data. The Model layer remains independent from the user interface and does not contain presentation logic.
+
+**2. ViewModel Layer**
+
+The ViewModel layer contains the application’s business logic and state management. In UniMarket, this layer is implemented in lib/view_models/ through classes such as HomeViewModel, BrowseViewModel, SellViewModel, and ProfileViewModel. These classes extend ChangeNotifier, which allows them to notify the View whenever data or state changes occur.
+
+The ViewModels act as an intermediary between the Models and the Views. They process the raw data, apply the required logic, and prepare the information in a way that is ready to be presented in the interface. For example, HomeViewModel manages featured listings, personalized recommendations, and save functionality, ensuring that the View receives organized and updated data.
+
+**3. View Layer**
+
+The View layer is responsible for rendering the user interface and displaying the information prepared by the ViewModels. In UniMarket, this layer is implemented through Flutter screens and widgets located in lib/views/screens/ and lib/views/widgets/. These components are built as StatelessWidget or StatefulWidget classes.
+
+The Views do not contain business logic; instead, they observe the ViewModels and react to changes in their state. UniMarket uses the Provider package to connect the View layer with the ViewModel layer, typically through patterns such as Consumer<HomeViewModel> or context.watch(). In this way, the Views update automatically when the underlying data changes and call ViewModel methods in response to user interactions.
+
 ### 4.1.1 Strategy Design Pattern - Context-Aware
 To implement the context-aware functionality in UniMarket, the Strategy design pattern was adopted. The Strategy pattern defines a family of behaviors, encapsulates each one in a separate class, and allows them to be used interchangeably. In this solution, the "family of algorithms" corresponds to different theming rules that determine how the application interface should be rendered depending on the time of day.
 
