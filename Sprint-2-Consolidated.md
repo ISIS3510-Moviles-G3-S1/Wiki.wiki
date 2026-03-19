@@ -169,6 +169,13 @@ class ThemeContext extends ChangeNotifier {
 }
 ```
 ## 5. List of implemented features 
+
+### b. Functionality that answers type 2 questions
+
+UniMarket implements a feature that directly answers type 2 questions, such as: “What are the categories the user interacts with most frequently, and how many new items have been uploaded to each of those categories?” The application tracks user interactions—like browsing, viewing, and saving items—to identify the top categories each user engages with. On the "For You" page, UniMarket displays these frequent categories and provides a count of new items uploaded to each, helping users quickly discover relevant and recently added products.
+
+This feature leverages real-time interaction data to present actionable insights, allowing users to see at a glance which categories are most active and what’s new in their areas of interest. By surfacing this information, UniMarket enables users to make informed decisions and stay up-to-date with the latest offerings in their preferred categories, directly addressing type 2 questions within the user experience.
+
 ### c. Functionality that is context aware
 
 For the context-aware functionality, UniMarket implements an automatic theme adaptation mechanism that switches between light mode and dark mode depending on the time of day. The application automatically activates dark mode from 7:00 PM to 6:00 AM, while light mode is used during daytime hours.
