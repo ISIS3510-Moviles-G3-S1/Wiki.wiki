@@ -175,7 +175,7 @@ To implement the feature that answers type 2 questions in UniMarket, the Decorat
 1. Abstract Component – RecommendationComponent
 RecommendationComponent acts as the abstract interface that defines the contract for all recommendation behaviors. This interface allows the system to interact with different recommendation decorators in a uniform way, enabling flexible composition of filtering and prioritization logic.
 
-```
+```dart
 abstract class RecommendationComponent {
   List<Listing> getRecommendations();
 }
@@ -188,7 +188,7 @@ NewItemDecorator prioritizes items uploaded recently.
 SavedItemDecorator can highlight or filter items the user has favorited.
 Decorators can be combined dynamically, allowing the recommendation system to answer questions like: “What are the categories the user interacts with most frequently, and how many new items have been uploaded to each of those categories?”
 
-```
+```dart
 class FrequentCategoryDecorator implements RecommendationComponent {
   final RecommendationComponent base;
   final List<String> frequentCategories;
@@ -205,7 +205,7 @@ class FrequentCategoryDecorator implements RecommendationComponent {
 3. Context – RecommendationService
 RecommendationService acts as the context object that manages which decorators are applied. Instead of containing hardcoded logic for recommendations, it composes decorators based on real-time user interaction data (such as viewed categories, saved items, and upload dates). This enables the system to flexibly answer type 2 questions and adapt recommendations as the user interacts with the platform.
 
-```
+```dart
 class RecommendationService {
   RecommendationComponent _component;
 
