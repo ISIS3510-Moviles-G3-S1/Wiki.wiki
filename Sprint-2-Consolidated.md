@@ -37,7 +37,7 @@ This domain model of UniMarket represents the core entities and relationships th
 
 ### 4.1 Flutter
 ### **MVVM Architectural Pattern**
-
+<img width="1435" height="506" alt="MVVM drawio" src="https://github.com/user-attachments/assets/5b291750-5039-4698-9787-f2e8d64d3ef4" />
 UniMarket follows the MVVM (Model–View–ViewModel) architectural pattern to organize the application into clear and independent layers. This pattern separates the data structure, the business logic, and the user interface, which improves maintainability, scalability, and testability in the mobile application.
 
 **1. Model Layer**
@@ -55,6 +55,10 @@ The ViewModels act as an intermediary between the Models and the Views. They pro
 The View layer is responsible for rendering the user interface and displaying the information prepared by the ViewModels. In UniMarket, this layer is implemented through Flutter screens and widgets located in lib/views/screens/ and lib/views/widgets/. These components are built as StatelessWidget or StatefulWidget classes.
 
 The Views do not contain business logic; instead, they observe the ViewModels and react to changes in their state. UniMarket uses the Provider package to connect the View layer with the ViewModel layer, typically through patterns such as Consumer<HomeViewModel> or context.watch(). In this way, the Views update automatically when the underlying data changes and call ViewModel methods in response to user interactions.
+
+**Rationale of the Design Choice**
+
+The MVVM pattern was selected because it provides a clear separation of responsibilities within the mobile application. The Model layer manages data, the ViewModel layer handles logic and state, and the View layer focuses only on presentation. This separation makes the codebase easier to maintain and extend, while also supporting reusable components and cleaner interaction between the interface and the application logic.
 
 ### 4.1.1 Strategy Design Pattern - Context-Aware
 To implement the context-aware functionality in UniMarket, the Strategy design pattern was adopted. The Strategy pattern defines a family of behaviors, encapsulates each one in a separate class, and allows them to be used interchangeably. In this solution, the "family of algorithms" corresponds to different theming rules that determine how the application interface should be rendered depending on the time of day.
