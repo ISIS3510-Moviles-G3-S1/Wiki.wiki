@@ -197,9 +197,10 @@ class ThemeContext extends ChangeNotifier {
 
 ### 4.1.2 Decorator Design Pattern 
 
-**Rationale for the usage of this pattern:** in this sprint, there was a clear necessity for having a flexible and scalable way to implement the recommendations system for the “For You” page, especially to answer complex, context-aware questions like “What categories does the user interact with most?” or “How many new items are available in those categories?”. The main reason for choosing the Decorator Pattern is that it allows us to add or combine different recommendation and filtering behaviors dynamically, without changing the core logic or affecting other parts of the system. In our case, each decorator represents a specific rule—like prioritizing new items, highlighting saved items, or filtering by frequently used categories. By stacking these decorators, we can easily adapt the recommendations to each user’s interaction history and preferences. This pattern keeps our code modular and easy to extend. If we want to add a new recommendation rule in the future, we can simply create a new decorator, rather than rewriting existing logic. This approach not only makes the system more maintainable, but also ensures that users get personalized and up-to-date recommendations as they use the app.
+**Rationale for the usage of this pattern:** in this sprint, there was a clear necessity for having a flexible and scalable way to implement the recommendations system for the “For You” page, especially to answer complex, context-aware questions like “What categories does the user interact with most?” or “How many new items are available in those categories?”. The main reason for choosing the Decorator Pattern is that it allows us to add or combine different recommendation and filtering behaviors dynamically, without changing the core logic or affecting other parts of the system. In our case, each decorator represents a specific rule, like for example, prioritizing new items, highlighting saved items, or filtering by frequently used categories. By stacking these decorators, we can easily adapt the recommendations to each user’s interaction history and preferences. This pattern keeps our code modular and easy to extend. If we want to add a new recommendation rule in the future, we can simply create a new decorator, rather than rewriting existing logic. This approach not only makes the system more maintainable, but also ensures that users get personalized and relevantrecommendations as they use the app.
 
-1. Abstract Component – RecommendationComponent
+**1. Abstract Component – RecommendationComponent**
+
 RecommendationComponent acts as the abstract interface that defines the contract for all recommendation behaviors. This interface allows the system to interact with different recommendation decorators in a uniform way, enabling flexible composition of filtering and prioritization logic.
 
 ```dart
@@ -208,7 +209,8 @@ abstract class RecommendationComponent {
 }
 ```
 
-2. Concrete Decorators – FrequentCategoryDecorator, NewItemDecorator, etc.
+**2. Concrete Decorators – FrequentCategoryDecorator, NewItemDecorator.**
+
 Each decorator encapsulates a specific rule for filtering or prioritizing items. For example:
 FrequentCategoryDecorator filters items to show those from the categories the user interacts with most.
 NewItemDecorator prioritizes items uploaded recently.
@@ -229,7 +231,8 @@ class FrequentCategoryDecorator implements RecommendationComponent {
 }
 ```
 
-3. Context – RecommendationService
+**3. Context – RecommendationService**
+
 RecommendationService acts as the context object that manages which decorators are applied. Instead of containing hardcoded logic for recommendations, it composes decorators based on real-time user interaction data (such as viewed categories, saved items, and upload dates). This enables the system to flexibly answer type 2 questions and adapt recommendations as the user interacts with the platform.
 
 ```dart
@@ -250,7 +253,7 @@ class RecommendationService {
 }
 ```
 
-By using the Decorator pattern, UniMarket’s recommendation system can dynamically combine multiple rules and filters, providing context-aware answers to type 2 questions. This approach keeps the codebase modular and extensible, allowing new recommendation behaviors to be added without modifying existing logic. As a result, users receive personalized recommendations and insights (such as frequent categories and new item counts) directly within the “For You” page, enhancing their experience and engagement.
+Overall, by using the Decorator pattern, UniMarket’s recommendation system can dynamically combine multiple rules and filters, providing context-aware answers to type 2 questions. This approach keeps the codebase modular and extensible, allowing new recommendation behaviors to be added without modifying existing logic. As a result, users receive personalized recommendations and insights (such as frequent categories and new item counts) directly within the “For You” page, enhancing their experience and engagement.
 
 
 ## 5. List of implemented features 
