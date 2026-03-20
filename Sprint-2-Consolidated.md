@@ -461,6 +461,41 @@ private func classifyImageWithVision(
 }
 ```
 
+**5. Client - ClothingAnalysisViewModel**
+This last element represents the facade's client. Thanks to the facade pattern, the ViewModel's interaction with the complex ML subsystems is remarkably simple. It doesn't need to know about Vision, Core ML, Core Image, or any of the internal coordination logic.
+The ViewModel simply calls the facade's single method and handles the result or error. This demonstrates the primary benefit of the Facade pattern: dramatically simplified client code.
+
+
+```dart
+class ClothingAnalysisViewModel: ObservableObject {
+    @Published var isAnalyzing = false
+    @Published var analysisResult: AnalysisResult?
+    
+    private let coreMLFacade = CoreMLAnalysisFacade()
+    
+    func analyzeImage(_ image: UIImage) {
+        isAnalyzing = true
+        
+        Task {
+            do {
+                // Single facade call replaces dozens of lines of subsystem code
+                let result = try await coreMLFacade.analyzeImage(image)
+                
+                await MainActor.run {
+                    self.analysisResult = result
+                    self.isAnalyzing = false
+                }
+            } catch let error as AnalysisError {
+                await MainActor.run {
+                    self.errorMessage = error.errorDescription
+                    self.isAnalyzing = false
+                }
+            }
+        }
+    }
+}
+```
+
 
 
 
