@@ -266,7 +266,7 @@ Overall, by using the Decorator pattern, UniMarket’s recommendation system can
 
 ### 4.2. Swift 
 
-### **MVVM Architectural Pattern**
+**MVVM Architectural Pattern**
 
 (Digrama)
 
@@ -304,7 +304,7 @@ In the Swift application some examples are:
 
 This layer is completely focused on the rendering and user interaction leavinf the data preparation and management to the other two layers. 
 
-### **4.2.1. Fasade pattern**
+## **4.2.1. Singleton pattern**
 
 
 
@@ -328,7 +328,10 @@ This feature is considered context-aware because it uses contextual information 
 
 As a result, users can interact with the platform more comfortably without needing to manually adjust the theme settings, creating a more seamless and personalized user experience.
 
-### d. Functionality that uses external services
+### d. Functionality that is considered smart features.
+### e. Functionality that allows users authentication
+
+### f. Functionality that uses external services
 
 This functionality implements an AI-powered image analysis feature that uses Apple's Core ML framework as an external machine learning service. When a user uploads a clothing photo the application automatically analyzes the image through Apple's Vision framework. This external service processes the image and returns classification results identifying the clothing category (such as shirt, pants, dress, or shoes), dominant colors, style attributes, and patterns, which then automatically populate the listing form with relevant tags.
 
