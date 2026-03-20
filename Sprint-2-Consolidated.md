@@ -314,10 +314,13 @@ The primary goal of this pattern is to hide the intricate details of coordinatin
 CoreMLAnalysisFacade acts as the facade that provides a single, simplified entry point for the entire image analysis process. This class encapsulates all the complexity of working with multiple subsystems and presents a clean interface to the rest of the application.
 
 The facade coordinates four major subsystems:
-•Vision Framework: Handles ML model inference and image classification
-•Core ML: Manages the MobileNetV2 machine learning model
-•ColorAnalyzer: Extracts dominant colors from images using Core Image
-•ClothingCategoryMapper: Maps technical ImageNet labels to user-friendly categories
+*Vision Framework: Handles ML model inference and image classification
+
+*Core ML: Manages the MobileNetV2 machine learning model
+
+*ColorAnalyzer: Extracts dominant colors from images using Core Image
+
+*ClothingCategoryMapper: Maps technical ImageNet labels to user-friendly categories
 
 
 
