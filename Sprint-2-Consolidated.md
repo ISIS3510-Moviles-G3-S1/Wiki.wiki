@@ -509,7 +509,9 @@ class ClothingAnalysisViewModel: ObservableObject {
 
 In this case, Singleton is used by creating one shared instance of the ProductService and making this instance globally accessible. 
 
-1. Static Shared instance
+**1. Static Shared instance**
+
+The static shared instance (static let shared = ProductService()) is responsible for creating and holding the single instance of the class. Because it is declared as static, it belongs to the class rather than any object, ensuring that only one instance is created and shared across the entire application.
 
 ```swift
 final class ProductService {
@@ -519,6 +521,60 @@ final class ProductService {
     private let collectionName = "listings"
 ```
 
+**2. Private Initializer**
+The private initializer (private init() {}) prevents other parts of the code from creating new instances of the class using ProductService(). By restricting initialization, it enforces the rule that only the shared instance can exist, which is essential for maintaining the Singleton pattern.
+
+```swift
+final class ProductService {
+    static let shared = ProductService()
+
+    private let db = Firestore.firestore()
+    private let collectionName = "listings"
+
+    private init() {}
+
+    func observeProducts(onChange: @escaping (Result<[Product], Error>) -> Void) -> ListenerRegistration {
+        db.collection(collectionName)
+            .order(by: "createdAt", descending: true)
+            .addSnapshotListener { snapshot, error in
+                if let error {
+                    onChange(.failure(error))
+                    return
+                }
+
+                guard let documents = snapshot?.documents else {
+                    onChange(.success([]))
+                    return
+                }
+
+                Task { @MainActor in
+                    let products = documents.compactMap(Self.makeProduct(from:))
+                    onChange(.success(products))
+                }
+            }
+    }
+```
+
+**3. Global Access Point**
+
+The global access point (ProductService.shared) provides a consistent and convenient way for any part of the application to access the single instance. Instead of creating new objects, all components use this shared reference, ensuring they interact with the same instance and maintain consistent behavior.
+
+```swift
+final class ProductStore: ObservableObject {
+    @Published private(set) var products: [Product] = []
+    @Published private(set) var isLoading = false
+    @Published var errorMessage: String?
+
+    private let service: ProductService
+    private var listener: ListenerRegistration?
+
+    init(service: ProductService? = nil) {
+        self.service = service ?? ProductService.shared
+        startListening()
+    }
+```
+
+**4. How the pattern works?**
 
 
 **Rationale**
