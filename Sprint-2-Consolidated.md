@@ -327,8 +327,6 @@ The facade coordinates four major subsystems:
 ```dart
 // lib/features/clothing_analysis/services/CoreMLAnalysisFacade.swift
 
-/// FACADE PATTERN IMPLEMENTATION
-/// Provides a simplified, high-level interface to complex Core ML and Vision frameworks
 class CoreMLAnalysisFacade: NSObject {
     
     // MARK: - Subsystem Components (Hidden from clients)
@@ -336,8 +334,6 @@ class CoreMLAnalysisFacade: NSObject {
     private let categoryMapper = ClothingCategoryMapper()
     private lazy var mlModel: MLModel? = { return try? loadMLModel() }()
     
-    /// Single, simplified interface - the facade method
-    /// Hides all complexity of coordinating Vision, Core ML, Color Analysis, and Mapping
     func analyzeImage(_ image: UIImage) async throws -> AnalysisResult {
         let startTime = Date()
         
@@ -392,8 +388,76 @@ class CoreMLAnalysisFacade: NSObject {
         _ results: [FallbackPrediction],
         colors: [String]
     ) -> (category: String, tags: [ClothingTag], maxConfidence: Double) {
-        // Complex mapping and tag creation logic hidden here
-        // ...
+    }
+}
+```
+
+**2. Subsystem 1 - ColorAnalyzer**
+
+The ColorAnalyzer file is a specialized subsystem responsible for extracting dominant colors from clothing images using Core Image filters. This component encapsulates the complexity of working with CIFilter, CIContext, and pixel-level image processing.
+
+
+```dart
+class ColorAnalyzer {
+    
+    func extractDominantColors(from image: UIImage, count: Int = 3) -> [String] {
+        guard let ciImage = CIImage(image: image) else {
+            return ["Unknown"]
+        }
+        
+        guard let dominantColor = extractDominantColor(from: ciImage) else {
+            return ["Unknown"]
+        }
+        
+        var colors = [colorNameFromRGB(dominantColor)]
+        
+        if count > 1 {
+            colors.append(contentsOf: getComplementaryColors(for: colors[0]))
+        }
+        
+        return Array(colors.prefix(count))
+    }
+}
+
+```
+
+
+**3. Subsystem 2 - ClothingCategoryMapper**
+
+```dart
+class ClothingCategoryMapper {
+    
+    func mapToClothingCategory(_ identifier: String) -> String {
+        let lowercased = identifier.lowercased()
+        
+        if lowercased.contains("shirt") || lowercased.contains("t-shirt") ||
+           lowercased.contains("tee") || lowercased.contains("jersey") {
+            return "Shirt"
+        }
+        
+        if lowercased.contains("pants") || lowercased.contains("jean") ||
+           lowercased.contains("denim") {
+            return "Pants"
+        }
+        
+        // Additional mappings for dress, shoes, jacket, accessories...
+        
+        return "Clothing"
+    }
+    
+    func inferStyle(from category: String, colors: [String]) -> String {
+        if category == "Suit" || category == "Jacket" {
+            if colors.contains("Black") || colors.contains("Navy") {
+                return "Formal"
+            }
+        }
+        
+        let brightColors = ["Yellow", "Cyan", "Magenta"]
+        if colors.contains(where: { brightColors.contains($0) }) {
+            return "Casual"
+        }
+        
+        return "Casual"
     }
 }
 ```
