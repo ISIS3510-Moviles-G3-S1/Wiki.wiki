@@ -351,14 +351,12 @@ class CoreMLAnalysisFacade: NSObject {
         // Coordinate subsystem 3: Category mapping and tag creation
         let (category, tags, maxConfidence) = processClassificationResults(
             visionResults,
-            colors: colors
-        )
+            colors: colors)
         
         // Coordinate subsystem 4: Style and pattern inference
         let style = categoryMapper.inferStyle(from: category, colors: colors)
         let pattern = categoryMapper.inferPattern(
-            from: visionResults.first?.identifier ?? ""
-        )
+            from: visionResults.first?.identifier ?? "")
         
         // Calculate performance metrics
         let processingTimeMs = Int(Date().timeIntervalSince(startTime) * 1000)
@@ -371,8 +369,7 @@ class CoreMLAnalysisFacade: NSObject {
             confidence: maxConfidence,
             processingTimeMs: processingTimeMs,
             allTags: tags,
-            timestamp: Date()
-        )
+            timestamp: Date())
     }
 }
 ```
@@ -389,12 +386,10 @@ class ColorAnalyzer {
     
     func extractDominantColors(from image: UIImage, count: Int = 3) -> [String] {
         guard let ciImage = CIImage(image: image) else {
-            return ["Unknown"]
-        }
+            return ["Unknown"]}
         
         guard let dominantColor = extractDominantColor(from: ciImage) else {
-            return ["Unknown"]
-        }
+            return ["Unknown"]}
         var colors = [colorNameFromRGB(dominantColor)]
         
         if count > 1 {
@@ -478,7 +473,7 @@ class ClothingAnalysisViewModel: ObservableObject {
         
         Task {
             do {
-                // Single facade call replaces dozens of lines of subsystem code
+                // This single facade call replaces dozens of lines of subsystem code
                 let result = try await coreMLFacade.analyzeImage(image)
                 
                 await MainActor.run {
