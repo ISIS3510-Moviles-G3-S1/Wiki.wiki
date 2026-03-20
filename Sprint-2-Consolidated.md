@@ -259,7 +259,7 @@ class RecommendationService {
 
 Overall, by using the Decorator pattern, UniMarket’s recommendation system can dynamically combine multiple rules and filters, providing context-aware answers to type 2 questions. This approach keeps the codebase modular and extensible, allowing new recommendation behaviors to be added without modifying existing logic. As a result, users receive personalized recommendations and insights (such as frequent categories and new item counts) directly within the “For You” page, enhancing their experience and engagement.
 
-4.2. Swift 
+### 4.2. Swift 
 
 **MVVM Architectural Pattern**
 
@@ -299,7 +299,7 @@ In the Swift application some examples are:
 
 This layer is completely focused on the rendering and user interaction leavinf the data preparation and management to the other two layers. 
 
-**4.2.1. Singleton pattern**
+## **4.2.1. Singleton pattern**
 
 
 
