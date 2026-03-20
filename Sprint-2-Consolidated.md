@@ -509,7 +509,8 @@ class ClothingAnalysisViewModel: ObservableObject {
 
 In this case, Singleton is used by creating one shared instance of the ProductService and making this instance globally accessible. 
 
-1. Static Shared instance 
+1. Static Shared instance
+
 
 
 **Rationale**
