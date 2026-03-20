@@ -283,6 +283,22 @@ The view model layer is where most presentation logic lives. The main classes in
 * Keeping track of state that is specific to each screen in the application.
 * Exposing @​Published state for the UI
 
+In the UniMarket Swift application some of the View Model examples are: 
+* Search​View​Model manages query, filters, sorting, and computes filtered​Products.
+* Upload​Product​View​Model manages selected photos, form input, validation, image upload, and product publishing.
+* Product​Detail​View​Model adapts a Product into detail-screen state and controls favorite/edit behavior. 
+
+**View Layer** 
+
+The view layer is built with SwiftUI. Views are responsible for layout, bindings, navigation, and user interaction. The main classes in this layer are the RootView, SearchView, ProductDetailView, Upload Product View and Profile View. Each of our views has their own local UI stated managed with @State, a respective ViewModel referenced by @StateObject and a general state with the @EnvironmentObject. 
+
+In the Swift application some examples are: 
+* Search​View uses @​State​Object private var vm = ​Search​View​Model() and also consumes @​Environment​Object private var product​Store.
+* Product​Detail​View creates Product​Detail​View​Model in its initializer and reads shared chat/product stores.
+* Root​View uses Session​Manager to decide whether to show loading, auth flow, or main tabs.
+
+This layer is completely focused on the rendering and user interaction leavinf the data preparation and management to the other two layers. 
+
 ## 5. List of implemented features 
 
 ### b. Functionality that answers type 2 questions
