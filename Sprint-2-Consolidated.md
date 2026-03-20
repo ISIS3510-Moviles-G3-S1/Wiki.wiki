@@ -362,7 +362,6 @@ class CoreMLAnalysisFacade: NSObject {
         
         // Calculate performance metrics
         let processingTimeMs = Int(Date().timeIntervalSince(startTime) * 1000)
-        
         // Return unified result - client receives clean, structured data
         return AnalysisResult(
             category: category,
@@ -375,20 +374,6 @@ class CoreMLAnalysisFacade: NSObject {
             timestamp: Date()
         )
     }
-    
-    // MARK: - Private coordination methods (Hidden complexity)
-    
-    private func classifyImage(ciImage: CIImage) async throws 
-        -> [FallbackPrediction] {
-        // Complex Vision framework interaction hidden here
-        // ...
-    }
-    
-    private func processClassificationResults(
-        _ results: [FallbackPrediction],
-        colors: [String]
-    ) -> (category: String, tags: [ClothingTag], maxConfidence: Double) {
-    }
 }
 ```
 
@@ -398,6 +383,8 @@ The ColorAnalyzer file is a specialized subsystem responsible for extracting dom
 
 
 ```dart
+// lib/features/clothing_analysis/services/ColorAnalyzer.swift
+
 class ColorAnalyzer {
     
     func extractDominantColors(from image: UIImage, count: Int = 3) -> [String] {
@@ -408,13 +395,11 @@ class ColorAnalyzer {
         guard let dominantColor = extractDominantColor(from: ciImage) else {
             return ["Unknown"]
         }
-        
         var colors = [colorNameFromRGB(dominantColor)]
         
         if count > 1 {
             colors.append(contentsOf: getComplementaryColors(for: colors[0]))
         }
-        
         return Array(colors.prefix(count))
     }
 }
@@ -423,41 +408,55 @@ class ColorAnalyzer {
 
 
 **3. Subsystem 2 - ClothingCategoryMapper**
+This file encapsulates the business logic for translating technical ImageNet classification labels (like "jersey, T-shirt, tee shirt") into simplified, user-friendly categories (like "Shirt"). It also infers additional attributes such as style and pattern based on contextual analysis.
+This subsystem contains extensive mapping rules and heuristics that would clutter the facade if implemented directly within it. By separating this logic, the facade remains focused on coordination rather than domain-specific rules.
 
 ```dart
-class ClothingCategoryMapper {
-    
-    func mapToClothingCategory(_ identifier: String) -> String {
-        let lowercased = identifier.lowercased()
-        
-        if lowercased.contains("shirt") || lowercased.contains("t-shirt") ||
-           lowercased.contains("tee") || lowercased.contains("jersey") {
-            return "Shirt"
-        }
-        
-        if lowercased.contains("pants") || lowercased.contains("jean") ||
-           lowercased.contains("denim") {
-            return "Pants"
-        }
-        
-        // Additional mappings for dress, shoes, jacket, accessories...
-        
-        return "Clothing"
+// lib/features/clothing_analysis/services/ClothingCategoryMapper.swift
+```
+
+
+**4. Subsystem 3 - Vision Framework + Core ML Integration**
+The most complex subsystem involves coordinating Apple's Vision framework with the Core ML model. The facade encapsulates model loading, Vision request configuration, asynchronous handling, and result processing.
+
+```dart
+// Within CoreMLAnalysisFacade.swift
+
+private func loadMLModel() throws -> MLModel {
+    guard let modelURL = Bundle.main.url(
+        forResource: "MobileNetV2", 
+        withExtension: "mlmodelc"
+    ) else {
+        throw AnalysisError.modelLoadFailed
     }
-    
-    func inferStyle(from category: String, colors: [String]) -> String {
-        if category == "Suit" || category == "Jacket" {
-            if colors.contains("Black") || colors.contains("Navy") {
-                return "Formal"
+    return try MLModel(contentsOf: modelURL)
+}
+
+private func classifyImageWithVision(
+    ciImage: CIImage, 
+    model: MLModel
+) async throws -> [FallbackPrediction] {
+    try await withCheckedThrowingContinuation { continuation in
+        let visionModel = try VNCoreMLModel(for: model)
+        let request = VNCoreMLRequest(model: visionModel) { request, error in
+            guard let observations = request.results 
+                as? [VNClassificationObservation] else {
+                continuation.resume(returning: self.createFallbackPredictions())
+                return
             }
+            
+            let mapped = observations.prefix(5).map {
+                FallbackPrediction(
+                    identifier: $0.identifier, 
+                    confidence: Double($0.confidence)
+                )
+            }
+            continuation.resume(returning: mapped)
         }
         
-        let brightColors = ["Yellow", "Cyan", "Magenta"]
-        if colors.contains(where: { brightColors.contains($0) }) {
-            return "Casual"
-        }
-        
-        return "Casual"
+        request.imageCropAndScaleOption = .centerCrop
+        let handler = VNImageRequestHandler(ciImage: ciImage, options: [:])
+        try handler.perform([request])
     }
 }
 ```
