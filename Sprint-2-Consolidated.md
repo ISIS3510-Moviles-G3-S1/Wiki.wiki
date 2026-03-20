@@ -575,6 +575,23 @@ final class ProductStore: ObservableObject {
 ```
 
 **4. How the pattern works?**
+1. App creates one shared ProductStore instance:
+
+2. That instance is injected uno the whole app:
+
+3. The upload screen reads the shared store:
+
+4. When the user taps Publish, the view model uses the shared store:
+
+5. The view model forwards the request:
+
+6. ProductStore defaults to the singleton service:
+
+7. Singleton definition:
+
+
+
+
 
 
 **Rationale**
