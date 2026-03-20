@@ -328,4 +328,10 @@ This feature is considered context-aware because it uses contextual information 
 
 As a result, users can interact with the platform more comfortably without needing to manually adjust the theme settings, creating a more seamless and personalized user experience.
 
+### d. Functionality that uses external services
+
+This functionality implements an AI-powered image analysis feature that uses Apple's Core ML framework as an external machine learning service. When a user uploads a clothing photo the application automatically analyzes the image through Apple's Vision framework. This external service processes the image and returns classification results identifying the clothing category (such as shirt, pants, dress, or shoes), dominant colors, style attributes, and patterns, which then automatically populate the listing form with relevant tags.
+
+As a result, users can create clothing listings in seconds without manually typing the descriptions. This automation significantly reduces friction in the selling process, encouraging more students to participate in second-hand clothing exchange and directly supporting UniMarket's sustainability mission.
+
 ## 6. Ethics Component
