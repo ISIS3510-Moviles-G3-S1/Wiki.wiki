@@ -261,13 +261,13 @@ Overall, by using the Decorator pattern, UniMarket’s recommendation system can
 
 4.2. Swift 
 
-**MVVM Architectural Pattern
+**MVVM Architectural Pattern**
 
 (Digrama)
 
 In the Swift application we are also using a MVVM (Model - View - Model - View) pattern, this helps us to separate domain data, presentation logic and UI. We are using a combination of feature specific view models with shared observable stores for global state such as authentication, products, and chat. This makes the app easier to maintain, better aligned with SwiftUI’s data flow, and more scalable as features grow.
 
-**1. Model Layer
+**1. Model Layer**
 
 In the model layer we are defining the app data and business entries. Here we have the plain types that represent the domain not the UI. The main model classes we have are: Product, User, UserProfile. 
 
@@ -275,7 +275,7 @@ For example, Product stores marketplace data like title, price, seller​Name, t
 
 In our application we have a lightweight model layer so focuses on data representation and leave to the other components the UI behavior.
 
-**2. ViewModel Layer
+**2. ViewModel Layer**
 
 The view model layer is where most presentation logic lives. The main classes in this layer are the SearchViewModel, ProductDetailViewModel, ProfileViewModel, UploadProductViewMode. This layer is in charge of:
 * Transforming raw data into values that the UI can understand.
