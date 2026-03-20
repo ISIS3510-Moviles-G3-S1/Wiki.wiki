@@ -273,7 +273,7 @@ Overall, by using the Decorator pattern, UniMarket’s recommendation system can
 
 **MVVM Architectural Pattern**
 
-<img width="1600" height="1095" alt="image" src="https://github.com/user-attachments/assets/ab646204-d7b0-4054-b8da-a67191af9a3a" />
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/ab646204-d7b0-4054-b8da-a67191af9a3a" />
 
 In the Swift application we are also using a MVVM (Model - View - Model - View) pattern, this helps us to separate domain data, presentation logic and UI. We are using a combination of feature specific view models with shared observable stores for global state such as authentication, products, and chat. This makes the app easier to maintain, better aligned with SwiftUI’s data flow, and more scalable as features grow.
 
