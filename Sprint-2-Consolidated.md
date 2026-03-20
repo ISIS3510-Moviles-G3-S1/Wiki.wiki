@@ -324,6 +324,80 @@ The facade coordinates four major subsystems:
 * ClothingCategoryMapper: Maps technical ImageNet labels to user-friendly categories
 
 
+```dart
+// lib/features/clothing_analysis/services/CoreMLAnalysisFacade.swift
+
+/// FACADE PATTERN IMPLEMENTATION
+/// Provides a simplified, high-level interface to complex Core ML and Vision frameworks
+class CoreMLAnalysisFacade: NSObject {
+    
+    // MARK: - Subsystem Components (Hidden from clients)
+    private let colorAnalyzer = ColorAnalyzer()
+    private let categoryMapper = ClothingCategoryMapper()
+    private lazy var mlModel: MLModel? = { return try? loadMLModel() }()
+    
+    /// Single, simplified interface - the facade method
+    /// Hides all complexity of coordinating Vision, Core ML, Color Analysis, and Mapping
+    func analyzeImage(_ image: UIImage) async throws -> AnalysisResult {
+        let startTime = Date()
+        
+        // Validate input
+        guard let ciImage = CIImage(image: image) else {
+            throw AnalysisError.invalidImage
+        }
+        
+        // Coordinate subsystem 1: Color extraction
+        let colors = colorAnalyzer.extractDominantColors(from: image, count: 3)
+        
+        // Coordinate subsystem 2: Vision + Core ML classification
+        let visionResults = try await classifyImage(ciImage: ciImage)
+        
+        // Coordinate subsystem 3: Category mapping and tag creation
+        let (category, tags, maxConfidence) = processClassificationResults(
+            visionResults,
+            colors: colors
+        )
+        
+        // Coordinate subsystem 4: Style and pattern inference
+        let style = categoryMapper.inferStyle(from: category, colors: colors)
+        let pattern = categoryMapper.inferPattern(
+            from: visionResults.first?.identifier ?? ""
+        )
+        
+        // Calculate performance metrics
+        let processingTimeMs = Int(Date().timeIntervalSince(startTime) * 1000)
+        
+        // Return unified result - client receives clean, structured data
+        return AnalysisResult(
+            category: category,
+            colors: colors.isEmpty ? ["Unknown"] : colors,
+            style: style,
+            pattern: pattern,
+            confidence: maxConfidence,
+            processingTimeMs: processingTimeMs,
+            allTags: tags,
+            timestamp: Date()
+        )
+    }
+    
+    // MARK: - Private coordination methods (Hidden complexity)
+    
+    private func classifyImage(ciImage: CIImage) async throws 
+        -> [FallbackPrediction] {
+        // Complex Vision framework interaction hidden here
+        // ...
+    }
+    
+    private func processClassificationResults(
+        _ results: [FallbackPrediction],
+        colors: [String]
+    ) -> (category: String, tags: [ClothingTag], maxConfidence: Double) {
+        // Complex mapping and tag creation logic hidden here
+        // ...
+    }
+}
+```
+
 
 
 
