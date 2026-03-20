@@ -266,7 +266,7 @@ Overall, by using the Decorator pattern, UniMarket’s recommendation system can
 
 ### 4.2. Swift 
 
-**MVVM Architectural Pattern**
+### **MVVM Architectural Pattern**
 
 (Digrama)
 
@@ -304,7 +304,7 @@ In the Swift application some examples are:
 
 This layer is completely focused on the rendering and user interaction leavinf the data preparation and management to the other two layers. 
 
-## **4.2.1. Singleton pattern**
+### **4.2.1. Fasade pattern**
 
 
 
