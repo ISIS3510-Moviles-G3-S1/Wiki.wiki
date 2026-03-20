@@ -577,26 +577,111 @@ final class ProductStore: ObservableObject {
 **4. How the pattern works?**
 1. App creates one shared ProductStore instance:
 
+```swift
+@StateObject private var productStore = ProductStore()
+```
 2. That instance is injected uno the whole app:
+```swift
+RootView()
+    .environmentObject(productStore)
+```
 
 3. The upload screen reads the shared store:
+```swift
+@EnvironmentObject private var productStore: ProductStore
+```
 
 4. When the user taps Publish, the view model uses the shared store:
+```swift
+let didPublish = await vm.postProduct(using: productStore)
+```
 
 5. The view model forwards the request:
+```swift
+let product = try await productStore.createProduct(input: input)
+```
 
 6. ProductStore defaults to the singleton service:
+```swift
+init(service: ProductService? = nil) {
+    self.service = service ?? ProductService.shared
+}
+```
 
 7. Singleton definition:
+```swift
+final class ProductService {
+    static let shared = ProductService()
+    private init() {}
+}
+```
 
+That static let shared means there is one global Product​Service instance. The private init() prevents other parts of the app from creating extra instances directly.
 
+Inside create​Product, that singleton performs the real work: 
 
+```swift
+ func createProduct(input: CreateProductInput) async throws -> Product {
+        guard let currentUser = Auth.auth().currentUser else {
+            throw ProductServiceError.notAuthenticated
+        }
 
+        // 1. Reserve the Firestore document ID first
+        let document = db.collection(collectionName).document()
+        let realListingID = document.documentID
 
+        // 2. Upload images using the real listing ID
+        var imageURLs: [String] = []
+        for (index, imageData) in input.imagesData.enumerated() {
+            guard let uiImage = UIImage(data: imageData) else { continue }
+            let url = try await ImageUploadService.uploadListingImage(
+                uiImage,
+                listingId: realListingID,
+                index: index
+            )
+            imageURLs.append(url)
+        }
+
+        // 3. Write Firestore document with the correct image URLs
+        let sellerName = resolvedSellerName(from: currentUser)
+        let tags = makeTags(
+            from: input.title,
+            description: input.description,
+            condition: input.conditionTag
+        )
+
+        let data: [String: Any] = [
+            "sellerId": currentUser.uid,
+            "title": input.title,
+            "price": input.price,
+            "sellerName": sellerName,
+            "conditionTag": input.conditionTag,
+            "tags": tags,
+            "rating": 0,
+            "imageName": "",
+            "description": input.description,
+            "createdAt": FieldValue.serverTimestamp(),
+            "soldAt": NSNull(),
+            "imagePath": imageURLs.first as Any,
+            "imageURLs": imageURLs,
+            "status": ProductStatus.active.rawValue
+        ]
+
+        try await document.setData(data)
+        let snapshot = try await document.getDocument()
+
+        guard let product = Self.makeProduct(from: snapshot) else {
+            throw ProductServiceError.invalidProductData
+        }
+
+        return product
+    }
+```
+
+This class checks the logged-in Firebase user, creates a Firestore document ID, uploads images, writes the listing to Firestore and returns the created Product
 
 **Rationale**
 The Singleton pattern is used in this app to ensure that certain services, such as ProductService and AnalyticsService, have only one shared instance throughout the entire application. This is important because these services manage centralized operations like database access and analytics tracking, where having multiple instances could lead to inconsistent behavior, duplicated work, or unnecessary resource usage. By using a Singleton, the app maintains a single source of truth, ensures consistent logic across all components, and simplifies access to these services from different parts of the codebase without needing to repeatedly pass instances around.
-
 
 
 
