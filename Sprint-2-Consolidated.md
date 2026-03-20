@@ -511,6 +511,14 @@ In this case, Singleton is used by creating one shared instance of the ProductSe
 
 1. Static Shared instance
 
+```swift
+final class ProductService {
+    static let shared = ProductService()
+
+    private let db = Firestore.firestore()
+    private let collectionName = "listings"
+```
+
 
 
 **Rationale**
