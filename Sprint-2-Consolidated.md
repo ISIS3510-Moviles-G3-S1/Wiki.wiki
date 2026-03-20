@@ -288,7 +288,7 @@ In the UniMarket Swift application some of the View Model examples are:
 * Upload​Product​View​Model manages selected photos, form input, validation, image upload, and product publishing.
 * Product​Detail​View​Model adapts a Product into detail-screen state and controls favorite/edit behavior. 
 
-**View Layer** 
+**3. View Layer** 
 
 The view layer is built with SwiftUI. Views are responsible for layout, bindings, navigation, and user interaction. The main classes in this layer are the RootView, SearchView, ProductDetailView, Upload Product View and Profile View. Each of our views has their own local UI stated managed with @State, a respective ViewModel referenced by @StateObject and a general state with the @EnvironmentObject. 
 
@@ -299,7 +299,15 @@ In the Swift application some examples are:
 
 This layer is completely focused on the rendering and user interaction leavinf the data preparation and management to the other two layers. 
 
+**4.2.1. Singleton pattern**
+
+
+
 ## 5. List of implemented features 
+
+### a. Functionality that uses at least one sensor in the phone
+
+One of the key functionalities of the app is a built-in phone sensor: the camera. This feature allows users to directly capture photos of clothing items they want to sell by opening the in-app camera, instead of relying on external tools or uploading existing images. By integrating the camera sensor into the selling flow, the app makes the process faster and more convenient, encouraging users to create listings in the moment. This also improves the quality and authenticity of product images, which can increase buyer trust and engagement. Overall, this functionality adds value by simplifying the user experience while helping sellers present their items more effectively.
 
 ### b. Functionality that answers type 2 questions
 
