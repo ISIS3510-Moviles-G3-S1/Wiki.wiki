@@ -304,7 +304,22 @@ In the Swift application some examples are:
 
 This layer is completely focused on the rendering and user interaction leavinf the data preparation and management to the other two layers. 
 
-## **4.2.1. Singleton pattern**
+## **4.2.1. Facade pattern**
+To implement the AI-powered clothing analysis functionality in UniMarket, the Facade design pattern was adopted. This pattern provides a simplified, unified interface to a complex subsystem of classes, frameworks, and operations. In this solution, the "complex subsystem" consists of multiple specialized components: Apple's Vision framework for image classification, Core ML for machine learning inference, Core Image for color extraction, and custom mapping logic for translating technical labels into user-friendly clothing categories.
+
+The primary goal of this pattern is to hide the intricate details of coordinating these different systems behind a single, easy-to-use interface. Instead of requiring the ViewModel to understand Vision requests, Core ML model loading, color analysis algorithms, and category mapping rules, it simply calls one method on the facade and receives structured results. The components of the pattern are shown below:
+
+**1. Facade - CoreMLAnalysisFacade**
+
+CoreMLAnalysisFacade acts as the facade that provides a single, simplified entry point for the entire image analysis process. This class encapsulates all the complexity of working with multiple subsystems and presents a clean interface to the rest of the application.
+
+The facade coordinates four major subsystems:
+•Vision Framework: Handles ML model inference and image classification
+•Core ML: Manages the MobileNetV2 machine learning model
+•ColorAnalyzer: Extracts dominant colors from images using Core Image
+•ClothingCategoryMapper: Maps technical ImageNet labels to user-friendly categories
+
+
 
 
 
