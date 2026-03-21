@@ -815,7 +815,12 @@ This feature is considered context-aware because it uses contextual information 
 As a result, users can interact with the platform more comfortably without needing to manually adjust the theme settings, creating a more seamless and personalized user experience.
 
 ### d. Functionality that is considered smart features.
+
+The smart notification system represents an intelligent user re-engagement feature that leverages customer data to enhance app interaction. When users haven't logged in for more than three days, the system automatically displays a welcoming pop-up message on the home screen saying "We miss you! New items are waiting for you," encouraging them to explore fresh content. This approach is considered a smart feature because it uses historical login data to identify inactive periods and delivers personalized, timely reminders that feel natural and non-intrusive, rather than sending generic push notifications. By analyzing user behavior patterns, the system ensures notifications are only shown when truly needed, creating a more personalized and engaging experience that respects user preferences while gently guiding them back to the app.
+
 ### e. Functionality that allows users authentication
+
+The authentication system is built using Firebase Auth and Firestore, providing secure user management with email and password sign-in capabilities. Users can create accounts through a sign-up process that stores their profile information in Firestore, while the sign-in flow validates credentials and maintains session state through a Provider-based architecture. The SessionViewModel handles authentication state changes, automatically updating user login timestamps to track activity patterns. This implementation ensures secure, persistent sessions across app restarts.
 
 ### f. Functionality that uses external services
 
