@@ -401,6 +401,7 @@ Overall, by using the Decorator pattern, UniMarket’s recommendation system can
 **MVVM Architectural Pattern**
 
 <img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/ab646204-d7b0-4054-b8da-a67191af9a3a" />
+<img width="577" height="480" alt="image" src="https://github.com/user-attachments/assets/94957a77-97a6-48a1-b1c2-89c62b86f460" />
 
 In the Swift application we are also using a MVVM (Model - View - Model - View) pattern, this helps us to separate domain data, presentation logic and UI. We are using a combination of feature specific view models with shared observable stores for global state such as authentication, products, and chat. This makes the app easier to maintain, better aligned with SwiftUI’s data flow, and more scalable as features grow.
 
@@ -800,8 +801,6 @@ This class checks the logged-in Firebase user, creates a Firestore document ID, 
 
 **Rationale**
 The Singleton pattern is used in this app to ensure that certain services, such as ProductService and AnalyticsService, have only one shared instance throughout the entire application. This is important because these services manage centralized operations like database access and analytics tracking, where having multiple instances could lead to inconsistent behavior, duplicated work, or unnecessary resource usage. By using a Singleton, the app maintains a single source of truth, ensures consistent logic across all components, and simplifies access to these services from different parts of the codebase without needing to repeatedly pass instances around.
-
-<img width="577" height="480" alt="image" src="https://github.com/user-attachments/assets/94957a77-97a6-48a1-b1c2-89c62b86f460" />
 
 
 ## Observer - Authentication and Session Mangager.
