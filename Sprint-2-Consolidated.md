@@ -78,7 +78,7 @@ The taxonomy is organized into the following categories:
 
 Each event can include standardized parameters such as screen_name, source, product_id, result_count, photo_count, and price_bucket, which provide additional context for analysis. Controlled parameter values ensure consistency across events and enable reliable aggregation, segmentation, and comparison in downstream analysis.
 
-###**Stage 1 - Tracking**
+### **Stage 1 - Tracking**
 **Goal:** Define the analytics rules so that all the data is consistent, reusable, privacy-safe and usable for further analysis.
 
 In this stage we defined:
@@ -87,7 +87,7 @@ In this stage we defined:
 * Data needed for each business question. 
 * Privacy rules, like not sharing persona sensitive data.
 
-###**Stage 2 - Data Sources**
+### **Stage 2 - Data Sources**
 **Goal:** Identify the systems that generate the raw data for analytics 
 * Firebase Analytics: captures user behavior and events
 * Swift App and Koitlin app: trigger the generation of analytics in the app
