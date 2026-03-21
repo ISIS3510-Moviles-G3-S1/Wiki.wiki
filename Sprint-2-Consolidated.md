@@ -1,15 +1,16 @@
 # Description
 This sprint focuses on refining, validating, and implementing the proposed mobile app solution while adhering to best design and development practices. The sprint is structured as follows:
-
-# Repositories
-Dart: https://github.com/ISIS3510-Moviles-G3-S1/UniMarket-Dart.git
-Swift: 
-
 * UI/UX Design and Validation (MS5)
 
 * Initial Development/ Native Development (MS6)
 
 * Architectural Design and Patterns (MS7)
+
+# Repositories
+Dart: https://github.com/ISIS3510-Moviles-G3-S1/UniMarket-Dart.git
+Swift: 
+
+
 
 # Sprint 2 - Final Deliverable
 ## 1. Implemented Business Questions
