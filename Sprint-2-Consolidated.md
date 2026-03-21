@@ -90,7 +90,7 @@ In this stage we defined:
 ### **Stage 2 - Data Sources**
 **Goal:** Identify the systems that generate the raw data for analytics 
 * Firebase Analytics: captures user behavior and events
-* Swift App and Koitlin app: trigger the generation of analytics in the app
+* Swift App and Dart/Flutter app: trigger the generation of analytics in the app
 
 ### **Stage 3 - Data Ingestion**
 **Goal:** Capture events and operational data and move it tinto the analytics system in a structured and reliable way.
