@@ -7,9 +7,9 @@ This sprint focuses on refining, validating, and implementing the proposed mobil
 * Architectural Design and Patterns (MS7)
 
 # Repositories
-Dart: https://github.com/ISIS3510-Moviles-G3-S1/UniMarket-Dart.git
+*Dart*: https://github.com/ISIS3510-Moviles-G3-S1/UniMarket-Dart.git
 
-Swift: https://github.com/ISIS3510-Moviles-G3-S1/UniMarket-Swift.git
+*Swift*: https://github.com/ISIS3510-Moviles-G3-S1/UniMarket-Swift.git
 
 
 
