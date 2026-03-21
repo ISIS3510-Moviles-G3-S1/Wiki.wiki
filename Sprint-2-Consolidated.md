@@ -49,6 +49,10 @@ This sprint focuses on refining, validating, and implementing the proposed mobil
 
 > This Type 1 question measures the performance and efficiency of the AI description generation smart feature. The metric evaluates the time from photo upload to complete tag generation (category, colors, style, pattern). If the processing time exceeds acceptable thresholds, optimization is required in the ML pipeline, server resource allocation, or image processing algorithms. The data is internal telemetry information not visible to users, but critical for maintaining a seamless experience.
 
+* Does showing users a visible progress indicator of their completed sustainable actions (“3 items sold this month” or “You reused 5 items this semester”) increase the likelihood that they upload another item within the next month?
+
+ > This type 3 question evaluates whether visual progress tracking effectively reinforces habit formation and motivates users to take another sustainable action. If users who see their progress are more likely to upload again, the feature should be made more prominent or further integrated with gamification elements. If not, it may require redesign or simplification. The answer informs feature optimization and engagement strategy. The reach of this BQ is amplified by the implementation of an AI assistant that tracks the user's progress (a sustainability score based on the number of listings posted and sold) and motivates them to keep using the app.
+
 
 ## 2. Analytics Pipeline
 
@@ -798,6 +802,10 @@ This class checks the logged-in Firebase user, creates a Firestore document ID, 
 The Singleton pattern is used in this app to ensure that certain services, such as ProductService and AnalyticsService, have only one shared instance throughout the entire application. This is important because these services manage centralized operations like database access and analytics tracking, where having multiple instances could lead to inconsistent behavior, duplicated work, or unnecessary resource usage. By using a Singleton, the app maintains a single source of truth, ensures consistent logic across all components, and simplifies access to these services from different parts of the codebase without needing to repeatedly pass instances around.
 
 <img width="577" height="480" alt="image" src="https://github.com/user-attachments/assets/94957a77-97a6-48a1-b1c2-89c62b86f460" />
+
+
+## Observer - Authentication and Session Mangager.
+
 
 
 ## 5. List of implemented features 
