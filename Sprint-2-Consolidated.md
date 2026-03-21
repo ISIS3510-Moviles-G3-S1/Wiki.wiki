@@ -78,6 +78,14 @@ The taxonomy is organized into the following categories:
 
 Each event can include standardized parameters such as screen_name, source, product_id, result_count, photo_count, and price_bucket, which provide additional context for analysis. Controlled parameter values ensure consistency across events and enable reliable aggregation, segmentation, and comparison in downstream analysis.
 
+####** Stage 1 - Tracking **
+**Goal:** Define the analytics rules so that all the data is consistent, reusable, privacy-safe and usable for further analysis.
+
+In this stage we defined:
+* Naming conventions: using the snake_case
+* Controlled values: for each event we have fields like:
+* > hola
+
 
 ## 3. Architectural design
 ### 3.1 Context Model
