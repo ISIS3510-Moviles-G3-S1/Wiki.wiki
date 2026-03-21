@@ -994,3 +994,7 @@ This functionality implements an AI-powered image analysis feature that uses App
 As a result, users can create clothing listings in seconds without manually typing the descriptions. This automation significantly reduces friction in the selling process, encouraging more students to participate in second-hand clothing exchange and directly supporting UniMarket's sustainability mission.
 
 ## 6. Ethics Component
+
+[![Watch the video](https://img.youtube.com/vi/1Yb2RlOo53Y/maxresdefault.jpg)](https://youtu.be/1Yb2RlOo53Y)
+
+### [Watch this video on YouTube](https://youtu.be/1Yb2RlOo53Y)
