@@ -57,6 +57,25 @@ Also the pipeline uses mostly aggregated data like counts and averages. Also, we
 
 ### Event taxonomy
 
+The event taxonomy defines a structured and standardized set of events used to capture user interactions across the application. All event names and parameters follow a consistent snake_case convention, and events are designed to be reusable and generic, with additional context provided through parameters rather than creating highly specific event names.
+
+The taxonomy is organized into the following categories:
+
+1. Lifecycle Events
+> > Track overall app usage (app_opened, screen_viewed)
+2. Authentication Events
+> > Capture login and registration flows (login_attempt, login_succeeded, registration_failed)
+3. Navigation Events
+> > Monitor movement within the app (ab_selected)
+4. Search and Discovery Events
+> > Capture how users explore content (search_query_changed, product_list_viewed, search_filters_applied)
+5. Product Engagement Events
+> > Track interactions with individual items (product_detail_viewed, favorite_toggled)
+6. Listing Upload Funnel Events
+> > Measure seller behavior and listing completion (e.g., listing_submit_attempt, listing_submit_succeeded, listing_submit_failed)
+
+Each event can include standardized parameters such as screen_name, source, product_id, result_count, photo_count, and price_bucket, which provide additional context for analysis. Controlled parameter values ensure consistency across events and enable reliable aggregation, segmentation, and comparison in downstream analysis.
+
 
 ## 3. Architectural design
 ### 3.1 Context Model
