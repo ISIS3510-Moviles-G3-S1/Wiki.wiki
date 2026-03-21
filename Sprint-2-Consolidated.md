@@ -92,9 +92,55 @@ In this stage we defined:
 * Firebase Analytics: captures user behavior and events
 * Swift App and Koitlin app: trigger the generation of analytics in the app
 
+### **Stage 3 - Data Ingestion**
+**Goal:** Capture events and operational data and move it tinto the analytics system in a structured and reliable way.
 
+* Event generation in app screens
+* Analytics service tracking of events
+* FirebaseAnalyticsProvider
+* Firestore writes
 
+### **Stage 4 - Raw Storage**
+**Goal:** Store the collected data in its original forma so it can be reused, validated or transformed.
+* Firebase Analytics event store
+* Firestore database
+* Historical event records
 
+### **Stage 5 - Processing and Integration**
+**Goal:** Prepare collected data for analysis by cleaning it, aligning formats and connecting event data with application data. 
+
+* Event validation
+* Parameter normalization
+* Deduplication
+* Time alignment
+* Basic aggregation
+
+For example: 
+* product_detail_viewed can be linked to listing data through product_id
+* listing_submit_succeeded can be linked to stored listings in Firestore
+* favorite_toggled can be used together with product metadata for engagement analysis
+
+### **Stage 6 - Transformation and modelling**
+**Goal:** Convert the cleaned data into analysis-ready datasets and metrics that can answer product and business questions. 
+* Derived analytical tables
+* Metric definitions
+* Funnel models
+* Segmented analysis
+
+### **Stage 7 - Analysis Layer**
+**Goal:** Use the transformed datasets to answer business questions that are already supported and establish a baseline for adding additional events. 
+* Descriptive analytics
+* Behavior analysis
+* Funnel analysis
+* Engagement analysis
+* Baseline reporting for future additional events
+
+### **Stage 8 - Output and Visualization**
+**Goal:** Present the analytics results in a clear and actionable way for the team and the external visitors (our analytics persona). 
+* Firebase dashboards.
+* BI dashboards
+* Reports
+* Trend charts
 
 ## 3. Architectural design
 ### 3.1 Context Model
