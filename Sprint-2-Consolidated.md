@@ -401,7 +401,6 @@ Overall, by using the Decorator pattern, UniMarket’s recommendation system can
 **MVVM Architectural Pattern**
 
 <img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/ab646204-d7b0-4054-b8da-a67191af9a3a" />
-<img width="577" height="480" alt="image" src="https://github.com/user-attachments/assets/94957a77-97a6-48a1-b1c2-89c62b86f460" />
 
 In the Swift application we are also using a MVVM (Model - View - Model - View) pattern, this helps us to separate domain data, presentation logic and UI. We are using a combination of feature specific view models with shared observable stores for global state such as authentication, products, and chat. This makes the app easier to maintain, better aligned with SwiftUI’s data flow, and more scalable as features grow.
 
@@ -802,9 +801,162 @@ This class checks the logged-in Firebase user, creates a Firestore document ID, 
 **Rationale**
 The Singleton pattern is used in this app to ensure that certain services, such as ProductService and AnalyticsService, have only one shared instance throughout the entire application. This is important because these services manage centralized operations like database access and analytics tracking, where having multiple instances could lead to inconsistent behavior, duplicated work, or unnecessary resource usage. By using a Singleton, the app maintains a single source of truth, ensures consistent logic across all components, and simplifies access to these services from different parts of the codebase without needing to repeatedly pass instances around.
 
+<img width="577" height="480" alt="image" src="https://github.com/user-attachments/assets/94957a77-97a6-48a1-b1c2-89c62b86f460" />
 
-## Observer - Authentication and Session Mangager.
 
+## Observer Pattern - Authentication State Management
+
+In this case, the Observer Pattern is used by having `SessionManager` act as the **subject** that holds and publishes authentication state, while SwiftUI views automatically react to any changes in that state.
+
+**1. The Subject — SessionManager**
+
+`SessionManager` is the observable subject. It conforms to `ObservableObject` and exposes `@Published` properties that views can subscribe to. When these properties change, all subscribed views are automatically notified and re-rendered.
+
+```swift
+@MainActor
+final class SessionManager: ObservableObject {
+    private let db = Firestore.firestore()
+    @Published var user: FirebaseAuth.User? = nil
+    @Published var isLoading = true
+
+    var isLoggedIn: Bool {
+        user?.isEmailVerified == true
+    }
+```
+
+**2. The Subscription — Firebase Auth Listener**
+
+The subscription is established in `init()` via Firebase's `addStateDidChangeListener`. This listener acts as the bridge between Firebase Auth (the real source of truth) and SwiftUI's reactivity system. Whenever Firebase detects an auth state change — login, logout, token refresh — the closure fires and updates the published state.
+
+```swift
+init() {
+    authListener = Auth.auth().addStateDidChangeListener { [weak self] _, user in
+        Task { @MainActor in
+            guard let self else { return }
+            self.user = user
+            self.isLoading = false
+        }
+    }
+}
+
+deinit {
+    if let authListener {
+        Auth.auth().removeStateDidChangeListener(authListener)
+    }
+}
+```
+
+The `deinit` block unsubscribes the listener when `SessionManager` is deallocated, preventing memory leaks — equivalent to calling `unsubscribe()` in a traditional Observer Pattern.
+
+**3. The Observers — SwiftUI Views**
+
+Views act as the observers. They subscribe to `SessionManager` via `@EnvironmentObject` and automatically re-render whenever a `@Published` property changes. No manual subscription or polling is needed.
+
+```swift
+// Injected once at the top level
+RootView()
+    .environmentObject(session)
+
+// Consumed by any view in the hierarchy
+struct RootView: View {
+    @EnvironmentObject var session: SessionManager
+
+    var body: some View {
+        Group {
+            if session.isLoading {
+                LoadingView()
+            } else if session.isLoggedIn {
+                MainTabView()
+            } else {
+                LoginView()
+            }
+        }
+    }
+}
+```
+
+**4. State Changes — Notifying Observers**
+
+When the user logs in, logs out, or their verification status changes, `SessionManager` updates its `@Published` properties directly. SwiftUI's runtime detects these changes and pushes updates to every subscribed view automatically.
+
+```swift
+// MARK: - Sign In
+func signIn(email: String, password: String) async throws {
+    guard email.hasSuffix("@uniandes.edu.co") else {
+        throw AuthError.invalidDomain
+    }
+    let result = try await Auth.auth().signIn(withEmail: email, password: password)
+    guard result.user.isEmailVerified else {
+        try Auth.auth().signOut()
+        self.user = nil
+        self.isLoading = false
+        throw AuthError.emailNotVerified
+    }
+    // Updating user notifies all subscribed views immediately
+    self.user = result.user
+}
+
+// MARK: - Sign Out
+func signOut() throws {
+    try Auth.auth().signOut()
+    user = nil
+    isLoading = false
+}
+```
+
+**5. How the pattern works?**
+
+1. App creates one `SessionManager` instance and injects it into the environment:
+
+```swift
+@StateObject private var session = SessionManager()
+
+RootView()
+    .environmentObject(session)
+```
+
+2. `SessionManager.init()` registers a Firebase Auth listener — the subscription:
+
+```swift
+authListener = Auth.auth().addStateDidChangeListener { [weak self] _, user in
+    Task { @MainActor in
+        self?.user = user
+        self?.isLoading = false
+    }
+}
+```
+
+3. `RootView` reads the published state and renders accordingly:
+
+```swift
+@EnvironmentObject var session: SessionManager
+
+if session.isLoggedIn {
+    MainTabView()
+} else {
+    LoginView()
+}
+```
+
+4. User logs in — `SessionManager` updates `user`:
+
+```swift
+self.user = result.user  // ← triggers notification to all observers
+```
+
+5. SwiftUI re-evaluates `isLoggedIn`:
+
+```swift
+var isLoggedIn: Bool {
+    user?.isEmailVerified == true  // ← now returns true
+}
+```
+
+6. `RootView` automatically re-renders and navigates to `MainTabView` — no manual navigation code needed.
+
+**Rationale**
+
+The Observer Pattern is used in `SessionManager` because authentication state is global and affects multiple unrelated parts of the UI simultaneously — the root navigation, profile screens, and any view that requires a logged-in user all need to react to the same state. Rather than passing auth state manually through every view or polling Firebase repeatedly, `SessionManager` centralizes the state and pushes updates to all interested views automatically. This decouples the views from the authentication logic: views don't know *how* auth works, they only react *when* it changes. The use of `@MainActor` also ensures all state updates happen on the main thread, keeping the UI consistent and free of race conditions.
 
 
 ## 5. List of implemented features 
