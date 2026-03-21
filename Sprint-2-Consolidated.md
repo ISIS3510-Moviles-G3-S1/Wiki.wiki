@@ -142,7 +142,8 @@ For example:
 * Reports
 * Trend charts
 
-Design of the analytics pipeline
+**Design of the analytics pipeline**
+
 <img width="761" height="981" alt="image" src="https://github.com/user-attachments/assets/dc19470b-a96c-4c15-8105-af1b7583b019" />
 
 ## 3. Architectural design
