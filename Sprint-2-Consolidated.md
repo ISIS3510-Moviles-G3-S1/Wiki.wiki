@@ -29,8 +29,10 @@ This sprint focuses on refining, validating, and implementing the proposed mobil
 **Window:** 30 days
 
 **Needs event data:**
+* listings_submit_succeded -> user successfully uploaded a listing
+* listings_marked sold -> listing has now a sold status
 
-**Implemented in:**
+**Implemented in:** Profile view (Type 2 question)
 
 
 * What is the average processing time required to generate AI-based item descriptions after a user uploads a clothing photo?
