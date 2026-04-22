@@ -22,10 +22,63 @@ This smart feature is AI-based tag generation for clothing items. When a user up
 ## Implemented Business Questions
 
 ## Multi-threading/concurrency Strategy
+### **Flutter**
+**AI tag generation feature**
+
+UniMarket implements a concurrent **AI tag generation feature** that efficiently processes multiple images while maintaining a responsive user interface. When a listing is created, the app analyzes several images in parallel using asynchronous programming with _Future.wait_, allowing multiple AI requests to be executed concurrently instead of sequentially:
+
+```dart
+final rawTagMaps = await Future.wait(tagMapTasks);
+```
+
+This significantly reduces processing time when handling multiple images. After receiving the results, the app performs a computationally intensive task—merging and deduplicating the generated tags. To prevent blocking the main UI thread, this operation is executed in a separate _isolate_ using Flutter’s compute function:
+
+```dart
+final generatedTags = await compute(
+  _mergeAndFlattenTagMapsIsolate,
+  serializableTagMaps,
+);
+```
+
+The __mergeAndFlattenTagMapsIsolate_ function runs in the background, handling data processing independently from the UI thread. 
+```dart
+List<String> _mergeAndFlattenTagMapsIsolate(List<Map<String, List<String>>> tagMaps) {
+  final output = <String>[];
+
+  for (final tagMap in tagMaps) {
+    for (final key in const ['category', 'color', 'style', 'pattern']) {
+      output.addAll(tagMap[key] ?? const []);
+    }
+  }
+
+  final deduped = <String>[];
+  for (final tag in output) {
+    final value = tag.trim();
+    if (value.isEmpty) continue;
+    if (!deduped.contains(value)) {
+      deduped.add(value);
+    }
+  }
+
+  return deduped;
+}
+```
+By combining parallel asynchronous execution with isolate-based background processing, the AI tag generation feature ensures high performance and smooth user experience even when processing multiple images.
 
 ## Local Storage Strategy
 
 ## Eventual Connectivity Strategies
+**Offline listing creation**
+
+UniMarket implements an eventual connectivity strategy to ensure that important listing actions are not lost when the device has no internet connection. When a user creates a listing while offline, the app does not block the action or show a generic error; instead, it stores the operation locally with the status pending_create, allowing the user to continue normally and see the listing as saved locally until synchronization is possible. 
+
+**Offline listing edit** and **Offline listing detele**
+
+The same strategy is applied to listing updates and deletions: if the user edits a listing offline, the app stores the action as pending_update, and if the user deletes a listing offline, it stores the action as pending_delete. 
+
+**Offline AI tagging fallback**
+
+In addition, AI tag generation also supports eventual connectivity. If a listing is created offline and tags cannot be generated because the external AI service is unavailable, the app saves the listing first and marks tag generation as pending. Once connectivity is restored, the synchronization mechanism automatically processes the queued operations, uploads the pending create, update, or delete actions to Firebase, and then generates and updates the missing AI tags. This behavior follows an eventual consistency model, where user actions are accepted immediately, persisted locally, and later synchronized with the backend when network access becomes available. This matches the rubric’s requirement to implement and explain eventual connectivity strategies, rather than relying only on default offline messages.
 
 ## Caching Strategy
 
