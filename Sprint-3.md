@@ -32,6 +32,9 @@ The Season For You feature is a personalized section on the home screen that hig
 
 ## 2. Implemented Business Questions
 
+* How many of the items recommended to the user match their registered style preferences and size?
+> This type 2 question, if a good amount of the recommended items match the user’s preferred style and size, those items are prioritized and labeled as “For You.” If there aren't a good amount of items that match, the system adjusts the recommendation algorithm and may notify the user when items that adjust to their preferences become available. The answer to this question leads to real-time ranking adjustments and personalized notifications, and aims to improve daily user experience through smarter recommendations..
+
 ## 3. Multi-threading/concurrency Strategy
 ### **Flutter**
 **3.1.1 AI tag generation feature**
