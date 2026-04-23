@@ -221,6 +221,42 @@ When internet connectivity is unavailable, the AI Stylist switches from the live
 
 ## Caching Strategy
 
+### **Swift**
 
+We implemented an in-memory cache using NSCache to store the results of image analysis. Since analyzing images is expensive, we cache results based on the image content, so repeated uploads of the same image don’t trigger redundant processing.
 
+We used NSCache instead of a dictionary because it is thread-safe and automatically evicts objects under memory pressure. This makes it ideal for caching images or analysis results without manually managing memory.
+
+```swift
+private let cache = NSCache<NSString, AnalysisResultBox>()
+```
+
+We generated a cache key by hashing the image data using SHA-256. This ensures that identical images produce the same key, even across different instances of UIImage. It avoids relying on object identity and instead uses the actual image content.
+
+```swift
+private func cacheKey(for image: UIImage) -> NSString? {
+    guard let imageData = image.jpegData(compressionQuality: 0.7) else { return nil }
+    let digest = SHA256.hash(data: imageData)
+    let hash = digest.map { String(format: "%02x", $0) }.joined()
+    return NSString(string: hash)
+}
+```
+
+Before running any analysis, we check the cache using the image hash. If a result already exists, I return it immediately, avoiding unnecessary processing.
+
+```swift
+func cachedAnalysis(for image: UIImage) -> AnalysisResult? {
+    guard let key = cacheKey(for: image) else { return nil }
+    return cache.object(forKey: key)?.result
+}
+```
+
+After analyzing an image, we store the result in the cache so future requests for the same image can reuse it instantly.
+
+```swift
+func store(_ result: AnalysisResult, for image: UIImage) {
+    guard let key = cacheKey(for: image) else { return }
+    cache.setObject(AnalysisResultBox(result: result), forKey: key)
+}
+```
 ## Ethics Video
