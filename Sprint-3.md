@@ -288,6 +288,20 @@ In addition, AI tag generation also supports eventual connectivity. If a listing
 When internet connectivity is unavailable, the AI Stylist switches from the live AI service to a built-in mock chat system so the feature remains usable instead of failing completely. In the chat view model, the app detects offline mode and sends the styling request to a fallback chatbot that generates local demo responses based on the user’s prompt and available catalog items. This ensures users can still receive outfit suggestions, interact with the stylist, and continue their experience even without a network connection. The app also informs the user that it is operating in offline demo mode, making the behavior transparent while preserving the overall functionality and responsiveness of the feature.
 
 ## 6. Caching Strategy
+### **Flutter**
+
+**6.1.1 Image caching**
+
+UniMarket implements a caching strategy for item images using the cached_network_image library, which allows images to be stored locally on the device after their first download. This significantly improves performance by reducing repeated network requests and enabling faster loading times when users revisit listings. When an item image is requested, the app first checks whether it is already available in the local cache; if so, it loads instantly from the device, otherwise it fetches the image from Firebase Storage and stores it for future use. This approach is especially useful in low-connectivity scenarios, as previously viewed images can still be displayed even without an active internet connection. The implementation is straightforward and integrated directly into the UI:
+```dart
+CachedNetworkImage(
+  imageUrl: listing.imageURLs.first,
+  placeholder: (context, url) => CircularProgressIndicator(),
+  errorWidget: (context, url, error) => Icon(Icons.error),
+  fit: BoxFit.cover,
+)
+```
+By leveraging cached_network_image, UniMarket follows a cache-first strategy for media content, improving user experience through reduced latency, lower data usage, and better support for offline browsing.
 
 ### **Swift**
 
