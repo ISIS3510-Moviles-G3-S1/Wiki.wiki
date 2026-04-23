@@ -1,6 +1,6 @@
 # Sprint 3 - Final Deliverable
 ## Implemented Features
-### Sprint 2
+## Sprint 2
 **QR code scanner for security buy/sell item**
 
 This sensor-based functionality is a QR scanning feature. It uses the device’s camera to capture and decode QR codes. This feature relies on a physical sensor, since the camera provides real-time input from the user’s environment that the application processes to extract information. By integrating QR scanning, the app enables fast and seamless interactions, such as accessing specific listings or facilitating meetups, without requiring manual data entry. This improves usability and demonstrates effective use of hardware capabilities within the mobile platform.
@@ -28,7 +28,7 @@ The photo upload feature in UniMarket-Swift allows users to add product images e
 **Season recommendations**
 The Season For You feature is a personalized section on the home screen that highlights products matching the current season, helping users discover clothing that is more relevant to the time of year. The app automatically determines whether it is spring, summer, fall, or winter based on the current month, then filters marketplace listings by seasonal tags such as “spring,” “summer,” “fall,” “winter,” or “all-season.” These selected items are presented in a horizontal scrollable layout with a title, subtitle, and seasonal icon to make the recommendations visually clear and easy to browse. If no listings match the current season, the feature falls back to showing general products, ensuring the section always remains useful. Overall, this feature improves product discovery by making the home feed feel more timely, curated, and relevant to users’ seasonal needs
 
-### Sprint 3
+## Sprint 3
 
 ## Implemented Business Questions
 
@@ -76,7 +76,68 @@ List<String> _mergeAndFlattenTagMapsIsolate(List<Map<String, List<String>>> tagM
 ```
 By combining parallel asynchronous execution with isolate-based background processing, the AI tag generation feature ensures high performance and smooth user experience even when processing multiple images.
 
+###**Swift**
+**Recommendations Engine with Tasks**
+
+In buildRecommendations, there are computed four independent values:
+
+```swift
+async let favoriteTagWeights = computeFavoriteTagWeights(from: products)
+async let recentSearchTerms = computeRecentSearchTerms(from: recentSearches)
+async let preferredConditions = computePreferredConditions(from: products)
+async let averageFavoritePrice = computeAverageFavoritePrice(from: products)
+```
+
+This means Swift starts all four operations concurrently instead of one after another.
+
+Then the system wait for all of them to be computed:
+
+```swift
+let signals = await RecommendationSignals(
+    favoriteTagWeights: favoriteTagWeights,
+    recentSearchTerms: recentSearchTerms,
+    preferredConditions: preferredConditions,
+    averageFavoritePrice: averageFavoritePrice
+)
+```
+
+We use async let to parallelize the preparation of recommendation signals. Since favorite tag weights, recent search terms, preferred conditions, and average favorite price do not depend on each other, they can be computed at the same time. This reduces total waiting time compared with computing them sequentially.
+
+After signals are built, you score each non-favorite product using a task group:
+```swift
+return await withTaskGroup(of: (Product, Int)?.self, returning: [Product].self) { group in
+    for product in products where !product.isFavorite {
+        group.addTask {
+            let score = await recommendationScore(for: product, signals: signals)
+            guard score > 0 else { return nil }
+            return (product, score)
+        }
+    }
+
+    var rankedProducts: [(product: Product, score: Int)] = []
+    for await candidate in group {
+        guard let candidate else { continue }
+        rankedProducts.append(candidate)
+    }
+
+    return rankedProducts
+        .sorted { lhs, rhs in
+            if lhs.score == rhs.score {
+                return lhs.product.createdAt > rhs.product.createdAt
+            }
+            return lhs.score > rhs.score
+        }
+        .map(\.product)
+}
+```
+
+We use withTaskGroup to score products concurrently. Each product is evaluated in its own child task, which makes the recommendation engine scalable because multiple products can be scored at the same time. After all tasks finish, I collect the results, sort them by score, and return the ranked products.
+
 ## Local Storage Strategy
+
+##**Swift**
+**Saving the history conversations in local files**
+
 
 ## Eventual Connectivity Strategies
 **Offline listing creation**
@@ -90,6 +151,10 @@ The same strategy is applied to listing updates and deletions: if the user edits
 **Offline AI tagging fallback**
 
 In addition, AI tag generation also supports eventual connectivity. If a listing is created offline and tags cannot be generated because the external AI service is unavailable, the app saves the listing first and marks tag generation as pending. Once connectivity is restored, the synchronization mechanism automatically processes the queued operations, uploads the pending create, update, or delete actions to Firebase, and then generates and updates the missing AI tags. This behavior follows an eventual consistency model, where user actions are accepted immediately, persisted locally, and later synchronized with the backend when network access becomes available. This matches the rubric’s requirement to implement and explain eventual connectivity strategies, rather than relying only on default offline messages.
+
+**Offline access to the chatbot**
+
+When internet connectivity is unavailable, the AI Stylist switches from the live AI service to a built-in mock chat system so the feature remains usable instead of failing completely. In the chat view model, the app detects offline mode and sends the styling request to a fallback chatbot that generates local demo responses based on the user’s prompt and available catalog items. This ensures users can still receive outfit suggestions, interact with the stylist, and continue their experience even without a network connection. The app also informs the user that it is operating in offline demo mode, making the behavior transparent while preserving the overall functionality and responsiveness of the feature.
 
 ## Caching Strategy
 
