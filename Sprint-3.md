@@ -134,9 +134,31 @@ return await withTaskGroup(of: (Product, Int)?.self, returning: [Product].self) 
 We use withTaskGroup to score products concurrently. Each product is evaluated in its own child task, which makes the recommendation engine scalable because multiple products can be scored at the same time. After all tasks finish, I collect the results, sort them by score, and return the ranked products.
 
 ## 4. Local Storage Strategy
+### **Flutter**
+**4.1.1 SharedPreference theme settings**
+
+UniMarket implements a local storage strategy using _SharedPreferences_ to persist lightweight user settings, specifically the application’s**theme mode (light, dark, or automatic)**. This approach allows the app to store the user’s preference locally on the device, ensuring that the selected theme is maintained across app restarts without requiring any backend interaction. When the user changes the theme, the selected mode is saved as a string value using a unique key, enabling quick and efficient retrieval later:
+```dart
+final prefs = await SharedPreferences.getInstance();
+await prefs.setString(
+  _themeSelectionStorageKeyForScope(_currentPreferenceScope()),
+  mode.name,
+);
+```
+On application startup or when the user session changes, the app retrieves the stored preference and restores the corresponding theme strategy, ensuring a consistent user experience:
+```dart
+final prefs = await SharedPreferences.getInstance();
+final storedValue = prefs.getString(
+  _themeSelectionStorageKeyForScope(scope),
+);
+```
+This value is then used to reapply the correct theme configuration (light, dark, or automatic), which updates the UI accordingly. By using SharedPreferences, UniMarket leverages a lightweight key-value storage mechanism that is fast, persistent, and well-suited for small configuration data, making it an appropriate choice for managing user interface preferences in an offline-first environment.
+
+**4.1.2 Hive for draft listing + pending operations**
+
 
 ### **Swift**
-**4.1.1 Saving the history conversations in local files**
+**4.2.1 Saving the history conversations in local files**
 We implemented a local storage system using FileManager and JSON encoding/decoding. Each user has their own directory, conversations are stored as individual JSON files, and a separate index file is maintained for fast listing and searching.
 
 We store all data inside the app’s Application Support directory, which is the recommended location for persistent, non-user-visible app data. We also create a structured folder hierarchy to keep the storage organized.
