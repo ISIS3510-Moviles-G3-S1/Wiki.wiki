@@ -1,5 +1,5 @@
 # Sprint 3 - Final Deliverable
-## Implemented Features
+## 1. Implemented Features
 ## Sprint 2
 **QR code scanner for security buy/sell item**
 
@@ -30,11 +30,11 @@ The Season For You feature is a personalized section on the home screen that hig
 
 ## Sprint 3
 
-## Implemented Business Questions
+## 2. Implemented Business Questions
 
-## Multi-threading/concurrency Strategy
+## 3. Multi-threading/concurrency Strategy
 ### **Flutter**
-**AI tag generation feature**
+**3.1.1 AI tag generation feature**
 
 UniMarket implements a concurrent **AI tag generation feature** that efficiently processes multiple images while maintaining a responsive user interface. When a listing is created, the app analyzes several images in parallel using asynchronous programming with _Future.wait_, allowing multiple AI requests to be executed concurrently instead of sequentially:
 
@@ -77,7 +77,7 @@ List<String> _mergeAndFlattenTagMapsIsolate(List<Map<String, List<String>>> tagM
 By combining parallel asynchronous execution with isolate-based background processing, the AI tag generation feature ensures high performance and smooth user experience even when processing multiple images.
 
 ### **Swift**
-**Recommendations Engine with Tasks**
+**3.2.1 Recommendations Engine with Tasks**
 
 In buildRecommendations, there are computed four independent values:
 
@@ -133,10 +133,10 @@ return await withTaskGroup(of: (Product, Int)?.self, returning: [Product].self) 
 
 We use withTaskGroup to score products concurrently. Each product is evaluated in its own child task, which makes the recommendation engine scalable because multiple products can be scored at the same time. After all tasks finish, I collect the results, sort them by score, and return the ranked products.
 
-## Local Storage Strategy
+## 4. Local Storage Strategy
 
 ### **Swift**
-**Saving the history conversations in local files**
+**4.1.1 Saving the history conversations in local files**
 We implemented a local storage system using FileManager and JSON encoding/decoding. Each user has their own directory, conversations are stored as individual JSON files, and a separate index file is maintained for fast listing and searching.
 
 We store all data inside the app’s Application Support directory, which is the recommended location for persistent, non-user-visible app data. We also create a structured folder hierarchy to keep the storage organized.
@@ -202,24 +202,24 @@ private func upsertConversation(_ conversation: AIStylistConversation, for userK
 }
 ```
 
-## Eventual Connectivity Strategies
-**Offline listing creation**
+## 5. Eventual Connectivity Strategies
+**5.1 Offline listing creation**
 
 UniMarket implements an eventual connectivity strategy to ensure that important listing actions are not lost when the device has no internet connection. When a user creates a listing while offline, the app does not block the action or show a generic error; instead, it stores the operation locally with the status pending_create, allowing the user to continue normally and see the listing as saved locally until synchronization is possible. 
 
-**Offline listing edit** and **Offline listing detele**
+**5.2 Offline listing edit** and **Offline listing detele**
 
 The same strategy is applied to listing updates and deletions: if the user edits a listing offline, the app stores the action as pending_update, and if the user deletes a listing offline, it stores the action as pending_delete. 
 
-**Offline AI tagging fallback**
+**5.3 Offline AI tagging fallback**
 
 In addition, AI tag generation also supports eventual connectivity. If a listing is created offline and tags cannot be generated because the external AI service is unavailable, the app saves the listing first and marks tag generation as pending. Once connectivity is restored, the synchronization mechanism automatically processes the queued operations, uploads the pending create, update, or delete actions to Firebase, and then generates and updates the missing AI tags. This behavior follows an eventual consistency model, where user actions are accepted immediately, persisted locally, and later synchronized with the backend when network access becomes available. This matches the rubric’s requirement to implement and explain eventual connectivity strategies, rather than relying only on default offline messages.
 
-**Offline access to the chatbot**
+**5.4 Offline access to the chatbot**
 
 When internet connectivity is unavailable, the AI Stylist switches from the live AI service to a built-in mock chat system so the feature remains usable instead of failing completely. In the chat view model, the app detects offline mode and sends the styling request to a fallback chatbot that generates local demo responses based on the user’s prompt and available catalog items. This ensures users can still receive outfit suggestions, interact with the stylist, and continue their experience even without a network connection. The app also informs the user that it is operating in offline demo mode, making the behavior transparent while preserving the overall functionality and responsiveness of the feature.
 
-## Caching Strategy
+## 6. Caching Strategy
 
 ### **Swift**
 
