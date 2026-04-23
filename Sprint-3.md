@@ -76,7 +76,7 @@ List<String> _mergeAndFlattenTagMapsIsolate(List<Map<String, List<String>>> tagM
 ```
 By combining parallel asynchronous execution with isolate-based background processing, the AI tag generation feature ensures high performance and smooth user experience even when processing multiple images.
 
-###**Swift**
+### **Swift**
 **Recommendations Engine with Tasks**
 
 In buildRecommendations, there are computed four independent values:
@@ -135,9 +135,72 @@ We use withTaskGroup to score products concurrently. Each product is evaluated i
 
 ## Local Storage Strategy
 
-##**Swift**
+### **Swift**
 **Saving the history conversations in local files**
+We implemented a local storage system using FileManager and JSON encoding/decoding. Each user has their own directory, conversations are stored as individual JSON files, and a separate index file is maintained for fast listing and searching.
 
+We store all data inside the app’s Application Support directory, which is the recommended location for persistent, non-user-visible app data. We also create a structured folder hierarchy to keep the storage organized.
+
+```swift
+private func rootDirectoryURL() throws -> URL {
+    let applicationSupportURL = try fileManager.url(
+        for: .applicationSupportDirectory,
+        in: .userDomainMask,
+        appropriateFor: nil,
+        create: true
+    )
+    let directoryURL = applicationSupportURL
+        .appendingPathComponent("UniMarket-Swift", isDirectory: true)
+        .appendingPathComponent("AIStylistConversations", isDirectory: true)
+
+    if !fileManager.fileExists(atPath: directoryURL.path) {
+        try fileManager.createDirectory(at: directoryURL, withIntermediateDirectories: true)
+    }
+
+    return directoryURL
+}
+```
+
+Each conversation is serialized into JSON using JSONEncoder and stored as an individual file. When loading, we decode it back into a model using JSONDecoder. This makes the data portable, debuggable, and easy to evolve.
+
+```swift
+private func conversationFileURL(for id: String, userKey: String) throws -> URL {
+    let filename = sanitizedFilename(for: id) + ".json"
+    return try userDirectoryURL(for: userKey)
+        .appendingPathComponent(filename, isDirectory: false)
+}
+```
+
+Saving:
+
+```swift
+let data = try encoder.encode(conversation)
+try data.write(to: fileURL, options: .atomic)
+```
+
+```swift
+Loading:
+
+let data = try Data(contentsOf: fileURL)
+return try decoder.decode(AIStylistConversation.self, from: data)
+```
+
+When saving a conversation, I both persist the full file and update the index. If the conversation already exists, we update it; otherwise, we insert it. This keeps the index in sync with stored files.
+```swift
+private func upsertConversation(_ conversation: AIStylistConversation, for userKey: String) throws -> [AIStylistConversationSummary] {
+    let fileURL = try conversationFileURL(for: conversation.id, userKey: userKey)
+    let data = try encoder.encode(conversation)
+    try data.write(to: fileURL, options: .atomic)
+
+    var summaries = try loadIndex(for: userKey)
+    if let existingIndex = summaries.firstIndex(where: { $0.id == conversation.id }) {
+        summaries[existingIndex] = conversation.summary
+    } else {
+        summaries.append(conversation.summary)
+    }
+    return summaries
+}
+```
 
 ## Eventual Connectivity Strategies
 **Offline listing creation**
@@ -157,5 +220,7 @@ In addition, AI tag generation also supports eventual connectivity. If a listing
 When internet connectivity is unavailable, the AI Stylist switches from the live AI service to a built-in mock chat system so the feature remains usable instead of failing completely. In the chat view model, the app detects offline mode and sends the styling request to a fallback chatbot that generates local demo responses based on the user’s prompt and available catalog items. This ensures users can still receive outfit suggestions, interact with the stylist, and continue their experience even without a network connection. The app also informs the user that it is operating in offline demo mode, making the behavior transparent while preserving the overall functionality and responsiveness of the feature.
 
 ## Caching Strategy
+
+
 
 ## Ethics Video
