@@ -156,6 +156,49 @@ This value is then used to reapply the correct theme configuration (light, dark,
 
 **4.1.2 Hive for draft listing + pending operations**
 
+UniMarket implements a local storage strategy using _Hive_, a lightweight key-value database, to persist both **listing drafts and pending operations** required for eventual connectivity. Hive enables the application to store structured data locally on the device, ensuring that user input is not lost when the app is closed or when connectivity is unavailable. For draft listings, all relevant fields—including title, description, price, condition, tags, and selected image paths—are stored locally using a user-specific key. This allows users to leave the listing creation process and later resume it seamlessly. The draft is saved in Hive as a map of values:
+```dart
+await box.put(key, {
+  'userId': userId,
+  'title': title,
+  'description': description,
+  'price': price,
+  'condition': condition,
+  'exchangeType': exchangeType,
+  'tags': tags,
+  'tagsInput': tagsInput,
+  'imagePaths': imagePaths,
+  'status': 'pending',
+  'updatedAt': now,
+});
+```
+When the user returns to the listing screen, the app checks for an existing draft and retrieves it from Hive:
+```dart
+final raw = box.get(key);
+if (raw is! Map) return null;
+return Map<String, dynamic>.from(raw);
+```
+If a draft is found, the application presents a notification/dialog to the user, asking whether they want to restore the previous draft or discard it. This ensures that users remain in control of their data while still benefiting from automatic persistence.
+
+In addition to draft storage, Hive is also used to support eventual connectivity by storing pending operations performed while offline. Actions such as creating, updating, or deleting a listing are saved locally with specific operation types:
+```dart
+static const String _typeCreate = 'pending_create';
+static const String _typeUpdate = 'pending_update';
+static const String _typeDelete = 'pending_delete';
+```
+When the device is offline, operations are serialized and added to a local queue:
+```dart
+await _enqueueOperation({
+  'opId': _operationId(),
+  'type': _typeCreate,
+  'listingId': localId,
+  'sellerId': user.uid,
+  'listing': _serializeListingForQueue(listing, sellerId: user.uid),
+  'imagePaths': images.map((e) => e.path).toList(),
+  'queuedAt': DateTime.now().toUtc().toIso8601String(),
+});
+```
+These queued operations are later synchronized with Firebase when connectivity is restored. By combining draft persistence and offline operation queuing in Hive, UniMarket ensures data reliability, supports offline-first interaction, and provides a smooth and resilient user experience.
 
 ### **Swift**
 **4.2.1 Saving the history conversations in local files**
