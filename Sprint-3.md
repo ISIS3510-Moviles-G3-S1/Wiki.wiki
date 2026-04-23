@@ -17,6 +17,17 @@ The context-aware functionality implemented is the automatic theme adaptation me
 
 This smart feature is AI-based tag generation for clothing items. When a user uploads a listing, the system automatically generates descriptive tags based on the content of the item, reducing the need for manual input. This feature is considered smart because it goes beyond simple data storage and uses intelligent processing to derive new information that enhances the listing. By improving the quality and consistency of tags, it also enhances search and recommendation capabilities within the app. This results in a more efficient and user-friendly listing creation process.
 
+**AI Stylist**
+
+The AI Stylist feature in UniMarket-Swift is an interactive chat assistant that helps users build outfits based on their preferences, budget, or a reference clothing photo. Through the chat interface, users can type prompts such as asking for a casual campus look or upload an image of an item they already own, and the system uses image analysis to identify details like clothing category, colors, style, and season. It then combines this context with the app’s product catalog to generate personalized outfit advice and suggest matching items that users can view directly in the marketplace.
+
+**Uploading photos with camera or gallery**
+
+The photo upload feature in UniMarket-Swift allows users to add product images either by taking a new picture with the device camera or selecting existing images from the gallery, making the listing process more flexible and convenient. In the upload screen, users can choose up to five images, preview them before publishing, and remove any unwanted photo if needed. Gallery images are loaded through the system photo picker, while camera photos are captured using a custom image picker built with UIKit and then converted into app-ready image data. Once selected, the photos are compressed and prepared for upload as part of the product listing, ensuring they can be stored efficiently and displayed in the marketplace. This feature improves usability by giving sellers multiple ways to provide clear visuals of their items, which is essential for creating attractive and trustworthy listings.
+
+**Season recommendations**
+The Season For You feature is a personalized section on the home screen that highlights products matching the current season, helping users discover clothing that is more relevant to the time of year. The app automatically determines whether it is spring, summer, fall, or winter based on the current month, then filters marketplace listings by seasonal tags such as “spring,” “summer,” “fall,” “winter,” or “all-season.” These selected items are presented in a horizontal scrollable layout with a title, subtitle, and seasonal icon to make the recommendations visually clear and easy to browse. If no listings match the current season, the feature falls back to showing general products, ensuring the section always remains useful. Overall, this feature improves product discovery by making the home feed feel more timely, curated, and relevant to users’ seasonal needs
+
 ### Sprint 3
 
 ## Implemented Business Questions
