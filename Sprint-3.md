@@ -162,6 +162,35 @@ We use withTaskGroup to score products concurrently. Each product is evaluated i
 
 In the Browse​Search​View​Model, Dispatch​Queue is used to keep the browse search experience responsive while filtering and sorting products. The view model creates a dedicated background queue (search​Queue) to run the search logic away from the main thread, which prevents the interface from freezing when users change the query, tags, price range, or other filters. It also uses a Dispatch​Work​Item to cancel older search tasks when a new search is triggered, so only the most recent filter request is applied. Once the background filtering is finished, the results are sent back to Dispatch​Queue​.main to safely update the UI-related properties such as filtered​Products and is​Searching. This approach improves performance and ensures the browse screen feels smooth and up to date as users interact with the search controls.
 
+3.2.3 AI Tag Generation with Async/Await
+UniMarket implements a multi-threading strategy in the AI tag generation feature using Swift's structured concurrency model. When a user uploads a clothing photo, the network request to the external AI service is performed inside a background task using `async/await`, ensuring that the main thread remains free and the interface stays fully responsive during processing.
+The call to the AI tagging service is executed in a background context using `Task` with an input/output workload:
+
+```swift
+Task {
+    isLoading = true
+    let start = Date()
+    do {
+        let tags = try await AITaggingService.shared.generateTags(from: image)
+        let durationMs = Int(Date().timeIntervalSince(start) * 1000)
+        await MainActor.run {
+            self.generatedTags = tags
+            self.isLoading = false
+        }
+        AnalyticsService.shared.track(
+            .aiTaggingCompleted(durationMs: durationMs, tagCount: tags.count)
+        )
+    } catch {
+        await MainActor.run {
+            self.errorMessage = error.localizedDescription
+            self.isLoading = false
+        }
+    }
+}
+```
+
+The network call runs off the main thread, and once the result is ready, `MainActor.run` ensures that the UI properties (`generatedTags`, `isLoading`) are updated safely on the main thread. This pattern follows Swift's structured concurrency model and prevents data races when publishing state changes to SwiftUI views. Additionally, the elapsed time between the start of the request and the arrival of the response is measured in milliseconds and tracked as an analytics event, directly feeding the Type 1 business question about average AI processing time.
+
 ## 4. Local Storage Strategy
 ### **Flutter**
 **4.1.1 SharedPreference theme settings**
