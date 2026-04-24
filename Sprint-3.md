@@ -401,6 +401,9 @@ UserDefaults was chosen for this use case because theme preference is a small, p
 
 UniMarket implements an eventual connectivity strategy to ensure that important listing actions are not lost when the device has no internet connection. When a user creates a listing while offline, the app does not block the action or show a generic error; instead, it stores the operation locally with the status pending_create, allowing the user to continue normally and see the listing as saved locally until synchronization is possible. 
 
+
+<img width="385" height="375" alt="image" src="https://github.com/user-attachments/assets/c1b14710-711c-4e57-98c5-01e364c48787" />
+
 **5.2 Offline listing edit** and **Offline listing detele**
 
 The same strategy is applied to listing updates and deletions: if the user edits a listing offline, the app stores the action as pending_update, and if the user deletes a listing offline, it stores the action as pending_delete. 
