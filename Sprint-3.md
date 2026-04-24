@@ -433,6 +433,16 @@ This strategy keeps the app navigable and partially functional offline while com
 
 <img width="385" height="375" alt="image" src="https://github.com/user-attachments/assets/e9e552e6-3bf9-493a-b6c2-8ab5b1433c04" />
 
+**5.6 Search and For You working with cached catalog**
+
+This scenario ensures that users can continue to browse, search, and receive recommendations even when their device is offline. UniMarket implements a cache-first strategy for the product catalog and personalized recommendations. When the user opens the Search or For You views without an internet connection, the app retrieves the most recent catalog and recommendations from local storage, allowing the user to interact with the marketplace as usual. This approach guarantees a functional and responsive experience regardless of connectivity.
+
+**5.7 Likes/favorites persisted and synchronized later**
+
+When a user attempts to access the Search or For You sections while the device is offline, the app does not block access or display a generic error. Instead, it automatically loads the last available catalog and recommendations from local storage. The user can search, filter, and browse products, as well as view personalized suggestions, all based on the locally cached data. The interface clearly indicates that the results may not be up to date, but the core functionality remains available, ensuring a seamless and uninterrupted experience.
+
+
+
 ## 6. Caching Strategy
 ### **Flutter**
 
