@@ -162,9 +162,10 @@ We use withTaskGroup to score products concurrently. Each product is evaluated i
 
 In the Browse​Search​View​Model, Dispatch​Queue is used to keep the browse search experience responsive while filtering and sorting products. The view model creates a dedicated background queue (search​Queue) to run the search logic away from the main thread, which prevents the interface from freezing when users change the query, tags, price range, or other filters. It also uses a Dispatch​Work​Item to cancel older search tasks when a new search is triggered, so only the most recent filter request is applied. Once the background filtering is finished, the results are sent back to Dispatch​Queue​.main to safely update the UI-related properties such as filtered​Products and is​Searching. This approach improves performance and ensures the browse screen feels smooth and up to date as users interact with the search controls.
 
-3.2.3 AI Tag Generation with Async/Await
-UniMarket implements a multi-threading strategy in the AI tag generation feature using Swift's structured concurrency model. When a user uploads a clothing photo, the network request to the external AI service is performed inside a background task using `async/await`, ensuring that the main thread remains free and the interface stays fully responsive during processing.
-The call to the AI tagging service is executed in a background context using `Task` with an input/output workload:
+**3.2.3 AI Tag Generation with Async/Await**
+
+UniMarket implements a multi-threading strategy in the AI tag generation feature using Swift's structured concurrency model. When a user uploads a clothing photo, the network request to the external AI service is performed inside a background task using async/await, ensuring that the main thread remains free and the interface stays fully responsive during processing.
+The call to the AI tagging service is executed in a background context using Task with an input/output workload:
 
 ```swift
 Task {
@@ -189,7 +190,7 @@ Task {
 }
 ```
 
-The network call runs off the main thread, and once the result is ready, `MainActor.run` ensures that the UI properties (`generatedTags`, `isLoading`) are updated safely on the main thread. This pattern follows Swift's structured concurrency model and prevents data races when publishing state changes to SwiftUI views. Additionally, the elapsed time between the start of the request and the arrival of the response is measured in milliseconds and tracked as an analytics event, directly feeding the Type 1 business question about average AI processing time.
+The network call runs off the main thread, and once the result is ready, `MainActor.run` ensures that the UI properties (generatedTags, isLoading) are updated safely on the main thread. This pattern follows Swift's structured concurrency model and prevents data races when publishing state changes to SwiftUI views. Additionally, the elapsed time between the start of the request and the arrival of the response is measured in milliseconds and tracked as an analytics event, directly feeding the Type 1 business question about average AI processing time.
 
 ## 4. Local Storage Strategy
 ### **Flutter**
@@ -368,6 +369,27 @@ private func upsertConversation(_ conversation: AIStylistConversation, for userK
     return summaries
 }
 ```
+
+**4.2.2 UserDefaults for Theme Preference**
+UniMarket implements a lightweight local storage strategy using UserDefaults to persist the user's theme preference across app sessions. This allows the automatic theme switching feature to restore the correct mode, light, dark, or time-based, every time the app is launched, without requiring any backend interaction.
+When the theme changes, the selected mode is saved locally using a dedicated key:
+
+```swift
+func saveThemePreference(_ isDarkMode: Bool) {
+    UserDefaults.standard.set(isDarkMode, forKey: "user_theme_preference")
+}
+```
+
+On app startup, the stored value is retrieved and applied immediately before the interface is rendered, ensuring a consistent experience:
+
+```swift
+func loadThemePreference() -> Bool {
+    return UserDefaults.standard.bool(forKey: "user_theme_preference")
+}
+```
+
+UserDefaults was chosen for this use case because theme preference is a small, primitive value that does not require a relational schema or complex querying. It is fast, persistent across launches, and appropriate for lightweight configuration data. This complements the context-aware theme switching by ensuring the user's last known preference is always respected, even before the time-of-day logic evaluates the current hour.
+
 
 ## 5. Eventual Connectivity Strategies
 **5.1 Offline listing creation**
