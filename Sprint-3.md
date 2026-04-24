@@ -155,6 +155,9 @@ return await withTaskGroup(of: (Product, Int)?.self, returning: [Product].self) 
 
 We use withTaskGroup to score products concurrently. Each product is evaluated in its own child task, which makes the recommendation engine scalable because multiple products can be scored at the same time. After all tasks finish, I collect the results, sort them by score, and return the ranked products.
 
+**Dispatch Queue**
+In the Browse​Search​View​Model, Dispatch​Queue is used to keep the browse search experience responsive while filtering and sorting products. The view model creates a dedicated background queue (search​Queue) to run the search logic away from the main thread, which prevents the interface from freezing when users change the query, tags, price range, or other filters. It also uses a Dispatch​Work​Item to cancel older search tasks when a new search is triggered, so only the most recent filter request is applied. Once the background filtering is finished, the results are sent back to Dispatch​Queue​.main to safely update the UI-related properties such as filtered​Products and is​Searching. This approach improves performance and ensures the browse screen feels smooth and up to date as users interact with the search controls.
+
 ## 4. Local Storage Strategy
 ### **Flutter**
 **4.1.1 SharedPreference theme settings**
