@@ -155,7 +155,8 @@ return await withTaskGroup(of: (Product, Int)?.self, returning: [Product].self) 
 
 We use withTaskGroup to score products concurrently. Each product is evaluated in its own child task, which makes the recommendation engine scalable because multiple products can be scored at the same time. After all tasks finish, I collect the results, sort them by score, and return the ranked products.
 
-**Dispatch Queue**
+**Dispatch Queue in the Browse Search**
+
 In the Browse​Search​View​Model, Dispatch​Queue is used to keep the browse search experience responsive while filtering and sorting products. The view model creates a dedicated background queue (search​Queue) to run the search logic away from the main thread, which prevents the interface from freezing when users change the query, tags, price range, or other filters. It also uses a Dispatch​Work​Item to cancel older search tasks when a new search is triggered, so only the most recent filter request is applied. Once the background filtering is finished, the results are sent back to Dispatch​Queue​.main to safely update the UI-related properties such as filtered​Products and is​Searching. This approach improves performance and ensures the browse screen feels smooth and up to date as users interact with the search controls.
 
 ## 4. Local Storage Strategy
@@ -270,7 +271,7 @@ Future<void> removeRelation({required String favId, required String fypItemId}) 
 When the device is offline, the app continues to use the locally stored data to display recommendations and manage likes. Any changes made while offline, such as liking or unliking a recommendation, are queued locally and synchronized with Firebase when connectivity is restored. This ensures that the user's preferences are always up-to-date, regardless of their connectivity status. By using Hive to persist relational data for the "For You" page, UniMarket ensures that user preferences and interactions are reliably stored, enabling a smooth and personalized experience across sessions.
 
 ### **Swift**
-**4.2.1 Saving the history conversations in local files**
+**Saving the history conversations in local files**
 We implemented a local storage system using FileManager and JSON encoding/decoding. Each user has their own directory, conversations are stored as individual JSON files, and a separate index file is maintained for fast listing and searching.
 
 We store all data inside the app’s Application Support directory, which is the recommended location for persistent, non-user-visible app data. We also create a structured folder hierarchy to keep the storage organized.
