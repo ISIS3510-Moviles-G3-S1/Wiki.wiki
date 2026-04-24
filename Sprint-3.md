@@ -428,6 +428,7 @@ CachedNetworkImage(
 By leveraging cached_network_image, UniMarket follows a cache-first strategy for media content, improving user experience through reduced latency, lower data usage, and better support for offline browsing.
 
 ### **Swift**
+**6.2.1**
 
 We implemented an in-memory cache using NSCache to store the results of image analysis. Since analyzing images is expensive, we cache results based on the image content, so repeated uploads of the same image don’t trigger redundant processing.
 
@@ -465,4 +466,39 @@ func store(_ result: AnalysisResult, for image: UIImage) {
     cache.setObject(AnalysisResultBox(result: result), forKey: key)
 }
 ```
+
+**6.2.2 NSCache for Product Listing Images**
+
+UniMarket implements an in-memory image caching strategy using NSCache to avoid redundant network requests when displaying product images throughout the app. As users browse listings, scroll through the home feed, or revisit product detail screens, the same images would otherwise be downloaded repeatedly from Firebase Storage, increasing latency and data usage.
+
+The cache is configured with explicit limits to control memory consumption:
+
+```swift
+private let imageCache: NSCache<NSString, UIImage> = {
+    let cache = NSCache<NSString, UIImage>()
+    cache.countLimit = 100
+    cache.totalCostLimit = 50 * 1024 * 1024 // 50 MB
+    return cache
+}()
+```
+
+countLimit is set to 100 because the typical browse session involves viewing between 20 and 60 listings, so 100 slots provides enough room for a full session with margin. totalCostLimit is set to 50 MB because product images are compressed before upload and typically weigh between 200 KB and 500 KB each, meaning 100 images would occupy roughly 20–50 MB, within the limit without putting pressure on the system.
+When an image URL is requested, the cache is checked first using the URL string as the key:
+
+```swift
+func loadImage(from url: URL) async -> UIImage? {
+    let key = url.absoluteString as NSString
+    if let cached = imageCache.object(forKey: key) {
+        return cached
+    }
+    guard let (data, _) = try? await URLSession.shared.data(from: url),
+          let image = UIImage(data: data) else { return nil }
+    imageCache.setObject(image, forKey: key)
+    return image
+}
+```
+
+NSCache was chosen over a plain dictionary because it is thread-safe and automatically evicts objects under memory pressure, making it safe to use across concurrent tasks without additional locking. This strategy reduces perceived load times significantly when users scroll back to previously viewed items and supports a smoother browsing experience overall.
+
+
 ## Ethics Video
