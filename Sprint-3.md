@@ -38,6 +38,9 @@ The Season For You feature is a personalized section on the home screen that hig
 * How does user engagement with products (clicks and favorites) differ between the For You page and the Search page? 
 > This Type 3 question evaluates whether a specific product feature, the For You page, is actually delivering value to users, rather than simply describing behavior or diagnosing an issue. By comparing product engagement (clicks, saves, and purchases) between the For You page and the Search page, the question assesses the effectiveness of personalized recommendations versus standard search in driving meaningful user interactions. It uses engagement as a proxy for user value, since higher interaction and conversion rates indicate that users are finding items that better match their preferences. Additionally, the comparative nature of the question provides a clear benchmark, allowing us to determine whether the feature improves the user experience or not. This makes it directly actionable for product decisions, such as whether to invest further in personalization, adjust the feature, or rethink its role in the platform.
 
+* How frequently is the AI tagging feature (ai_tagging_completed) used during listing creation compared to manual listing flows, and is its usage below a meaningful threshold (e.g. 30% of listings)?
+> This Type 3 question evaluates whether the AI tagging feature (ai_tagging_completed) is actually delivering value by measuring how frequently it is used during listing creation. By comparing its usage to total listings, it assesses whether users prefer automated tagging over manual input. Adoption serves as a proxy for value: low usage suggests the feature may not be useful, visible, or trusted. Setting a clear threshold makes the insight actionable, helping decide whether to improve, promote, default, or remove the feature.
+
 
 ## 3. Multi-threading/concurrency Strategy
 ### **Flutter**
