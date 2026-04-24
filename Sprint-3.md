@@ -411,6 +411,13 @@ In addition, AI tag generation also supports eventual connectivity. If a listing
 
 When internet connectivity is unavailable, the AI Stylist switches from the live AI service to a built-in mock chat system so the feature remains usable instead of failing completely. In the chat view model, the app detects offline mode and sends the styling request to a fallback chatbot that generates local demo responses based on the user’s prompt and available catalog items. This ensures users can still receive outfit suggestions, interact with the stylist, and continue their experience even without a network connection. The app also informs the user that it is operating in offline demo mode, making the behavior transparent while preserving the overall functionality and responsiveness of the feature.
 
+
+**5.5 Per-View Offline Protection**
+
+UniMarket's Swift app handles offline connectivity on a per-view basis rather than relying on a single global offline message. Connectivity is monitored using NWPathMonitor, which publishes real-time network state updates to each ViewModel independently.
+Each screen responds according to its context. Read-only screens like the product listing and product detail continue displaying the most recently loaded data from memory. Action-dependent screens like listing upload and QR scanner disable their primary actions and show specific, targeted messages explaining why the feature requires connectivity, rather than a generic app-wide error.
+This strategy keeps the app navigable and partially functional offline while communicating limitations only where they are genuinely relevant.
+
 ## 6. Caching Strategy
 ### **Flutter**
 
