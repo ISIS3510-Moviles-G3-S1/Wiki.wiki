@@ -408,9 +408,15 @@ UniMarket implements an eventual connectivity strategy to ensure that important 
 
 The same strategy is applied to listing updates and deletions: if the user edits a listing offline, the app stores the action as pending_update, and if the user deletes a listing offline, it stores the action as pending_delete. 
 
+<img width="385" height="375" alt="image" src="https://github.com/user-attachments/assets/723ffda0-0f2a-4f54-9a73-1ec0471cae31" />
+
+
 **5.3 Offline AI tagging fallback**
 
 In addition, AI tag generation also supports eventual connectivity. If a listing is created offline and tags cannot be generated because the external AI service is unavailable, the app saves the listing first and marks tag generation as pending. Once connectivity is restored, the synchronization mechanism automatically processes the queued operations, uploads the pending create, update, or delete actions to Firebase, and then generates and updates the missing AI tags. This behavior follows an eventual consistency model, where user actions are accepted immediately, persisted locally, and later synchronized with the backend when network access becomes available. This matches the rubric’s requirement to implement and explain eventual connectivity strategies, rather than relying only on default offline messages.
+
+<img width="385" height="375" alt="image" src="https://github.com/user-attachments/assets/5515bfe9-7ba7-48f4-9206-16dfd23799ec" />
+
 
 **5.4 Offline access to the chatbot**
 
