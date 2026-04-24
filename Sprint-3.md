@@ -418,6 +418,7 @@ When internet connectivity is unavailable, the AI Stylist switches from the live
 UniMarket's Swift app handles offline connectivity on a per-view basis rather than relying on a single global offline message. Connectivity is monitored using NWPathMonitor, which publishes real-time network state updates to each ViewModel independently.
 Each screen responds according to its context. Read-only screens like the product listing and product detail continue displaying the most recently loaded data from memory. Action-dependent screens like listing upload and QR scanner disable their primary actions and show specific, targeted messages explaining why the feature requires connectivity, rather than a generic app-wide error.
 This strategy keeps the app navigable and partially functional offline while communicating limitations only where they are genuinely relevant.
+<img width="271" height="290" alt="image" src="https://github.com/user-attachments/assets/e9e552e6-3bf9-493a-b6c2-8ab5b1433c04" />
 
 ## 6. Caching Strategy
 ### **Flutter**
