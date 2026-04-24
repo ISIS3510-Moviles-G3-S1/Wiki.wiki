@@ -56,6 +56,8 @@ This feature uses behavioral triggers to send notifications to users who have be
 * How long has it been since the user’s last meaningful interaction with the app (such as buying, liking, or selling an item)?
 > This is a type 2 question because it focuses on improving user experience through behavioral monitoring over time rather than simply counting events. By tracking the time elapsed since the user’s last interaction, the system can identify periods of inactivity and respond accordingly. For example, if the user has not engaged with the app for a defined threshold (e.g., 5 days), the system can trigger a personalized re-engagement notification such as “New items are waiting for you.” On the other hand, if the user is consistently active, no notification is sent to avoid unnecessary interruptions.
 
+* Which clothing categories generate the highest collective environmental impact (CO₂ saved, water saved) per transaction, and how can UniMarket monetize this data through partnerships with sustainability organizations or ESG-focused brands?
+> This is a Type 4 question because it goes beyond improving internal decisions and instead turns UniMarket’s data into a monetizable asset. The platform leverages unique, transaction-based environmental impact data (CO₂, water, waste) to create value for external stakeholders such as sustainability organizations, brands, and institutions, enabling new revenue streams through data sharing, partnerships, and insights commercialization.
 
 ## 3. Multi-threading/concurrency Strategy
 ### **Flutter**
