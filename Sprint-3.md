@@ -53,6 +53,9 @@ This feature uses behavioral triggers to send notifications to users who have be
 * How frequently is the AI tagging feature (ai_tagging_completed) used during listing creation compared to manual listing flows, and is its usage below a meaningful threshold (e.g. 30% of listings)?
 > This Type 3 question evaluates whether the AI tagging feature (ai_tagging_completed) is actually delivering value by measuring how frequently it is used during listing creation. By comparing its usage to total listings, it assesses whether users prefer automated tagging over manual input. Adoption serves as a proxy for value: low usage suggests the feature may not be useful, visible, or trusted. Setting a clear threshold makes the insight actionable, helping decide whether to improve, promote, default, or remove the feature.
 
+* How long has it been since the user’s last meaningful interaction with the app (such as buying, liking, or selling an item)?
+> This is a type 2 question because it focuses on improving user experience through behavioral monitoring over time rather than simply counting events. By tracking the time elapsed since the user’s last interaction, the system can identify periods of inactivity and respond accordingly. For example, if the user has not engaged with the app for a defined threshold (e.g., 5 days), the system can trigger a personalized re-engagement notification such as “New items are waiting for you.” On the other hand, if the user is consistently active, no notification is sent to avoid unnecessary interruptions.
+
 
 ## 3. Multi-threading/concurrency Strategy
 ### **Flutter**
