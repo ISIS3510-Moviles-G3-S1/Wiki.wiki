@@ -162,6 +162,7 @@ We use withTaskGroup to score products concurrently. Each product is evaluated i
 
 In the Browse​Search​View​Model, Dispatch​Queue is used to keep the browse search experience responsive while filtering and sorting products. The view model creates a dedicated background queue (search​Queue) to run the search logic away from the main thread, which prevents the interface from freezing when users change the query, tags, price range, or other filters. It also uses a Dispatch​Work​Item to cancel older search tasks when a new search is triggered, so only the most recent filter request is applied. Once the background filtering is finished, the results are sent back to Dispatch​Queue​.main to safely update the UI-related properties such as filtered​Products and is​Searching. This approach improves performance and ensures the browse screen feels smooth and up to date as users interact with the search controls.
 
+
 **3.2.3 AI Tag Generation with Async/Await**
 
 UniMarket implements a multi-threading strategy in the AI tag generation feature using Swift's structured concurrency model. When a user uploads a clothing photo, the network request to the external AI service is performed inside a background task using async/await, ensuring that the main thread remains free and the interface stays fully responsive during processing.
@@ -370,7 +371,9 @@ private func upsertConversation(_ conversation: AIStylistConversation, for userK
 }
 ```
 
+
 **4.2.2 UserDefaults for Theme Preference**
+
 UniMarket implements a lightweight local storage strategy using UserDefaults to persist the user's theme preference across app sessions. This allows the automatic theme switching feature to restore the correct mode, light, dark, or time-based, every time the app is launched, without requiring any backend interaction.
 When the theme changes, the selected mode is saved locally using a dedicated key:
 
