@@ -449,6 +449,57 @@ CachedNetworkImage(
 ```
 By leveraging cached_network_image, UniMarket follows a cache-first strategy for media content, improving user experience through reduced latency, lower data usage, and better support for offline browsing.
 
+**6.1.2 Catalog and Recommendations Caching**
+UniMarket implements a cache-first strategy for product catalog and personalized recommendations to ensure a seamless user experience even when the device is offline. When the user opens the Search or For You views, the app first attempts to load the most recent catalog and recommendations from local storage (using Hive and in-memory cache). If the device is online, the latest data is fetched from the backend and the local cache is updated. If offline, the app falls back to the locally cached snapshot, allowing users to search, filter, and browse products and recommendations without interruption.
+
+This approach ensures that users always have access to a functional catalog and recommendations, even in low-connectivity or offline scenarios. The implementation is integrated into the view model and UI as follows:
+
+Caching the catalog and recommendations:
+
+```dart
+// Save catalog snapshot to memory and Hive
+Future<void> cacheCatalogSnapshot(Map<String, dynamic> catalog) async {
+  _memoryCache.save('catalog', catalog);
+  await _localStorage.put('catalog_snapshot', catalog);
+}
+
+// Retrieve catalog from cache (memory first, then Hive)
+Map<String, dynamic>? getCachedCatalog() {
+  return _memoryCache.retrieve('catalog') ??
+         _localStorage.get('catalog_snapshot') as Map<String, dynamic>?;
+}
+
+// Save recommendations snapshot
+Future<void> cacheRecommendationsSnapshot(Map<String, dynamic> recommendations) async {
+  _memoryCache.save('recommendations', recommendations);
+  await _localStorage.put('recommendations_snapshot', recommendations);
+}
+
+// Retrieve recommendations from cache
+Map<String, dynamic>? getCachedRecommendations() {
+  return _memoryCache.retrieve('recommendations') ??
+         _localStorage.get('recommendations_snapshot') as Map<String, dynamic>?;
+}
+```
+
+Using the cached data in the UI:
+```dart
+final catalog = browseViewModel.getCachedCatalog();
+final recommendations = browseViewModel.getCachedRecommendations();
+
+body: catalog == null
+    ? Center(child: Text('No cached data available. Please connect to the internet.'))
+    : ListView(
+        children: catalog.entries.map((entry) => ListTile(
+          title: Text(entry.value['title'] ?? 'Unknown'),
+          subtitle: Text(entry.value['description'] ?? 'No description'),
+        )).toList(),
+      ),
+```
+
+By leveraging this cache-first approach for catalog and recommendations, UniMarket ensures that users can always interact with the marketplace, search, and receive personalized suggestions, regardless of their connectivity status. This results in a more robust, responsive, and user-friendly experience.
+
+
 ### **Swift**
 **6.2.1**
 
