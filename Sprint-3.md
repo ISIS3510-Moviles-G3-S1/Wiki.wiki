@@ -410,6 +410,7 @@ In addition, AI tag generation also supports eventual connectivity. If a listing
 **5.4 Offline access to the chatbot**
 
 When internet connectivity is unavailable, the AI Stylist switches from the live AI service to a built-in mock chat system so the feature remains usable instead of failing completely. In the chat view model, the app detects offline mode and sends the styling request to a fallback chatbot that generates local demo responses based on the user’s prompt and available catalog items. This ensures users can still receive outfit suggestions, interact with the stylist, and continue their experience even without a network connection. The app also informs the user that it is operating in offline demo mode, making the behavior transparent while preserving the overall functionality and responsiveness of the feature.
+<img width="385" height="375" alt="image" src="https://github.com/user-attachments/assets/d62f579c-a96f-4b8f-9b46-fa6ff4946eb9" />
 
 
 **5.5 Per-View Offline Protection**
