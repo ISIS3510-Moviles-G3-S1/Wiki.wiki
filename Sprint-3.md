@@ -211,46 +211,48 @@ await _enqueueOperation({
 These queued operations are later synchronized with Firebase when connectivity is restored. By combining draft persistence and offline operation queuing in Hive, UniMarket ensures data reliability, supports offline-first interaction, and provides a smooth and resilient user experience.
 
 
-** 4.1.3 Hive for For You Page Persistence + Likes **
+**4.1.3 Hive for For You Page Persistence + Likes**
+
 UniMarket leverages Hive, a lightweight key-value database, to persist relational data for the "For You" page, ensuring that user preferences and likes are retained across sessions. This approach allows the application to provide a seamless and personalized experience, even when the app is closed or reopened.
 
 For You Page Data Persistence
 The "For You" page dynamically displays personalized recommendations based on user preferences. To ensure that these recommendations remain consistent across sessions, the relational data for the "For You" page is stored locally in Hive. Each recommendation is saved with its associated metadata, including the user's like status, using a unique key:
 
 ```dart
-await box.put(recommendationId, {
-  'title': title,
-  'description': description,
-  'imageUrl': imageUrl,
-  'likeStatus': likeStatus, // true or false
-  'updatedAt': DateTime.now().toUtc().toIso8601String(),
-});
+Future<void> addRelation({required String favId, required String fypItemId}) async {
+  final box = await _box();
+  final current = box.get(favId)?.cast<String>() ?? <String>[];
+  if (!current.contains(fypItemId)) {
+    current.add(fypItemId);
+    await box.put(favId, current);
+  }
+}
 ```
 
 When the user navigates back to the "For You" page, the app retrieves the stored data from Hive:
 
 ```dart
-final raw = box.get(recommendationId);
-if (raw is! Map) return null;
-return Map<String, dynamic>.from(raw);
+Future<List<String>> getRelationsByFavId(String favId) async {
+  final box = await _box();
+  return box.get(favId)?.cast<String>() ?? <String>[];
+}
 ```
 
 This ensures that the recommendations and their associated like statuses are restored, providing a consistent user experience.
 
-Like Status Management
+**Like Status Management**
 User interactions, such as liking or unliking a recommendation, are immediately reflected in the local Hive database. This ensures that the like status is preserved even if the app is closed or the device goes offline:
 ```dart
-await box.put(recommendationId, {
-  ...existingData,
-  'likeStatus': true, // or false
-  'updatedAt': DateTime.now().toUtc().toIso8601String(),
-});
+Future<void> removeRelation({required String favId, required String fypItemId}) async {
+  final box = await _box();
+  final current = box.get(favId)?.cast<String>() ?? <String>[];
+  current.remove(fypItemId);
+  await box.put(favId, current);
+}
 ```
 
-Offline-First Strategy
-When the device is offline, the app continues to use the locally stored data to display recommendations and manage likes. Any changes made while offline, such as liking or unliking a recommendation, are queued locally and synchronized with Firebase when connectivity is restored. This ensures that the user's preferences are always up-to-date, regardless of their connectivity status.
-
-By using Hive to persist relational data for the "For You" page, UniMarket ensures that user preferences and interactions are reliably stored, enabling a smooth and personalized experience across sessions.
+**Offline-First Strategy**
+When the device is offline, the app continues to use the locally stored data to display recommendations and manage likes. Any changes made while offline, such as liking or unliking a recommendation, are queued locally and synchronized with Firebase when connectivity is restored. This ensures that the user's preferences are always up-to-date, regardless of their connectivity status. By using Hive to persist relational data for the "For You" page, UniMarket ensures that user preferences and interactions are reliably stored, enabling a smooth and personalized experience across sessions.
 
 ### **Swift**
 **4.2.1 Saving the history conversations in local files**
