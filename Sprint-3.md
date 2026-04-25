@@ -520,6 +520,13 @@ When a user attempts to access the Search or For You sections while the device i
 
 <img width="770" height="773" alt="image" src="https://github.com/user-attachments/assets/2b54e2f2-8c72-47a6-ac1b-306d4ab647d6" />
 
+
+**5.8 Offline Session Restoration and Authentication Fallback**
+
+UniMarket implements an eventual connectivity strategy for authentication by persisting the last successful user session locally using SharedPreferences. When connectivity is lost and the user cannot authenticate against Firebase, the app does not block access or force a logout. Instead, it restores the cached session data and allows the user to continue interacting with the app in offline mode. This ensures continuity of experience and avoids unnecessary friction. Once connectivity is restored, the system revalidates the session with the backend and updates the user state accordingly. This approach follows an offline-first design, where authentication is resilient to network failures while maintaining transparency about limited functionality during offline usage.
+
+<img width="385" height="581" alt="EC_LogIN" src="https://github.com/user-attachments/assets/60788eaf-a82d-4722-9ff8-4885bb475a9a" />
+
 ## 6. Caching Strategy
 ### **Flutter**
 
@@ -586,7 +593,6 @@ body: catalog == null
 
 By leveraging this cache-first approach for catalog and recommendations, UniMarket ensures that users can always interact with the marketplace, search, and receive personalized suggestions, regardless of their connectivity status. This results in a more robust, responsive, and user-friendly experience.
 
-**6.1.3 Catalog and Recommendations Caching**
 
 
 ### **Swift**
