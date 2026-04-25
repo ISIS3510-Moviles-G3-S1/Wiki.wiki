@@ -114,6 +114,7 @@ final recommendations = results.expand((list) => list).toList();
 This approach allows the app to quickly aggregate multiple sources of recommendation data, improving responsiveness and ensuring that the final ranking reflects all relevant user interactions.
 
 **3.1.3 Search: Background Processing with Isolates**
+
 To maintain a smooth and responsive user interface during search operations, UniMarket offloads heavy filtering and matching logic to a background isolate. When a search is performed, the app spawns a Dart Isolate to process the query and product list outside the main UI thread:
 ```dart
 await Isolate.spawn(_searchIsolateEntry, [query, _listings, receivePort.sendPort]);
