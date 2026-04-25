@@ -586,6 +586,8 @@ body: catalog == null
 
 By leveraging this cache-first approach for catalog and recommendations, UniMarket ensures that users can always interact with the marketplace, search, and receive personalized suggestions, regardless of their connectivity status. This results in a more robust, responsive, and user-friendly experience.
 
+**6.1.3 Catalog and Recommendations Caching**
+
 
 ### **Swift**
 **6.2.1**
