@@ -121,6 +121,41 @@ await Isolate.spawn(_searchIsolateEntry, [query, _listings, receivePort.sendPort
 ```
 The isolate filters and matches products, then sends the results back to the main thread for display. This strategy prevents UI blocking, allowing users to interact with the app seamlessly even when searching large catalogs.
 
+**3.1.4 Auth Stream**
+
+SessionViewModel subscribes to Firebase's authStateChanges() Stream in its constructor. This is a long-lived async Stream that emits a User? event every time the authentication state changes (login, logout, token refresh) without blocking the main thread. The callback _handleAuthState is invoked asynchronously, hydrates the user, and calls notifyListeners() to update the UI via Provider:
+```dart
+_authSubscription = _auth.authStateChanges().listen(
+  _handleAuthState,
+  onError: (_, __) {
+    _setError('Session error. Please try again');
+    _setLoading(false);
+  },
+);
+```
+signIn() and signUp() are Futures with async/await and error handlers, covering the full rubric chain (Future → Future with handler → Future + async/await):
+```dart
+Future<void> signIn({required String email, required String password}) async {
+  _setLoading(true);
+  _setError(null);
+  try {
+    final credential = await _auth.signInWithEmailAndPassword(
+      email: email,
+      password: password,
+    );
+    final user = await _hydrateUser(credential.user!);
+    await _updateLastLogin(user.uid);
+    _setUser(user);
+  } on FirebaseAuthException catch (e) {
+    final failure = AuthFailure.fromFirebaseException(e);
+    _setError(failure.message);
+    throw failure;
+  } finally {
+    _setLoading(false);
+  }
+}
+```
+
 
 ### **Swift**
 **3.2.1 Recommendations Engine with Tasks**
