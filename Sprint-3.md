@@ -103,6 +103,24 @@ List<String> _mergeAndFlattenTagMapsIsolate(List<Map<String, List<String>>> tagM
 ```
 By combining parallel asynchronous execution with isolate-based background processing, the AI tag generation feature ensures high performance and smooth user experience even when processing multiple images.
 
+**3.1.2 For You Recommendations: Concurrent Task Results Combination**
+
+UniMarket’s For You recommendations feature leverages concurrent asynchronous programming to efficiently generate personalized product suggestions. The app computes several recommendation tasks in parallel—such as matches by favorites, recent searches, and product tags—using Dart’s Future and async/await. Each task runs independently, and their results are combined once all complete:
+
+```dart
+final results = await Future.wait([favoritesTask, recentSearchesTask, tagsTask]);
+final recommendations = results.expand((list) => list).toList();
+```
+This approach allows the app to quickly aggregate multiple sources of recommendation data, improving responsiveness and ensuring that the final ranking reflects all relevant user interactions.
+
+**3.1.3 Search: Background Processing with Isolates**
+To maintain a smooth and responsive user interface during search operations, UniMarket offloads heavy filtering and matching logic to a background isolate. When a search is performed, the app spawns a Dart Isolate to process the query and product list outside the main UI thread:
+```dart
+await Isolate.spawn(_searchIsolateEntry, [query, _listings, receivePort.sendPort]);
+```
+The isolate filters and matches products, then sends the results back to the main thread for display. This strategy prevents UI blocking, allowing users to interact with the app seamlessly even when searching large catalogs.
+
+
 ### **Swift**
 **3.2.1 Recommendations Engine with Tasks**
 
