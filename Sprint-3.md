@@ -360,6 +360,27 @@ Future<void> removeRelation({required String favId, required String fypItemId}) 
 **Offline-First Strategy**
 When the device is offline, the app continues to use the locally stored data to display recommendations and manage likes. Any changes made while offline, such as liking or unliking a recommendation, are queued locally and synchronized with Firebase when connectivity is restored. This ensures that the user's preferences are always up-to-date, regardless of their connectivity status. By using Hive to persist relational data for the "For You" page, UniMarket ensures that user preferences and interactions are reliably stored, enabling a smooth and personalized experience across sessions.
 
+**4.1.4 Session persistance**
+After every successful login or registration, five keys are written to SharedPreferences:
+
+```dart
+static const String _prefUid         = 'auth_cached_uid';
+static const String _prefEmail        = 'auth_cached_email';
+static const String _prefDisplayName  = 'auth_cached_displayName';
+static const String _prefProfilePic   = 'auth_cached_profilePic';
+static const String _prefXp           = 'auth_cached_xpPoints';
+```
+This happens inside _hydrateUser(), called on every successful sign-in or sign-up:
+```dart
+await prefs.setString(_prefUid, user.uid);
+await prefs.setString(_prefEmail, user.email);
+await prefs.setString(_prefDisplayName, user.displayName);
+await prefs.setString(_prefProfilePic, user.profilePic);
+await prefs.setInt(_prefXp, user.xpPoints);
+```
+signOut() intentionally does not clear these keys. This is a deliberate design decision: keeping the last session in prefs allows signInOffline() to restore it after the user has logged out and then lost connectivity. The prefs are only overwritten on the next successful online login.
+
+
 ### **Swift**
 **Saving the history conversations in local files**
 We implemented a local storage system using FileManager and JSON encoding/decoding. Each user has their own directory, conversations are stored as individual JSON files, and a separate index file is maintained for fast listing and searching.
