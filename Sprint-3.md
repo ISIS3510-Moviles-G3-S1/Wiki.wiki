@@ -3,7 +3,7 @@
 ## Sprint 2
 **QR code scanner for security buy/sell item**
 
-This sensor-based functionality is a QR scanning feature. It uses the device’s camera to capture and decode QR codes. This feature relies on a physical sensor, since the camera provides real-time input from the user’s environment that the application processes to extract information. By integrating QR scanning, the app enables fast and seamless interactions, such as accessing specific listings or facilitating meetups, without requiring manual data entry. This improves usability and demonstrates effective use of hardware capabilities within the mobile platform.
+This sensor-based functionality is a QR scanning feature. It uses the device's camera to capture and decode QR codes. This feature relies on a physical sensor, since the camera provides real-time input from the user's environment that the application processes to extract information. By integrating QR scanning, the app enables fast and seamless interactions, such as accessing specific listings or facilitating meetups, without requiring manual data entry. This improves usability and demonstrates effective use of hardware capabilities within the mobile platform.
 
 **Selling count dashboard**
 
@@ -11,7 +11,7 @@ The functionality that answers a Type 2 business question is the selling count f
 
 **Automatic theme switching**
 
-The context-aware functionality implemented is the automatic theme adaptation mechanism, which switches between light mode and dark mode depending on the time of day. The application uses the device’s system time as contextual information to determine whether a day or night theme should be applied. This allows the interface to adapt dynamically without requiring user intervention. As a result, the app improves readability and visual comfort in different lighting conditions, providing a more personalized and seamless user experience. This functionality is considered context-aware because it continuously reacts to changes in the environment.
+The context-aware functionality implemented is the automatic theme adaptation mechanism, which switches between light mode and dark mode depending on the time of day. The application uses the device's system time as contextual information to determine whether a day or night theme should be applied. This allows the interface to adapt dynamically without requiring user intervention. As a result, the app improves readability and visual comfort in different lighting conditions, providing a more personalized and seamless user experience. This functionality is considered context-aware because it continuously reacts to changes in the environment.
 
 **Item AI tag generation**
 
@@ -19,7 +19,7 @@ This smart feature is AI-based tag generation for clothing items. When a user up
 
 **AI Stylist**
 
-The AI Stylist feature in UniMarket-Swift is an interactive chat assistant that helps users build outfits based on their preferences, budget, or a reference clothing photo. Through the chat interface, users can type prompts such as asking for a casual campus look or upload an image of an item they already own, and the system uses image analysis to identify details like clothing category, colors, style, and season. It then combines this context with the app’s product catalog to generate personalized outfit advice and suggest matching items that users can view directly in the marketplace.
+The AI Stylist feature in UniMarket-Swift is an interactive chat assistant that helps users build outfits based on their preferences, budget, or a reference clothing photo. Through the chat interface, users can type prompts such as asking for a casual campus look or upload an image of an item they already own, and the system uses image analysis to identify details like clothing category, colors, style, and season. It then combines this context with the app's product catalog to generate personalized outfit advice and suggest matching items that users can view directly in the marketplace.
 
 **Uploading photos with camera or gallery**
 
@@ -30,34 +30,54 @@ The photo upload feature in UniMarket-Swift allows users to add product images e
 This recommendation system delivers a personalized feed of listings based on user behavior, particularly favorites and associated item tags. It leverages user interaction data to infer preferences and surface relevant content without requiring explicit search. By automating discovery, the feature reduces user effort and increases engagement, helping users find items aligned with their interests. This demonstrates the use of data-driven personalization to improve content relevance and overall user experience.
 
 **Season recommendations**
-The Season For You feature is a personalized section on the home screen that highlights products matching the current season, helping users discover clothing that is more relevant to the time of year. The app automatically determines whether it is spring, summer, fall, or winter based on the current month, then filters marketplace listings by seasonal tags such as “spring,” “summer,” “fall,” “winter,” or “all-season.” These selected items are presented in a horizontal scrollable layout with a title, subtitle, and seasonal icon to make the recommendations visually clear and easy to browse. If no listings match the current season, the feature falls back to showing general products, ensuring the section always remains useful. Overall, this feature improves product discovery by making the home feed feel more timely, curated, and relevant to users’ seasonal needs.
+The Season For You feature is a personalized section on the home screen that highlights products matching the current season, helping users discover clothing that is more relevant to the time of year. The app automatically determines whether it is spring, summer, fall, or winter based on the current month, then filters marketplace listings by seasonal tags such as "spring," "summer," "fall," "winter," or "all-season." These selected items are presented in a horizontal scrollable layout with a title, subtitle, and seasonal icon to make the recommendations visually clear and easy to browse. If no listings match the current season, the feature falls back to showing general products, ensuring the section always remains useful. Overall, this feature improves product discovery by making the home feed feel more timely, curated, and relevant to users' seasonal needs.
 
 **AI Photo Quality Analysis for Listings**
 
-This AI-based functionality analyzes images during the listing creation process to detect issues such as blur, poor lighting, and improper framing. It processes visual input from the device’s camera or uploaded photos to evaluate image quality in real time. By providing immediate feedback and actionable suggestions (e.g., hold the camera steady or adjust framing), the feature helps users improve their listings before publishing. This enhances overall marketplace quality, increases attractiveness of listings, and reduces friction by guiding users without requiring manual expertise.
+This AI-based functionality analyzes images during the listing creation process to detect issues such as blur, poor lighting, and improper framing. It processes visual input from the device's camera or uploaded photos to evaluate image quality in real time. By providing immediate feedback and actionable suggestions (e.g., hold the camera steady or adjust framing), the feature helps users improve their listings before publishing. This enhances overall marketplace quality, increases attractiveness of listings, and reduces friction by guiding users without requiring manual expertise.
 
 **Smart Re-engagement Notifications**
 
-This feature uses behavioral triggers to send notifications to users who have been inactive in creating listings for a defined period (e.g., 15 days). It relies on backend tracking of user activity and integrates with the device’s notification system to deliver timely prompts. By nudging users to return and create new listings, the feature aims to increase platform activity and retention. It showcases how event-based automation can drive user re-engagement without requiring continuous user input.
+This feature uses behavioral triggers to send notifications to users who have been inactive in creating listings for a defined period (e.g., 15 days). It relies on backend tracking of user activity and integrates with the device's notification system to deliver timely prompts. By nudging users to return and create new listings, the feature aims to increase platform activity and retention. It showcases how event-based automation can drive user re-engagement without requiring continuous user input.
 
 ## Sprint 3
+
+**Offline-first chat outbox**
+
+This feature extends the chat experience so users can keep typing replies even with no connectivity. When a message is sent while offline, the app reserves a Firestore message ID up front, persists the outgoing record on disk under a per-user `PendingMessages` directory, and renders an optimistic bubble in the conversation with a clock icon next to the timestamp—mirroring the affordance pattern used by mainstream messaging apps. A connectivity-driven coordinator subscribes to network state and replays each queued record through Firestore on the next offline → online transition, after which the snapshot listener brings the same message back as `.delivered` and the clock icon flips to a checkmark in place. The feature was implemented by Felipe Mesa during Sprint 3 and ensures the chat thread stays usable on unstable campus Wi-Fi without losing user input.
+
+**Offline-aware favorites and listing-management queues**
+
+UniMarket-Swift extends Sprint 2's offline-listing-create queue with two additional file-backed queues that protect the most common buyer and seller actions on the marketplace. Save/unsave taps performed while offline are coalesced per product (last-write-wins) so re-toggling the same heart never grows the queue, and the saved-items list shows a small clock badge over hearts that haven't synced yet plus a "X favorites syncing" footer. On the seller side, listing edits, mark-as-sold toggles, and full deletes are queued as `PendingListingMutation` records, the affected listing card displays a "Pending sync" pill on its image header, and the syncer replays each record through `ProductService.updateProduct` / `deleteProduct` once connectivity returns. Together with the chat outbox, these protect four distinct views with their own per-feature offline affordances rather than a single global error message.
+
+**In-memory caches for chat inbox and profile insights**
+
+To reduce redundant Firestore reads and recomputations, UniMarket-Swift introduces two in-memory caches in Sprint 3. The chat inbox now consults a process-singleton `UserProfileCache` (backed by `NSCache`) before fetching the other-participant's `displayName` and `profilePic`, collapsing N user-doc reads on every conversations snapshot tick down to N unique-UID reads per TTL window. The Profile tab uses a small custom LRU (`ProfileInsightsLRU`, capacity 8) that memoizes `SustainabilityImpact.calculate` results keyed by a fingerprint of the sold-listings set, so tab re-entries and listing-event refreshes hit the cache instead of recomputing the same summary. Both caches are cleared at sign-out and described in §6.2 of this document.
+
+**Chat-to-transaction conversion analytics (BQ#1)**
+
+This feature closes the analytics loop end-to-end for a new Type 3 business question—whether buyers who tap "Message" from a listing detail go on to complete a transaction at a higher rate than buyers who only view it. The implementation adds a single buyer-side event (`chat_started_from_listing`) emitted synchronously on the Message tap, alongside the already-tracked `product_detail_viewed` (buyer) and `listing_marked_sold` (seller) events. All three carry `product_id` so a Firebase Analytics open-mode Funnel Exploration can join buyer- and seller-side events on the shared listing identity, producing a comparative chart inside the team's existing Sprint 2 dashboard.
+
 
 ## 2. Implemented Business Questions
 
 * How many of the items recommended to the user match their registered style preferences and size?
-> This type 2 question, if a good amount of the recommended items match the user’s preferred style and size, those items are prioritized and labeled as “For You.” If there aren't a good amount of items that match, the system adjusts the recommendation algorithm and may notify the user when items that adjust to their preferences become available. The answer to this question leads to real-time ranking adjustments and personalized notifications, and aims to improve daily user experience through smarter recommendations.
+> This type 2 question, if a good amount of the recommended items match the user's preferred style and size, those items are prioritized and labeled as "For You." If there aren't a good amount of items that match, the system adjusts the recommendation algorithm and may notify the user when items that adjust to their preferences become available. The answer to this question leads to real-time ranking adjustments and personalized notifications, and aims to improve daily user experience through smarter recommendations.
 
-* How does user engagement with products (clicks and favorites) differ between the For You page and the Search page? 
+* How does user engagement with products (clicks and favorites) differ between the For You page and the Search page?
 > This Type 3 question evaluates whether a specific product feature, the For You page, is actually delivering value to users, rather than simply describing behavior or diagnosing an issue. By comparing product engagement (clicks, saves, and purchases) between the For You page and the Search page, the question assesses the effectiveness of personalized recommendations versus standard search in driving meaningful user interactions. It uses engagement as a proxy for user value, since higher interaction and conversion rates indicate that users are finding items that better match their preferences. Additionally, the comparative nature of the question provides a clear benchmark, allowing us to determine whether the feature improves the user experience or not. This makes it directly actionable for product decisions, such as whether to invest further in personalization, adjust the feature, or rethink its role in the platform.
 
 * How effectively do users who engage with AI tagging go on to successfully create a listing?
-> This Type 3 question evaluates whether the AI tagging feature is truly helping users complete the listing process, rather than just being used. By examining how often users who interact with AI tagging end up successfully creating a listing, the analysis measures the feature’s real impact on user outcomes. This conversion serves as a proxy for effectiveness, since a valuable feature should facilitate progression through the listing flow. If many users engage with AI tagging but do not complete a listing, it may indicate friction in the process or limited usefulness of the feature. This makes the insight actionable, guiding decisions such as improving the post-tagging experience, simplifying the flow, or redesigning how AI-generated information supports users during listing creation.
+> This Type 3 question evaluates whether the AI tagging feature is truly helping users complete the listing process, rather than just being used. By examining how often users who interact with AI tagging end up successfully creating a listing, the analysis measures the feature's real impact on user outcomes. This conversion serves as a proxy for effectiveness, since a valuable feature should facilitate progression through the listing flow. If many users engage with AI tagging but do not complete a listing, it may indicate friction in the process or limited usefulness of the feature. This makes the insight actionable, guiding decisions such as improving the post-tagging experience, simplifying the flow, or redesigning how AI-generated information supports users during listing creation.
 
-* How long has it been since the user’s last meaningful interaction with the app (such as buying, liking, or selling an item)?
-> This is a type 2 question because it focuses on improving user experience through behavioral monitoring over time rather than simply counting events. By tracking the time elapsed since the user’s last interaction, the system can identify periods of inactivity and respond accordingly. For example, if the user has not engaged with the app for a defined threshold (e.g., 5 days), the system can trigger a personalized re-engagement notification such as “New items are waiting for you.” On the other hand, if the user is consistently active, no notification is sent to avoid unnecessary interruptions.
+* How long has it been since the user's last meaningful interaction with the app (such as buying, liking, or selling an item)?
+> This is a type 2 question because it focuses on improving user experience through behavioral monitoring over time rather than simply counting events. By tracking the time elapsed since the user's last interaction, the system can identify periods of inactivity and respond accordingly. For example, if the user has not engaged with the app for a defined threshold (e.g., 5 days), the system can trigger a personalized re-engagement notification such as "New items are waiting for you." On the other hand, if the user is consistently active, no notification is sent to avoid unnecessary interruptions.
 
 * Which clothing categories generate the highest collective environmental impact (CO₂ saved, water saved) per transaction, and how can UniMarket monetize this data through partnerships with sustainability organizations or ESG-focused brands?
-> This is a Type 4 question because it goes beyond improving internal decisions and instead turns UniMarket’s data into a monetizable asset. The platform leverages unique, transaction-based environmental impact data (CO₂, water, waste) to create value for external stakeholders such as sustainability organizations, brands, and institutions, enabling new revenue streams through data sharing, partnerships, and insights commercialization.
+> This is a Type 4 question because it goes beyond improving internal decisions and instead turns UniMarket's data into a monetizable asset. The platform leverages unique, transaction-based environmental impact data (CO₂, water, waste) to create value for external stakeholders such as sustainability organizations, brands, and institutions, enabling new revenue streams through data sharing, partnerships, and insights commercialization.
+
+* Does initiating a chat from a listing detail predict a completed transaction (mark-as-sold)?
+> This Type 3 question evaluates whether the in-app chat initiated from a product listing is the marketplace's dominant conversion signal, rather than just measuring raw usage. If listings that received at least one chat-start convert to mark-sold at a materially higher rate than listings that only received a product view, the chat affordance deserves greater UI prominence. If the lift is negligible, the platform should fast-path buyers to QR-confirmed pickup instead. The answer is directly actionable for prioritization and UI hierarchy.
 
 ## 3. Multi-threading/concurrency Strategy
 ### **Flutter**
@@ -69,7 +89,7 @@ UniMarket implements a concurrent **AI tag generation feature** that efficiently
 final rawTagMaps = await Future.wait(tagMapTasks);
 ```
 
-This significantly reduces processing time when handling multiple images. After receiving the results, the app performs a computationally intensive task—merging and deduplicating the generated tags. To prevent blocking the main UI thread, this operation is executed in a separate _isolate_ using Flutter’s compute function:
+This significantly reduces processing time when handling multiple images. After receiving the results, the app performs a computationally intensive task—merging and deduplicating the generated tags. To prevent blocking the main UI thread, this operation is executed in a separate _isolate_ using Flutter's compute function:
 
 ```dart
 final generatedTags = await compute(
@@ -105,7 +125,7 @@ By combining parallel asynchronous execution with isolate-based background proce
 
 **3.1.2 For You Recommendations: Concurrent Task Results Combination**
 
-UniMarket’s For You recommendations feature leverages concurrent asynchronous programming to efficiently generate personalized product suggestions. The app computes several recommendation tasks in parallel—such as matches by favorites, recent searches, and product tags—using Dart’s Future and async/await. Each task runs independently, and their results are combined once all complete:
+UniMarket's For You recommendations feature leverages concurrent asynchronous programming to efficiently generate personalized product suggestions. The app computes several recommendation tasks in parallel—such as matches by favorites, recent searches, and product tags—using Dart's Future and async/await. Each task runs independently, and their results are combined once all complete:
 
 ```dart
 final results = await Future.wait([favoritesTask, recentSearchesTask, tagsTask]);
@@ -249,11 +269,115 @@ Task {
 
 The network call runs off the main thread, and once the result is ready, `MainActor.run` ensures that the UI properties (generatedTags, isLoading) are updated safely on the main thread. This pattern follows Swift's structured concurrency model and prevents data races when publishing state changes to SwiftUI views. Additionally, the elapsed time between the start of the request and the arrival of the response is measured in milliseconds and tracked as an analytics event, directly feeding the Type 1 business question about average AI processing time.
 
+**3.2.4 Parallel Listing-Image Upload with `withThrowingTaskGroup`**
+
+When a user publishes a listing with multiple photos, the original implementation uploaded each image to Firebase Storage one after another, so total upload time grew linearly with photo count. UniMarket-Swift now performs all image uploads in parallel using `withThrowingTaskGroup`, with each image becoming its own child task. Each result is tagged with its original index and the results are re-sorted afterwards so the user's chosen photo order is preserved:
+
+```swift
+let imageURLs: [String] = try await withThrowingTaskGroup(of: (Int, String).self) { group in
+    for (index, imageData) in input.imagesData.enumerated() {
+        guard let uiImage = UIImage(data: imageData) else { continue }
+        group.addTask {
+            let url = try await ImageUploadService.uploadListingImage(
+                uiImage,
+                listingId: realListingID,
+                index: index
+            )
+            return (index, url)
+        }
+    }
+    var results: [(Int, String)] = []
+    for try await pair in group {
+        results.append(pair)
+    }
+    return results.sorted { $0.0 < $1.0 }.map(\.1)
+}
+```
+
+The same shape is reused inside `ChatStore.sendImageMessage` for chat image uploads. `withThrowingTaskGroup` was chosen over `async let` because the number of children is dynamic (1–5 photos, decided at runtime) and the group naturally short-circuits on the first failure, surfacing it as a thrown error to the caller without leaking partially-uploaded blobs into success state.
+
+**3.2.5 Streaming LLM Responses with `URLSession.bytes` + `AsyncThrowingStream`**
+
+The Profile tab's personalized eco-message and sustainability-impact insight are produced by an LLM call (`OpenRouterService`) that takes 3–5 seconds end-to-end. Waiting for the full payload would freeze the impact card on the cached value while the call completes. Instead, the response is streamed token-by-token using `URLSession.bytes` and surfaced as an `AsyncThrowingStream<String, Error>`:
+
+```swift
+for try await chunk in OpenRouterService.shared.streamImpactInsight(prompt: prompt) {
+    buffer += chunk
+    impactMessage = buffer
+}
+```
+
+The network read happens off the main actor inside `URLSession.bytes`, but each chunk is consumed on `@MainActor` and appended to the `@Published impactMessage`, so the UI types out the response as it arrives—first token visible in ~400 ms instead of waiting ~3–5 s for the complete payload. The same pattern is reused for `streamEcoRecommendation`, and the warm `OpenRouterService.shared` URL session is shared across both endpoints so the second call reuses the existing TLS connection.
+
+**3.2.6 Login-Time Profile Preload with `Task.detached(priority: .background)`**
+
+After a successful login, `ProfileInsightsPreloader.preloadAfterLogin` warms the eco-message and sustainability-impact caches in the background, before the user ever opens the Profile tab. The work is launched on `Task.detached(priority: .background)` so it lives outside the calling actor's hierarchy and runs on the background-QoS global executor:
+
+```swift
+Task.detached(priority: .background) {
+    for _ in 0..<20 {
+        let ready = await MainActor.run {
+            session.currentUser != nil && !productStore.products.isEmpty
+        }
+        if ready { break }
+        try? await Task.sleep(nanoseconds: 250_000_000)
+    }
+    // … run preloadEco / preloadImpact off the main actor …
+}
+```
+
+`Task.detached` is the right tool here because the work explicitly should *not* inherit the calling actor's priority or task-local state—the user is on the home screen and the preload is opportunistic. Using a regular `Task { }` would inherit `@MainActor` and serialize behind UI updates; `Task.detached(priority: .background)` yields to anything user-initiated like scrolling.
+
+**3.2.7 Login Bootstrap with `async let` Returning a Typed Tuple**
+
+`LoginBootstrapper.runAfterLogin` runs three independent post-login fetches (saved-items prefetch, prefs-warming, last-active-conversation hydration) in parallel using `async let` and merges the results into a single tuple:
+
+```swift
+async let savedItems = LoginBootstrapper.fetchSavedItems(uid: uid)
+async let prefs = LoginBootstrapper.fetchPrefs(uid: uid)
+async let lastConversation = LoginBootstrapper.fetchLastActiveConversation(uid: uid)
+
+let bundle = await (savedItems, prefs, lastConversation)
+```
+
+Because the three calls are independent, `async let` runs them concurrently and the total post-login wait collapses to roughly the slowest of the three rather than their sum. This is preferred over `withTaskGroup` because the result count is fixed and the typed tuple is easier to destructure than collecting heterogeneous values from a group.
+
+**3.2.8 Image Prefetching at Launch — Kingfisher `ImagePrefetcher`**
+
+`ProductStore.prefetchImages(for:)` warms the Kingfisher disk cache for the first 12 listing images as soon as the home feed snapshot arrives, so the user sees images instantly when scrolling instead of triggering 12 sequential network requests. The prefetcher runs on its own background dispatch queue managed by Kingfisher and is cancelled and re-armed every time the feed updates so we never duplicate in-flight downloads:
+
+```swift
+func prefetchImages(for products: [Product]) {
+    let urls = products
+        .flatMap { $0.imageURLs }
+        .prefix(12)
+        .compactMap { URL(string: $0) }
+    imagePrefetcher?.stop()
+    imagePrefetcher = ImagePrefetcher(urls: Array(urls))
+    imagePrefetcher?.start()
+}
+```
+
+**3.2.9 Off-Main Disk I/O for Pending Queue Syncers**
+
+Each `Pending*Syncer` introduced in Sprint 3 (`PendingListingsSyncer`, `PendingChatMessagesSyncer`, `PendingFavoritesSyncer`, `PendingListingMutationsSyncer`) is `@MainActor`-isolated so its `@Published` count and ID-set properties can be safely observed by SwiftUI banners. The underlying file-backed stores, however, perform synchronous reads that can include multi-megabyte JPEG sidecars (for the listings queue). Each disk operation is therefore wrapped in `Task.detached(priority: .utility)` so file I/O never blocks the main thread:
+
+```swift
+let materializeTask = Task.detached(priority: .utility) {
+    try PendingListingsStore.shared.materialize(record)
+}
+let input = try await materializeTask.value
+_ = try await ProductService.shared.createProduct(input: input)
+```
+
+`utility` priority is the right QoS: this is background work the user has implicitly requested by tapping Publish (or Send, or the heart icon), but it's not foreground-critical—the user has already moved on—and it should yield to anything user-initiated like scrolling.
+
+
 ## 4. Local Storage Strategy
 ### **Flutter**
 **4.1.1 SharedPreference theme settings**
 
-UniMarket implements a local storage strategy using _SharedPreferences_ to persist lightweight user settings, specifically the application’s**theme mode (light, dark, or automatic)**. This approach allows the app to store the user’s preference locally on the device, ensuring that the selected theme is maintained across app restarts without requiring any backend interaction. When the user changes the theme, the selected mode is saved as a string value using a unique key, enabling quick and efficient retrieval later:
+UniMarket implements a local storage strategy using _SharedPreferences_ to persist lightweight user settings, specifically the application's**theme mode (light, dark, or automatic)**. This approach allows the app to store the user's preference locally on the device, ensuring that the selected theme is maintained across app restarts without requiring any backend interaction. When the user changes the theme, the selected mode is saved as a string value using a unique key, enabling quick and efficient retrieval later:
 ```dart
 final prefs = await SharedPreferences.getInstance();
 await prefs.setString(
@@ -385,7 +509,7 @@ signOut() intentionally does not clear these keys. This is a deliberate design d
 **Saving the history conversations in local files**
 We implemented a local storage system using FileManager and JSON encoding/decoding. Each user has their own directory, conversations are stored as individual JSON files, and a separate index file is maintained for fast listing and searching.
 
-We store all data inside the app’s Application Support directory, which is the recommended location for persistent, non-user-visible app data. We also create a structured folder hierarchy to keep the storage organized.
+We store all data inside the app's Application Support directory, which is the recommended location for persistent, non-user-visible app data. We also create a structured folder hierarchy to keep the storage organized.
 
 ```swift
 private func rootDirectoryURL() throws -> URL {
@@ -470,6 +594,66 @@ func loadThemePreference() -> Bool {
 
 UserDefaults was chosen for this use case because theme preference is a small, primitive value that does not require a relational schema or complex querying. It is fast, persistent across launches, and appropriate for lightweight configuration data. This complements the context-aware theme switching by ensuring the user's last known preference is always respected, even before the time-of-day logic evaluates the current hour.
 
+**4.2.3 Keychain — Auth Token Persistence**
+
+Firebase Auth on iOS persists the signed-in user's ID and refresh tokens in the device Keychain by default (`Auth.auth().setPersistence(.local)`), so `SessionManager`'s `addStateDidChangeListener` fires on launch with the previously authenticated user without a network call. The Keychain is the only storage on iOS that survives app uninstall (per the system's default keychain attributes) and is encrypted at rest behind the device's Secure Enclave.
+
+```swift
+authListener = Auth.auth().addStateDidChangeListener { [weak self] _, user in
+    Task { @MainActor in
+        self?.user = user
+        if user != nil { await self?.fetchUser() }
+    }
+}
+```
+
+This is the minimal-surface persistence layer for the most security-sensitive piece of data the app holds. We deliberately do not write a Keychain wrapper of our own—Firebase Auth's Keychain integration is battle-tested, handles token refresh automatically, and means the app code has no direct contact with raw token bytes.
+
+**4.2.4 File-Backed Pending Queues**
+
+Sprint 3 adds four file-backed queues for eventual connectivity, each storing pending operations as JSON under a per-user subdirectory of `~/Library/Application Support/UniMarket-Swift/`:
+
+| Queue | Directory | Records |
+|---|---|---|
+| `PendingListingsStore` | `PendingListings/{userID}/` | Listing creates that haven't been written to Firestore + Storage yet (with JPEG sidecar files for the photos) |
+| `PendingChatMessagesStore` | `PendingMessages/{userID}/` | Outgoing chat messages waiting for connectivity |
+| `PendingFavoritesStore` | `PendingFavorites/{userID}/` | Save/unsave operations on the user's `savedItems` set (coalesced per product) |
+| `PendingListingMutationsStore` | `PendingMutations/{userID}/` | Edits / mark-as-sold / delete operations on the seller's own listings |
+
+All four follow the same shape: a per-record JSON file, an `index.json` listing the queue order, atomic writes (`.atomic` option), and a `clearUserQueue(for:)` API called at sign-out so account switching never leaks queue state. The listings queue additionally writes JPEG sidecar files (one per attached photo) rather than base64-encoding image bytes inline—keeping JSON payloads small, debuggable, and avoiding the ~33% encoding overhead.
+
+```swift
+let dir = try userDirectory(for: userID)
+try writeListing(pending, in: dir)
+for (i, data) in input.imagesData.enumerated() {
+    let url = dir.appendingPathComponent(imageFilename(for: pending.pendingID, index: i))
+    try data.write(to: url, options: .atomic)
+}
+```
+
+These queues are described from the eventual-connectivity perspective in §5; here in §4 the relevant point is that the *storage substrate is the file system*, not Firestore's offline cache, because Firebase Storage has no offline persistence layer and a Firestore-only queue would reference image URLs that never materialize.
+
+**4.2.5 SwiftData for Chat Persistence (Local DB)**
+
+`ChatLocalStore` uses SwiftData (Apple's relational store, backed by SQLite under the hood) to mirror the user's conversations and message threads on device, so the chat inbox renders the last-known state instantly on cold launch without waiting for the Firestore snapshot listener. Two `@Model` entities (`ChatConversationEntity` and `ChatMessageEntity`) form a one-to-many relationship; the store opens a `ModelContainer` once and reuses its `mainContext` for all reads and writes.
+
+```swift
+private init() {
+    do {
+        self.container = try ModelContainer(
+            for: ChatConversationEntity.self,
+            ChatMessageEntity.self
+        )
+    } catch {
+        // If SwiftData fails to open the store we degrade silently — chats
+        // still work via Firestore, just without offline cache.
+        self.container = nil
+    }
+}
+```
+
+On every Firestore conversations snapshot, the parsed runtime objects are upserted into SwiftData, and `replaceMessages(_:for:)` deletes any rows no longer present in the snapshot so the local store stays the canonical mirror. SwiftData was chosen over a hand-rolled Core Data stack or a separate SQLite wrapper because (a) the data is genuinely relational (conversations have many messages), (b) the schema fits naturally into Swift's type system, and (c) the codebase already commits to Swift's structured concurrency model—SwiftData's `@MainActor` `mainContext` lines up cleanly with `ChatStore`'s own actor isolation.
+
 
 ## 5. Eventual Connectivity Strategies
 **5.1 Offline listing creation**
@@ -488,14 +672,14 @@ The same strategy is applied to listing updates and deletions: if the user edits
 
 **5.3 Offline AI tagging fallback**
 
-In addition, AI tag generation also supports eventual connectivity. If a listing is created offline and tags cannot be generated because the external AI service is unavailable, the app saves the listing first and marks tag generation as pending. Once connectivity is restored, the synchronization mechanism automatically processes the queued operations, uploads the pending create, update, or delete actions to Firebase, and then generates and updates the missing AI tags. This behavior follows an eventual consistency model, where user actions are accepted immediately, persisted locally, and later synchronized with the backend when network access becomes available. This matches the rubric’s requirement to implement and explain eventual connectivity strategies, rather than relying only on default offline messages.
+In addition, AI tag generation also supports eventual connectivity. If a listing is created offline and tags cannot be generated because the external AI service is unavailable, the app saves the listing first and marks tag generation as pending. Once connectivity is restored, the synchronization mechanism automatically processes the queued operations, uploads the pending create, update, or delete actions to Firebase, and then generates and updates the missing AI tags. This behavior follows an eventual consistency model, where user actions are accepted immediately, persisted locally, and later synchronized with the backend when network access becomes available. This matches the rubric's requirement to implement and explain eventual connectivity strategies, rather than relying only on default offline messages.
 
 <img width="385" height="375" alt="image" src="https://github.com/user-attachments/assets/5515bfe9-7ba7-48f4-9206-16dfd23799ec" />
 
 
 **5.4 Offline access to the chatbot**
 
-When internet connectivity is unavailable, the AI Stylist switches from the live AI service to a built-in mock chat system so the feature remains usable instead of failing completely. In the chat view model, the app detects offline mode and sends the styling request to a fallback chatbot that generates local demo responses based on the user’s prompt and available catalog items. This ensures users can still receive outfit suggestions, interact with the stylist, and continue their experience even without a network connection. The app also informs the user that it is operating in offline demo mode, making the behavior transparent while preserving the overall functionality and responsiveness of the feature.
+When internet connectivity is unavailable, the AI Stylist switches from the live AI service to a built-in mock chat system so the feature remains usable instead of failing completely. In the chat view model, the app detects offline mode and sends the styling request to a fallback chatbot that generates local demo responses based on the user's prompt and available catalog items. This ensures users can still receive outfit suggestions, interact with the stylist, and continue their experience even without a network connection. The app also informs the user that it is operating in offline demo mode, making the behavior transparent while preserving the overall functionality and responsiveness of the feature.
 
 <img width="385" height="375" alt="image" src="https://github.com/user-attachments/assets/d62f579c-a96f-4b8f-9b46-fa6ff4946eb9" />
 
@@ -526,6 +710,68 @@ When a user attempts to access the Search or For You sections while the device i
 UniMarket implements an eventual connectivity strategy for authentication by persisting the last successful user session locally using SharedPreferences. When connectivity is lost and the user cannot authenticate against Firebase, the app does not block access or force a logout. Instead, it restores the cached session data and allows the user to continue interacting with the app in offline mode. This ensures continuity of experience and avoids unnecessary friction. Once connectivity is restored, the system revalidates the session with the backend and updates the user state accordingly. This approach follows an offline-first design, where authentication is resilient to network failures while maintaining transparency about limited functionality during offline usage.
 
 <img width="385" height="581" alt="EC_LogIN" src="https://github.com/user-attachments/assets/60788eaf-a82d-4722-9ff8-4885bb475a9a" />
+
+**5.9 Swift offline listing creation queue**
+
+The Swift app brings the listing-publish path to functional parity with the Flutter `pending_create` queue described in §5.1. When the user taps **Publish** while offline, `UploadProductViewModel.postProduct` checks `NetworkMonitor.shared.isConnected`, persists the listing form fields plus its JPEG sidecars to disk via `PendingListingsStore`, dismisses the upload sheet, and surfaces an info banner: *"You're offline — we saved your listing and will publish it as soon as you're back online."* The same enqueue path is taken on a network-shaped failure mid-flight (URLError domain, `NSURLErrorNotConnectedToInternet`, lost-connection codes), with a slightly different copy: *"We couldn't reach the server — your listing is saved and we'll retry when you're back online."*
+
+`PendingListingsSyncer` (a `@MainActor ObservableObject` singleton) subscribes to `NetworkMonitor.$isConnected` at app launch and drains the queue on every offline → online transition. Each pending record is materialized—reading the JPEG sidecars back into `Data`—and replayed through `ProductService.shared.createProduct` unchanged, so the parallel image upload from §3.2.4 flows through automatically. `MainTabView` observes the syncer and renders an aggregate banner: *"1 listing waiting for connectivity"* when idle, *"Publishing 1 queued listing…"* with a `ProgressView` during drain.
+
+**5.10 Swift offline chat outbox**
+
+`ChatStore.sendMessage` was previously a write-then-pray path: it appended an optimistic bubble locally and called `setData` on the message document, leaving offline taps stuck as "delivering" forever. Sprint 3 replaces that with a proper outbox. When the device is offline the message is enqueued to `PendingChatMessagesStore` with a pre-reserved Firestore document ID, and the optimistic `ChatMessage` is appended to `messagesByConversation` with `deliveryState = .pending`. `MessageBubble` renders a clock icon next to the timestamp for any `.pending` message, mirroring the affordance pattern used by mainstream messaging apps:
+
+```swift
+if message.deliveryState == .pending {
+    Image(systemName: "clock")
+        .font(.system(size: 10))
+        .foregroundStyle(AppTheme.secondaryText)
+} else {
+    Image(systemName: message.readAt != nil ? "checkmark.circle.fill" : "checkmark.circle")
+        // … delivered / read affordance …
+}
+```
+
+`PendingChatMessagesSyncer` drains by writing each record to Firestore directly (it cannot reuse `ChatStore.sendMessage` because that path appends a *second* optimistic bubble); the snapshot listener then brings the message back with the same `id` and SwiftUI's `ForEach(messages, id: \.id)` re-uses the row in place, transitioning from `.pending` (clock) to `.delivered` (checkmark) without flicker. Image messages are deliberately *not* in the outbox—they require a blocking Firebase Storage upload, which has no offline persistence layer to lean on.
+
+**5.11 Swift offline favorites toggle queue**
+
+Tapping the heart on a product writes to `users/{userID}.savedItems` via `arrayUnion` / `arrayRemove`. Without a queue, taps performed offline either silently fail (the local optimistic state is overwritten on the next `loadSavedItems` call) or get buffered opaquely by Firestore's offline cache, with no UI affordance for "this hasn't synced yet." Sprint 3 introduces `PendingFavoritesStore`—a coalescing queue with one row per (userID, productID), where re-toggling the same heart cancels the existing row out:
+
+```
+existing       new        result
+─────────────  ────────   ────────────────────────────
+none           any        append
+.save          .save      refresh queuedAt (idempotent)
+.unsave        .unsave    refresh queuedAt
+.save          .unsave    remove the record (cancel out)
+.unsave        .save      remove the record (cancel out)
+```
+
+Coalescing at enqueue time means a user who toggles a heart five times offline ends up with at most one queued op, never five. `ProductStore.loadSavedItems` overlays the queued ops on top of Firestore's `savedItems` set, so the heart icon on launch reflects user *intent*, not just the server snapshot. The Likes tab in `ActivityView` shows a clock badge over the heart of any product whose ID is in the syncer's `pendingProductIDs: Set<String>`, plus a footer: *"X favorites syncing."*
+
+**5.12 Swift offline listing mutations queue**
+
+This is the symmetrical counterpart to §5.9: §5.9 queues *creates*, §5.12 queues *updates and deletes*. `ProductStore.updateProduct` and `deleteProduct` check connectivity first; offline mutations are recorded as `PendingListingMutation` entries with a snapshot of the mutated fields (`title`, `price`, `statusRaw`, `soldAt`, `imageURLs`) and applied locally so My Listings reflects the change instantly. Coalescing rules collapse repeated edits and resolve conflicting verbs:
+
+```
+existing  new       result
+────────  ────────  ────────────────────────────────────────
+none      any       append
+.update   .update   overwrite snapshot, refresh queuedAt
+.update   .delete   overwrite as .delete (the update is moot)
+.delete   .update   keep the .delete; refresh queuedAt
+.delete   .delete   refresh queuedAt
+```
+
+`PendingListingMutationsSyncer` rebuilds a `Product` from the snapshot on replay and routes through the unchanged `ProductService.shared.updateProduct` / `deleteProduct`, so the existing best-effort Storage-blob cleanup (concurrent `withTaskGroup` deletion, swallowing individual failures so one bad URL doesn't block the others) is reused as-is. `ListingCard` shows a *"Pending sync"* pill in the upper-right of the image header for any product in the syncer's set, mirroring the placement of the existing status badge in the upper-left.
+
+**5.13 Banner aggregation and per-user cleanup**
+
+All four Swift queues (§5.9–§5.12) report their counts to `MainTabView`, which renders a single aggregate banner whose label adapts to which queues have records. When a single queue type is active, the banner names that type (*"3 messages waiting for connectivity"*); when multiple queue types have records, it falls back to a generic count (*"5 changes waiting for connectivity"*). Any draining queue swaps the icon for a `ProgressView` and the verb shifts from *waiting* to *Syncing*. This keeps the banner copy concrete in the common case without exploding into a multi-line aggregate.
+
+`SessionManager.signOut()` clears all four per-user directories in a single detached background task before clearing auth state, and every syncer subscribes to `SessionManager.shared.$user.map(\.?.uid).removeDuplicates()` so its `@Published` snapshot refreshes immediately on sign-out and on account switching, without waiting for a connectivity flip.
+
 
 ## 6. Caching Strategy
 ### **Flutter**
@@ -598,7 +844,7 @@ By leveraging this cache-first approach for catalog and recommendations, UniMark
 ### **Swift**
 **6.2.1**
 
-We implemented an in-memory cache using NSCache to store the results of image analysis. Since analyzing images is expensive, we cache results based on the image content, so repeated uploads of the same image don’t trigger redundant processing.
+We implemented an in-memory cache using NSCache to store the results of image analysis. Since analyzing images is expensive, we cache results based on the image content, so repeated uploads of the same image don't trigger redundant processing.
 
 We used NSCache instead of a dictionary because it is thread-safe and automatically evicts objects under memory pressure. This makes it ideal for caching images or analysis results without manually managing memory.
 
@@ -668,5 +914,43 @@ func loadImage(from url: URL) async -> UIImage? {
 
 NSCache was chosen over a plain dictionary because it is thread-safe and automatically evicts objects under memory pressure, making it safe to use across concurrent tasks without additional locking. This strategy reduces perceived load times significantly when users scroll back to previously viewed items and supports a smoother browsing experience overall.
 
+**6.2.3 NSCache for User Profile Lookups in the Chat Inbox**
+
+`ChatStore.parseConversation` previously did a Firestore round-trip per conversation on every snapshot tick, just to read the other participant's `displayName` and `profilePic`—two short strings that almost never change minute-to-minute. With 12 active conversations, an inbound message would trigger 12 redundant `users/{uid}` reads. UniMarket-Swift introduces `UserProfileCache`, a process-singleton `NSCache<NSString, CachedEntry>` keyed by UID, with a soft TTL applied at lookup time. `parseConversation` consults the cache before going to Firestore, falls back to the network on miss or TTL expiry, and stores the result for the next tick:
+
+```swift
+if let hit = UserProfileCache.shared.lookup(uid: otherUID) {
+    otherName = hit.displayName
+    otherAvatar = hit.profilePic
+} else if let userDoc = try? await db.collection("users").document(otherUID).getDocument(),
+          let userData = userDoc.data() {
+    otherName = userData["displayName"] as? String ?? "Unknown"
+    otherAvatar = userData["profilePic"] as? String
+    UserProfileCache.shared.store(uid: otherUID, displayName: otherName, profilePic: otherAvatar)
+}
+```
+
+The cache is configured with `countLimit = 200` (a chat-active student typically has ≤30 partners; 200 covers heavy users with deep chat history) and `totalCostLimit = 256 KB` (each entry is ~1 KB—two short strings plus 32 B metadata). The TTL is 600 seconds—long enough to absorb a snapshot storm and short enough that a partner who renames themselves shows the new value within the same chat session. NSCache was chosen over a plain `Dictionary` because it is thread-safe and auto-evicts under memory pressure without external synchronization. The cache is cleared in `SessionManager.signOut()` so a different user signing in on the same device never sees another user's cached entries.
+
+**6.2.4 Custom LRU for Profile Insights**
+
+`ProfileViewModel.refreshSustainabilityImpact` is called on every Profile tab open and on every listing-event notification. Each call recomputes `SustainabilityImpact.calculate(from: soldListings)`—a linear walk over every sold item—even when the sold-listings set hasn't changed. UniMarket-Swift adds `ProfileInsightsLRU`, a small array-backed LRU (capacity 8) keyed by a fingerprint of the sold-listings set:
+
+```swift
+let fingerprint = ProfileInsightsLRU.fingerprint(soldProducts: soldListings)
+if let hit = ProfileInsightsLRU.shared.lookup(userID: userID, fingerprint: fingerprint) {
+    summary = hit
+} else {
+    summary = SustainabilityImpact.calculate(from: soldListings)
+    ProfileInsightsLRU.shared.store(userID: userID, fingerprint: fingerprint, summary: summary)
+}
+```
+
+The fingerprint is `"<count>|<sortedJoinedIDs>"`; sorting before joining means listing-reorder events do not invalidate the cache, while any change to the actual set of sold items immediately produces a different fingerprint and triggers a recompute. Capacity 8 keeps the current user's entry warm across a deep browse session without growing the array to a size where linear operations become measurable. A custom LRU was chosen over NSCache because we want deterministic eviction by recency, not opaque memory-pressure-driven eviction. The cache is `@MainActor`-isolated and cleared in `SessionManager.signOut()` so cross-user contamination is impossible on the same device.
+
 
 ## Ethics Video
+
+[![Watch the video](https://img.youtube.com/vi/PMEVN1TzgG0/maxresdefault.jpg)](https://youtu.be/PMEVN1TzgG0)
+
+### [Watch this video on YouTube](https://youtu.be/PMEVN1TzgG0) 
