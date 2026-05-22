@@ -323,41 +323,38 @@ Flutter
 Problem identified:
 The application triggered unnecessary widget rebuilds across large UI sections when state updates occurred. In AIStylistView, the entire _HistorySection rebuilt whenever any property inside the AIStylistViewModel changed, even if the outfit history itself remained unchanged.
 
-Profiling — Before:
-
-[Flutter DevTools showed unnecessary rebuild propagation across UI sections during unrelated state updates, increasing rendering workload and reducing efficiency.]
 
 Implementation:
 
+```dart
 // Before
 Consumer<AIStylistViewModel>(
   builder: (context, vm, _) =>
       _HistorySection(history: vm.outfitHistory),
 )
+
 // After
 Selector<AIStylistViewModel, List<OutfitHistory>>(
   selector: (_, vm) => vm.outfitHistory,
   builder: (context, history, _) =>
       _HistorySection(history: history),
 )
+```
 
 The optimization replaced Consumer with Selector so only the specific UI section dependent on outfitHistory rebuilds when that list changes. This minimizes unnecessary widget rebuilds and improves rendering performance during state updates.
 
-Profiling — After:
 
-[Rebuild counts decreased significantly and UI responsiveness improved during ViewModel updates.]
 
 4.1.2 Hive Box Caching
 
 Problem identified:
 The application repeatedly executed Hive.openBox() during local storage operations, introducing unnecessary asynchronous overhead and increasing cache access latency.
 
-Profiling — Before:
 
-[CPU profiling showed repeated asynchronous calls to Hive.openBox() during local cache access operations.]
 
 Implementation:
 
+```dart
 // Before
 Future<Box> _openBox() async {
   return await Hive.openBox('ai_outfit_history');
@@ -371,24 +368,22 @@ Future<Box> _openBox() async {
   _box = await Hive.openBox('ai_outfit_history');
   return _box!;
 }
+```
 
 The optimization cached the Hive Box instance after the initial initialization, eliminating repeated box opening operations and reducing asynchronous overhead during local persistence operations.
 
-Profiling — After:
 
-[Repeated initialization calls were removed, reducing local storage latency and CPU usage.]
 
 4.1.3 Const Constructors for Stateless Widgets
 
 Problem identified:
 Reusable stateless widgets were recreated unnecessarily during rebuilds because they were not declared using const constructors.
 
-Profiling — Before:
 
-[Flutter rebuild tracking showed repeated recreation of static UI widgets during parent rebuilds.]
 
 Implementation:
 
+```dart
 // Before
 _HeroCard(...);
 _MessageBanner(...);
@@ -397,24 +392,22 @@ _StatusPill(...);
 const _HeroCard(...);
 const _MessageBanner(...);
 const _StatusPill(...);
+```
 
 Using const constructors allows Flutter to reuse immutable widget instances instead of recreating them during rebuilds, reducing memory churn and rendering overhead.
 
-Profiling — After:
 
-[Static widget rebuild frequency decreased and rendering efficiency improved.]
 
 4.1.4 Selector for Listings
 
 Problem identified:
 The BrowseScreen rebuilt the entire listings grid whenever any ViewModel property changed because the grid depended on a broad Consumer widget.
 
-Profiling — Before:
 
-[Flutter DevTools showed unnecessary GridView rebuilds during unrelated state updates.]
 
 Implementation:
 
+```dart
 // Before
 Consumer<BrowseViewModel>(
   builder: (context, vm, _) => GridView.builder(
@@ -430,24 +423,22 @@ Selector<BrowseViewModel, List<Listing>>(
     // ...
   ),
 )
+```
 
 The optimization isolated rebuilds to only occur when the filtered listings list changes, reducing rendering overhead during unrelated ViewModel updates.
 
-Profiling — After:
 
-[Grid rebuild counts decreased and scrolling performance became smoother.]
 
 4.1.5 Const Constructors for Listing Cards
 
 Problem identified:
 Listing card widgets inside recommendation and browse grids were recreated unnecessarily during scrolling and state updates.
 
-Profiling — Before:
 
-[Flutter rebuild analysis showed repeated recreation of identical listing card widgets.]
 
 Implementation:
 
+```dart
 // Before
 _ListingCard(
   listing: ...,
@@ -462,24 +453,21 @@ const _ListingCard(
   isMatch: ...,
   onTap: ...,
 );
+```
 
 Adding const constructors allowed Flutter to reuse immutable widget instances, reducing memory allocations and improving grid rendering efficiency.
 
-Profiling — After:
 
-[Widget recreation frequency decreased and scrolling performance improved.]
 
 4.1.6 Hive Box Caching for Listings
 
 Problem identified:
 The application repeatedly reopened the Hive listings cache during local listing operations, increasing asynchronous storage overhead.
 
-Profiling — Before:
-
-[Storage profiling showed repeated Hive.openBox() calls during listing cache operations.]
 
 Implementation:
 
+```dart
 // Before
 Future<Box> _openListingsBox() async {
   return await Hive.openBox('listing_cache');
@@ -493,24 +481,20 @@ Future<Box> _openListingsBox() async {
   _box = await Hive.openBox('listing_cache');
   return _box!;
 }
+```
 
 Caching the Hive listings box reduced repeated initialization overhead and improved responsiveness during local listing access.
 
-Profiling — After:
-
-[Storage access became faster and repeated initialization overhead was eliminated.]
 
 4.1.7 Selector & GridView Optimization
 
 Problem identified:
 The recommendation grid inside ForYouScreen rebuilt excessively and retained unnecessary offscreen widgets during scrolling, increasing memory usage and reducing scrolling smoothness.
 
-Profiling — Before:
-
-[Flutter DevTools showed frame drops and excessive widget retention during rapid recommendation scrolling.]
 
 Implementation:
 
+```dart
 // Before
 ListView(
   children: [
@@ -536,24 +520,20 @@ Selector<BrowseViewModel, List<Listing>>(
     ],
   ),
 )
+```
 
 The optimization combined Selector-based rebuild isolation with GridView.builder configuration improvements such as cacheExtent and disabling unnecessary keep-alives. This reduced rendering overhead and improved scroll responsiveness.
 
-Profiling — After:
-
-[Fewer dropped frames occurred during scrolling and memory usage during recommendation rendering decreased.]
 
 4.1.8 Debounce & Image Byte Caching
 
 Problem identified:
 Image analysis operations executed too frequently during rapid user interactions, causing repeated image decoding and unnecessary processing overhead.
 
-Profiling — Before:
-
-[CPU profiling showed repeated image decoding operations and processing spikes during photo analysis.]
 
 Implementation:
 
+```dart
 // Before
 Future<void> _runAnalysis() async {
   setState(() { loading = true; });
@@ -584,12 +564,15 @@ Future<void> _analyzeFraming({List<int>? bytes}) async {
 
   // ...
 }
+```
 
 A debounce delay reduced excessive repeated analysis calls while image byte reuse minimized redundant decoding operations. This lowered CPU overhead and improved responsiveness during local image analysis.
 
-Profiling — After:
+**Profiling — Before:**
 
-[CPU spikes during image analysis decreased and user interactions became more responsive.]
+**Profiling — After:**
+
+**[CPU spikes during image analysis decreased and user interactions became more responsive.]**
 
 ---
 
