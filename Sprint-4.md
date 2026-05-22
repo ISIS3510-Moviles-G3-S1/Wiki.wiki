@@ -2,6 +2,63 @@
 
 # Micro optimizations
 
+1. Use only the primary image in grid cards
+
+In the past every product card creates a TabView carousel with ForEach(carouselImageURLs). In browse/search grids, users usually only need the first image. Replace the carousel there with one CachedRemoteImageView using product.primaryImageURL.
+
+This caused unnecessary:
+
+Image decoding
+Network/image cache access
+View hierarchy creation
+SwiftUI layout calculations
+Memory allocations
+CPU rendering work
+
+Even though users typically only view the first image in browse/search grids.
+
+Previous Implementation
+
+Each product card rendered multiple images:
+
+```swift
+TabView {
+    ForEach(carouselImageURLs, id: \.self) { imageURL in
+        CachedRemoteImageView(url: imageURL)
+    }
+}
+```
+
+Performance Issue
+
+For every visible product card:
+
+Multiple CachedRemoteImageViews were created
+TabView gesture handling was initialized
+Several image URLs were processed
+Additional memory was allocated for carousel state
+
+This became expensive when rendering many products in a scrolling grid.
+
+**Profiling Results Before Optimization**
+<img width="2048" height="1330" alt="image" src="https://github.com/user-attachments/assets/9bb6079f-f3f5-45f5-bee3-d71a3a034de7" />
+
+CPU Usage Before
+* CPU usage around 63%
+* Large spikes in rendering activity
+* Observation
+
+The app was spending significant CPU time rendering and managing multiple images per grid card.
+
+Memory Usage Before
+* Memory usage approached ~1 GB
+This indicates unnecessary image allocations and retained UI state.
+
+Micro-Optimization Implemented
+Strategy
+Instead of rendering a carousel in grid cards, only the product’s primary image is rendered. The carousel behavior is reserved only for detail screens where users actually browse multiple images.
+
+
 # Features implemented
 
 # Views Implemented
