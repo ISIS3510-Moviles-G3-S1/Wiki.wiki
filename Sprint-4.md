@@ -52,8 +52,7 @@ The app was spending significant CPU time rendering and managing multiple images
 * Memory usage approached ~1 GB
 This indicates unnecessary image allocations and retained UI state.
 
-Micro-Optimization Implemented
-Strategy
+**Micro-Optimization Implemented**
 Instead of rendering a carousel in grid cards, only the product’s primary image is rendered. The carousel behavior is reserved only for detail screens where users actually browse multiple images.
 
 ```swift
@@ -84,21 +83,115 @@ CachedRemoteImageView(url: primaryImageURL)
 CPU:
 <img width="2048" height="600" alt="image" src="https://github.com/user-attachments/assets/8560080b-dbe7-4262-afd8-0bd4acd98b51" />
 
-* CPU reduced from ~63% → ~16%
-This means approximately 75% reduction in CPU usage
-This is a significant rendering optimization.
-
 Memory:
 <img width="2048" height="600" alt="image" src="https://github.com/user-attachments/assets/9ee86345-88e4-45a0-b7b0-ec3f1d8fc7a5" />
 
-* Memory reduced to approximately 561 MB, compared to nearly 1 GB before.
+After replacing the image carousel with a single primary image inside ProductGridCard, the application showed a significant improvement in rendering performance and memory efficiency. By removing the TabView and avoiding the creation of multiple image views per product card, the app reduced the amount of UI work performed during scrolling and initial grid rendering.
 
-This means almost 44% reduction in memory usage
+The profiling results demonstrated the following improvements:
+
+* CPU usage decreased from approximately 63% to 16%.
+* Memory usage decreased from approximately 1 GB to 561 MB.
+* Fewer image views were created for each product card.
+* The TabView carousel logic and gesture handling were eliminated from grid cells.
+* The number of image decoding and rendering operations was reduced.
+* SwiftUI performed fewer layout and state calculations during scrolling.
+* Product grids became smoother and more responsive while browsing.
+* Image loading and caching operations became more efficient.
+
+Overall, the optimization substantially improved the app’s performance by simplifying the view hierarchy and reducing unnecessary rendering work. Since users primarily need to preview only the first image while browsing products, displaying a single primary image provided a more efficient solution without affecting the overall user experience.
+
 
 
 **Why it works?**
 
 This optimization works because it significantly reduces the amount of UI rendering and image processing performed for each product card in the browse and search grids. Previously, every card created a TabView carousel containing multiple CachedRemoteImageView instances, which increased CPU usage, memory allocation, image decoding, and SwiftUI layout calculations. Since users typically only need to see the first image while browsing products, rendering multiple images and carousel gestures introduced unnecessary overhead. By replacing the carousel with a single CachedRemoteImageView using only product.primaryImageURL, the app now creates fewer views, performs fewer image loading operations, and reduces rendering complexity. As a result, scrolling becomes smoother, memory consumption decreases, and CPU usage is significantly improved, making the interface more efficient and responsive.
+
+*+2. Replacing HStack with LazyHStack in Horizontal Product Rails**
+
+The horizontal product sections were originally built using HStack inside a horizontal ScrollView. This meant that every product card in the rail could be created immediately, even if most of the cards were off-screen and not visible to the user. This increased memory usage, CPU work, SwiftUI layout calculations, and image loading overhead.
+
+**Previous Implementation**
+
+```swift
+HStack(spacing: 14) {
+    ForEach(products) { product in
+        NavigationLink {
+            ProductDetailView(product: product)
+        } label: {
+            ProductGridCard(
+                product: product,
+                onTapFavorite: {
+                    productStore.toggleFavorite(for: product)
+                },
+                onTapCard: {}
+            )
+            .frame(width: 220)
+        }
+        .buttonStyle(.plain)
+    }
+}
+```
+
+**Profiling Results Before Optimization**
+CPU: 
+
+<img width="2048" height="600" alt="image" src="https://github.com/user-attachments/assets/aa113630-793c-4695-ac66-ebcf7549399e" />
+
+Memory:
+
+<img width="2048" height="600" alt="image" src="https://github.com/user-attachments/assets/bc5a4fc8-1968-4319-a658-4dc8a659b32e" />
+
+Before the optimization, memory usage was approximately 463 MB, and CPU usage reached approximately 22% while rendering the horizontal product rail.
+
+**Micro-Optimization Implemented**
+The HStack was replaced with LazyHStack, allowing SwiftUI to create product cards only when they are needed on screen.
+
+```swift
+LazyHStack(spacing: 14) {
+    ForEach(products) { product in
+        NavigationLink {
+            ProductDetailView(product: product)
+        } label: {
+            ProductGridCard(
+                product: product,
+                onTapFavorite: {
+                    productStore.toggleFavorite(for: product)
+                },
+                onTapCard: {}
+            )
+            .frame(width: 220)
+        }
+        .buttonStyle(.plain)
+    }
+}
+```
+
+**Profiling Results After Optimization**
+
+CPU:
+<img width="2048" height="600" alt="image" src="https://github.com/user-attachments/assets/8a364440-a378-47d9-9640-dcc2f7bfa445" />
+
+Memory:
+<img width="2048" height="600" alt="image" src="https://github.com/user-attachments/assets/52595d5c-62f9-4f7c-b1d7-154ea25ab5fc" />
+
+After replacing HStack with LazyHStack, the application showed a noticeable reduction in both memory usage and CPU activity during the rendering of horizontal product rails. Because views are now created lazily only when they are about to appear on screen, the app performs less work during the initial rendering process and while scrolling through products.
+
+The profiling results demonstrated the following improvements:
+
+* Memory usage decreased from approximately 463 MB to 325 MB.
+* CPU usage decreased from approximately 22% to 3%.
+* Fewer ProductGridCard views were instantiated simultaneously.
+* Off-screen product cards were no longer rendered unnecessarily.
+* Initial loading of horizontal product sections became more lightweight.
+* Scrolling performance became smoother and more responsive.
+* The number of layout calculations and image-loading operations was reduced.
+
+Overall, the optimization significantly improved rendering efficiency by minimizing unnecessary view creation and resource allocation. Using LazyHStack allowed the application to scale more efficiently when displaying larger product collections, while maintaining the same visual behavior and user experience.
+
+**Why this works?**
+
+This optimization works because LazyHStack delays the creation of views until they are close to appearing on screen, instead of building every product card immediately. In a horizontal product rail, only a small number of items are visible at one time, so creating all cards upfront is unnecessary. By using LazyHStack, the app reduces the number of active ProductGridCard views, image views, navigation links, and layout calculations created during initial rendering. This lowers memory consumption, reduces CPU work, and improves responsiveness when loading or scrolling through product sections.
 
 # Features implemented
 
