@@ -193,6 +193,8 @@ This optimization works because LazyHStack delays the creation of views until th
 
 # Features implemented
 
+# Strategies implemented
+
 # Views Implemented
 
 ## iOS
