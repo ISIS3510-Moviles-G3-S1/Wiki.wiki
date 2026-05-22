@@ -82,14 +82,14 @@ CachedRemoteImageView(url: primaryImageURL)
 **Profiling Results After Optimization**
 
 CPU:
-<img width="2048" height="1330" alt="image" src="https://github.com/user-attachments/assets/8560080b-dbe7-4262-afd8-0bd4acd98b51" />
+<img width="2048" height="600" alt="image" src="https://github.com/user-attachments/assets/8560080b-dbe7-4262-afd8-0bd4acd98b51" />
 
 * CPU reduced from ~63% → ~16%
 This means approximately 75% reduction in CPU usage
 This is a significant rendering optimization.
 
 Memory:
-<img width="2048" height="1204" alt="image" src="https://github.com/user-attachments/assets/9ee86345-88e4-45a0-b7b0-ec3f1d8fc7a5" />
+<img width="2048" height="600" alt="image" src="https://github.com/user-attachments/assets/9ee86345-88e4-45a0-b7b0-ec3f1d8fc7a5" />
 
 * Memory reduced to approximately 561 MB, compared to nearly 1 GB before.
 
