@@ -93,10 +93,15 @@ To support eventual connectivity, the feature integrates connectivity_plus and a
 
 Additionally, the AI Outfit Stylist integrates with the UniMarket marketplace by generating recommendation tags that can be used to suggest matching products from existing listings.
 
-**[Feature name]**
+**Cart and checkout**
 
-> _Assigned to: [Name] | Platform: Flutter / Swift / Both_
+The cart feature was designed to provide users with a simple and intuitive shopping experience while browsing products in the app. Users can add products to their cart from different sections of the application, such as the home feed, search results, product detail pages, and AI stylist recommendations. The cart automatically keeps track of the selected items, displays the total number of products added, and calculates the subtotal price in real time.
 
+To improve usability and prevent errors, the cart includes several validation rules. Users cannot add their own products, inactive listings, or duplicate items that are already in the cart. Whenever a valid product is added, it immediately appears in the cart and is saved locally on the device so that the cart contents remain available even after closing and reopening the app.
+
+The cart interface allows users to review all selected products, including the product image, seller name, and price. Users can remove individual items, clear the entire cart, and proceed to checkout. If a product becomes unavailable, the app clearly marks it and disables checkout until the unavailable item is removed. This helps ensure that users only purchase valid products currently available in the marketplace.
+
+The checkout flow simulates a real purchasing experience by validating user information, processing the order, generating an order number, and saving the completed order locally. After a successful checkout, the cart is automatically cleared to prepare for future purchases.
 [Description.]
 
 **[Feature name]**
