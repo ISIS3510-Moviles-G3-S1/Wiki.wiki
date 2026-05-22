@@ -138,6 +138,8 @@ The application uses a local storage strategy to save demo order history directl
 Each completed order stores important purchase information such as the order number, purchase date, subtotal amount, buyer contact information, pickup location, and masked payment details. In addition, every purchased product is saved as a snapshot of the item at the moment of purchase, including the product title, price, seller information, and image URL. This ensures that the order history remains accurate even if the original product listing is later modified or removed from the marketplace.
 
 The database is intentionally local-only and is used to simulate a real order history system within the app. Orders are not synchronized with Firebase, shared across devices, or connected to real payment processing services. This approach provides a lightweight and reliable way to demonstrate checkout persistence and local data management while keeping all information securely stored on the device itself.
+
+
 ---
 
 ## 2. Implemented Business Questions
