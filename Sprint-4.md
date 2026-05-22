@@ -318,6 +318,7 @@ This strategy improves reliability and accessibility by allowing users to view t
 ## 4. Micro-optimization Strategies
 
 Flutter
+
 4.1.1 Selective Rebuilds with Selector
 
 Problem identified:
