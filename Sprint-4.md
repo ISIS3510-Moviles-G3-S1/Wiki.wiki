@@ -3,94 +3,81 @@
 ## 1. Implemented Features
 
 ### Sprint 2
-<!-- Copiar/pegar el bloque de features de Sprint 2 tal como aparece en el Sprint 3 Wiki -->
+<!-- Referencia al Sprint 2 Wiki — no se repite el contenido -->
+> See Sprint 2 Wiki for full descriptions.
+
+- [Feature name]
+- [Feature name]
+- [Feature name]
+- [Feature name]
+- [Feature name]
 
 ### Sprint 3
-<!-- Copiar/pegar el bloque de features de Sprint 3 tal como aparece en el Sprint 3 Wiki -->
+<!-- Referencia al Sprint 3 Wiki — no se repite el contenido -->
+> See Sprint 3 Wiki for full descriptions.
+
+- [Feature name]
+- [Feature name]
+- [Feature name]
+- [Feature name]
+- [Feature name]
 
 ### Sprint 4
 
-**[Feature name — Flutter/Swift/Both]**
+**[Feature name]**
 
-> _Assigned to: [Name]_
-
-[Description of the feature: what it does, why it was implemented, which platform(s) it targets, and how it connects to the app's value proposition.]
-
-**[Feature name — Flutter/Swift/Both]**
-
-> _Assigned to: [Name]_
+> _Assigned to: [Name] | Platform: Flutter / Swift / Both_
 
 [Description.]
 
-**[Feature name — Flutter/Swift/Both]**
+**[Feature name]**
 
-> _Assigned to: [Name]_
-
-[Description.]
-
-**[Feature name — Flutter/Swift/Both]**
-
-> _Assigned to: [Name]_
+> _Assigned to: [Name] | Platform: Flutter / Swift / Both_
 
 [Description.]
 
-**[Feature name — Flutter/Swift/Both]**
+**[Feature name]**
 
-> _Assigned to: [Name]_
+> _Assigned to: [Name] | Platform: Flutter / Swift / Both_
+
+[Description.]
+
+**[Feature name]**
+
+> _Assigned to: [Name] | Platform: Flutter / Swift / Both_
+
+[Description.]
+
+**[Feature name]**
+
+> _Assigned to: [Name] | Platform: Flutter / Swift / Both_
 
 [Description.]
 
 ---
 
-## 2. Value Proposition
-
-<!-- [Max 10 points] Justify the value proposition of the app based on implemented features, business questions, revenue model, and collected data. -->
-
-UniMarket is a second-hand clothing marketplace designed exclusively for university students, combining [key differentiators: e.g., AI-powered features, sustainability tracking, personalized recommendations…].
-
-**Implemented features that support the value proposition:**
-- [Feature] → [Value delivered]
-- [Feature] → [Value delivered]
-
-**Business questions that validate the proposition:**
-- [BQ] → [Insight generated and decision it enables]
-- [BQ] → [Insight generated and decision it enables]
-
-**Revenue model:**
-[Describe the monetization strategy: e.g., premium listings, sustainability data partnerships, sponsored recommendations, etc.]
-
-**Data collected and its strategic value:**
-[Describe what behavioral, transactional, or environmental data is collected and how it strengthens the platform's position.]
-
----
-
-## 3. Implemented Business Questions
-
-<!-- List ALL BQs across sprints, clearly labeled by sprint. -->
+## 2. Implemented Business Questions
 
 ### Sprint 2
-* [BQ text]
-> [Type classification and justification. Describe what the answer enables in the system.]
+> See Sprint 2 Wiki for full descriptions.
 
-* [BQ text]
-> [Type classification and justification.]
+- [BQ]
+- [BQ]
 
 ### Sprint 3
-* [BQ text]
-> [Type classification and justification.]
+> See Sprint 3 Wiki for full descriptions.
 
-* [BQ text]
-> [Type classification and justification.]
-
-* [BQ text]
-> [Type classification and justification.]
-
-* [BQ text]
-> [Type classification and justification.]
+- [BQ]
+- [BQ]
+- [BQ]
+- [BQ]
+- [BQ]
+- [BQ]
 
 ### Sprint 4
+
 * [BQ text]
-> [Type classification and justification. For Type 3/4, describe what product or business decision it drives.]
+> [Type classification and justification. Describe what product or business decision the answer drives.]
 
 * [BQ text]
 > [Type classification and justification.]
@@ -103,76 +90,69 @@ UniMarket is a second-hand clothing marketplace designed exclusively for univers
 
 * [BQ text]
 > [Type classification and justification.]
+
+---
+
+## 3. Value Proposition
+
+[Introduce UniMarket's positioning in one paragraph: who it serves, what problem it solves, and what makes it defensible against generic marketplaces.]
+
+**Features that deliver the value:**
+
+| Feature | Value delivered |
+|---|---|
+| [Feature] | [Concrete benefit to the user or platform] |
+| [Feature] | [Concrete benefit] |
+| [Feature] | [Concrete benefit] |
+
+**Business questions that validate it:**
+
+| BQ | Insight | Decision it enables |
+|---|---|---|
+| [BQ] | [What the data shows] | [Action the platform takes] |
+| [BQ] | [What the data shows] | [Action the platform takes] |
+
+**Revenue model:**
+[Describe the monetization strategy and how the implemented features or collected data support it: e.g., sustainability data partnerships, premium seller tools, sponsored recommendations.]
 
 ---
 
 ## 4. Micro-optimization Strategies
 
-<!-- [Max 40 points] For each optimization: show profiling BEFORE, describe the implementation, show profiling AFTER. -->
+### **Flutter**
 
-### 4.1 [Optimization name — Flutter]
+**4.1.1 [Optimization name]**
 
 **Problem identified:**
-[Describe the performance bottleneck observed: e.g., redundant rebuilds, blocking I/O on main thread, excessive Firestore reads, etc.]
+[Describe the bottleneck: e.g., redundant widget rebuilds, blocking computation on the main isolate, excessive Firestore reads on every frame, etc.]
 
 **Profiling — Before:**
 
-![Before profiling screenshot](<!-- image URL -->)
+![Before](<!-- image URL -->)
 
-[Describe what the profiling tool (e.g., Flutter DevTools, Xcode Instruments) showed: frame times, memory allocations, CPU usage, number of widget rebuilds, etc.]
+[Describe what Flutter DevTools showed: frame render time, jank count, CPU samples, rebuild count, etc. Include concrete numbers.]
 
 **Implementation:**
 
 ```dart
-// Code before the optimization
+// Code before optimization
 ```
 
 ```dart
-// Code after the optimization
+// Code after optimization
 ```
 
-[Explain the change: what pattern was applied, why it addresses the root cause, and any trade-offs introduced.]
+[Explain the technique applied and why it addresses the root cause. Note any trade-offs.]
 
 **Profiling — After:**
 
-![After profiling screenshot](<!-- image URL -->)
+![After](<!-- image URL -->)
 
-[Quantify the improvement: e.g., "Frame render time dropped from X ms to Y ms", "Firestore reads reduced from N to 1 per TTL window."]
-
----
-
-### 4.2 [Optimization name — Swift]
-
-**Problem identified:**
-[Description.]
-
-**Profiling — Before:**
-
-![Before profiling screenshot](<!-- image URL -->)
-
-[Description of Instruments trace: Time Profiler, Allocations, Hangs, etc.]
-
-**Implementation:**
-
-```swift
-// Code before
-```
-
-```swift
-// Code after
-```
-
-[Explanation.]
-
-**Profiling — After:**
-
-![After profiling screenshot](<!-- image URL -->)
-
-[Quantified improvement.]
+[Quantify the improvement: "Frame time dropped from X ms to Y ms", "Rebuild count reduced from N to 1 per interaction", etc.]
 
 ---
 
-### 4.3 [Optimization name — Flutter or Swift]
+**4.1.2 [Optimization name]**
 
 **Problem identified:**
 [Description.]
@@ -181,12 +161,16 @@ UniMarket is a second-hand clothing marketplace designed exclusively for univers
 
 ![Before](<!-- image URL -->)
 
-[Description.]
+[Numbers and observations.]
 
 **Implementation:**
 
 ```dart
-// or swift
+// Before
+```
+
+```dart
+// After
 ```
 
 [Explanation.]
@@ -199,181 +183,67 @@ UniMarket is a second-hand clothing marketplace designed exclusively for univers
 
 ---
 
-## 5. Multi-threading / Concurrency Strategy
+### **Swift**
 
-### **Flutter**
+**4.2.1 [Optimization name]**
 
-**5.1.1 [Feature name]**
+**Problem identified:**
+[Describe the bottleneck: e.g., main-thread disk I/O, redundant recomputation, excessive Firestore round-trips, retain cycles causing memory growth, etc.]
 
-[Describe the concurrency pattern used: Future, Future.wait, compute/isolate, Stream, async/await. Explain why this pattern was chosen for this specific feature and what the alternative (sequential execution) would have cost in terms of latency or UI responsiveness.]
+**Profiling — Before:**
 
-```dart
-// Representative code snippet
+![Before](<!-- image URL -->)
+
+[Describe what Xcode Instruments showed: Time Profiler call tree, Allocations track, Hangs track, Core Data / SwiftData fetch counts, etc. Include concrete numbers.]
+
+**Implementation:**
+
+```swift
+// Code before optimization
 ```
 
-[Explain what each concurrent path does, how results are combined, and how the main thread is protected.]
+```swift
+// Code after optimization
+```
 
-**5.1.2 [Feature name]**
+[Explain the technique applied and why it addresses the root cause. Note any trade-offs.]
 
+**Profiling — After:**
+
+![After](<!-- image URL -->)
+
+[Quantified improvement.]
+
+---
+
+**4.2.2 [Optimization name]**
+
+**Problem identified:**
 [Description.]
 
-```dart
-// Snippet
+**Profiling — Before:**
+
+![Before](<!-- image URL -->)
+
+[Numbers and observations.]
+
+**Implementation:**
+
+```swift
+// Before
+```
+
+```swift
+// After
 ```
 
 [Explanation.]
 
-### **Swift**
+**Profiling — After:**
 
-**5.2.1 [Feature name]**
+![After](<!-- image URL -->)
 
-[Describe the Swift concurrency primitive used: async let, withTaskGroup, withThrowingTaskGroup, Task, Task.detached, actor isolation, MainActor, URLSession.bytes + AsyncThrowingStream. Justify the choice over alternatives.]
-
-```swift
-// Representative code snippet
-```
-
-[Explanation.]
-
-**5.2.2 [Feature name]**
-
-[Description.]
-
-```swift
-// Snippet
-```
-
-[Explanation.]
-
----
-
-## 6. Local Storage Strategy
-
-### **Flutter**
-
-**6.1.1 [Storage mechanism — feature]**
-
-[Describe what is stored, the storage technology chosen (SharedPreferences, Hive, SQLite…), the key schema, and why this mechanism is appropriate for this data's size, structure, and access pattern.]
-
-```dart
-// Write snippet
-```
-
-```dart
-// Read snippet
-```
-
-[Describe the lifecycle: when data is written, when it is read, when it is invalidated or cleared.]
-
-**6.1.2 [Storage mechanism — feature]**
-
-[Description.]
-
-```dart
-// Snippet
-```
-
-### **Swift**
-
-**6.2.1 [Storage mechanism — feature]**
-
-[Describe what is stored: UserDefaults, FileManager + JSON, SwiftData, Keychain. Justify the choice based on data sensitivity, size, and query needs.]
-
-```swift
-// Snippet
-```
-
-[Lifecycle description.]
-
-**6.2.2 [Storage mechanism — feature]**
-
-[Description.]
-
-```swift
-// Snippet
-```
-
----
-
-## 7. Eventual Connectivity Strategies
-
-**7.1 [Scenario name]**
-
-[Describe the offline scenario this strategy covers. Explain what happens when the user performs the action without connectivity: is the operation queued, does the UI update optimistically, what affordance is shown to the user?]
-
-![Diagram or screenshot](<!-- image URL -->)
-
-[Describe the sync mechanism: what triggers the replay (NWPathMonitor, connectivity listener), how conflicts are resolved, and what the user sees when sync completes.]
-
-**7.2 [Scenario name]**
-
-[Description.]
-
-![Diagram or screenshot](<!-- image URL -->)
-
-[Sync mechanism.]
-
-**7.3 [Scenario name]**
-
-[Description.]
-
-![Diagram or screenshot](<!-- image URL -->)
-
-**7.4 [Scenario name]**
-
-[Description.]
-
-![Diagram or screenshot](<!-- image URL -->)
-
-**7.5 [Scenario name]**
-
-[Description.]
-
-![Diagram or screenshot](<!-- image URL -->)
-
----
-
-## 8. Caching Strategy
-
-### **Flutter**
-
-**8.1.1 [Cache name — feature]**
-
-[Describe what is cached, the cache technology (cached_network_image, in-memory map, Hive snapshot…), the eviction policy, the TTL if applicable, and the cache key scheme.]
-
-```dart
-// Snippet
-```
-
-[Describe the cache hit/miss flow and the impact on perceived performance and data usage.]
-
-**8.1.2 [Cache name — feature]**
-
-[Description.]
-
-```dart
-// Snippet
-```
-
-### **Swift**
-
-**8.2.1 [Cache name — feature]**
-
-[Describe what is cached: NSCache, custom LRU, Kingfisher disk cache. Justify countLimit and totalCostLimit values with reasoning tied to typical session behavior. Explain thread-safety guarantees.]
-
-```swift
-// Snippet
-```
-
-[Cache hit/miss flow and measured or estimated impact.]
-
-**8.2.2 [Cache name — feature]**
-
-[Description.]
-
-```swift
-// Snippet
-```
+[Quantified improvement.]
 
 ---
 
