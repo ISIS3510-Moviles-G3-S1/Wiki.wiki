@@ -2,7 +2,7 @@
 
 # Micro optimizations
 
-1. Use only the primary image in grid cards
+#### 1. Use only the primary image in grid cards
 
 In the past every product card creates a TabView carousel with ForEach(carouselImageURLs). In browse/search grids, users usually only need the first image. Replace the carousel there with one CachedRemoteImageView using product.primaryImageURL.
 
