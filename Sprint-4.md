@@ -41,7 +41,7 @@ Additional memory was allocated for carousel state
 This became expensive when rendering many products in a scrolling grid.
 
 **Profiling Results Before Optimization**
-<img width="2048" height="1330" alt="image" src="https://github.com/user-attachments/assets/9bb6079f-f3f5-45f5-bee3-d71a3a034de7" />
+<img width="2048" height="700" alt="image" src="https://github.com/user-attachments/assets/9bb6079f-f3f5-45f5-bee3-d71a3a034de7" />
 
 CPU Usage Before
 * CPU usage around 63%
