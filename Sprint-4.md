@@ -101,13 +101,11 @@ The profiling results demonstrated the following improvements:
 
 Overall, the optimization substantially improved the app’s performance by simplifying the view hierarchy and reducing unnecessary rendering work. Since users primarily need to preview only the first image while browsing products, displaying a single primary image provided a more efficient solution without affecting the overall user experience.
 
-
-
 **Why it works?**
 
 This optimization works because it significantly reduces the amount of UI rendering and image processing performed for each product card in the browse and search grids. Previously, every card created a TabView carousel containing multiple CachedRemoteImageView instances, which increased CPU usage, memory allocation, image decoding, and SwiftUI layout calculations. Since users typically only need to see the first image while browsing products, rendering multiple images and carousel gestures introduced unnecessary overhead. By replacing the carousel with a single CachedRemoteImageView using only product.primaryImageURL, the app now creates fewer views, performs fewer image loading operations, and reduces rendering complexity. As a result, scrolling becomes smoother, memory consumption decreases, and CPU usage is significantly improved, making the interface more efficient and responsive.
 
-*+2. Replacing HStack with LazyHStack in Horizontal Product Rails**
+**2. Replacing HStack with LazyHStack in Horizontal Product Rails**
 
 The horizontal product sections were originally built using HStack inside a horizontal ScrollView. This meant that every product card in the rail could be created immediately, even if most of the cards were off-screen and not visible to the user. This increased memory usage, CPU work, SwiftUI layout calculations, and image loading overhead.
 
