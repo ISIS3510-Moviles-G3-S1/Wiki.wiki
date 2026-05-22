@@ -43,14 +43,14 @@ This became expensive when rendering many products in a scrolling grid.
 **Profiling Results Before Optimization**
 <img width="2048" height="600" alt="image" src="https://github.com/user-attachments/assets/9bb6079f-f3f5-45f5-bee3-d71a3a034de7" />
 
-CPU Usage Before
+**CPU Usage Before**
 * CPU usage around 63%
 * Large spikes in rendering activity
 * Observation
 
 The app was spending significant CPU time rendering and managing multiple images per grid card.
 
-Memory Usage Before
+**Memory Usage Before**
 * Memory usage approached ~1 GB
 This indicates unnecessary image allocations and retained UI state.
 
@@ -58,6 +58,31 @@ Micro-Optimization Implemented
 Strategy
 Instead of rendering a carousel in grid cards, only the product’s primary image is rendered. The carousel behavior is reserved only for detail screens where users actually browse multiple images.
 
+```swift
+private var primaryImageURL: String? {
+    if let url = product.imageURLs
+        .map({ $0.trimmingCharacters(in: .whitespacesAndNewlines) })
+        .first(where: { !$0.isEmpty }) {
+        return url
+    }
+
+    if let fallback = product.imagePath?
+        .trimmingCharacters(in: .whitespacesAndNewlines),
+       !fallback.isEmpty {
+        return fallback
+    }
+
+    return nil
+}
+```
+
+The most important change was:
+```swift
+CachedRemoteImageView(url: primaryImageURL)
+```
+
+**Why it works?**
+This optimization works because it significantly reduces the amount of UI rendering and image processing performed for each product card in the browse and search grids. Previously, every card created a TabView carousel containing multiple CachedRemoteImageView instances, which increased CPU usage, memory allocation, image decoding, and SwiftUI layout calculations. Since users typically only need to see the first image while browsing products, rendering multiple images and carousel gestures introduced unnecessary overhead. By replacing the carousel with a single CachedRemoteImageView using only product.primaryImageURL, the app now creates fewer views, performs fewer image loading operations, and reduces rendering complexity. As a result, scrolling becomes smoother, memory consumption decreases, and CPU usage is significantly improved, making the interface more efficient and responsive.
 
 # Features implemented
 
