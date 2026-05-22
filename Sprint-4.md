@@ -9,15 +9,15 @@ In the past every product card creates a TabView carousel with ForEach(carouselI
 This caused unnecessary:
 
 Image decoding
-Network/image cache access
-View hierarchy creation
-SwiftUI layout calculations
-Memory allocations
-CPU rendering work
+* Network/image cache access
+* View hierarchy creation
+* SwiftUI layout calculations
+* Memory allocations
+* CPU rendering work
 
 Even though users typically only view the first image in browse/search grids.
 
-Previous Implementation
+**Previous Implementation**
 
 Each product card rendered multiple images:
 
@@ -29,14 +29,12 @@ TabView {
 }
 ```
 
-Performance Issue
+The main performance issue was that for every visible product card:
 
-For every visible product card:
-
-Multiple CachedRemoteImageViews were created
-TabView gesture handling was initialized
-Several image URLs were processed
-Additional memory was allocated for carousel state
+* Multiple CachedRemoteImageViews were created
+* TabView gesture handling was initialized
+* Several image URLs were processed
+* Additional memory was allocated for carousel state
 
 This became expensive when rendering many products in a scrolling grid.
 
@@ -80,6 +78,23 @@ The most important change was:
 ```swift
 CachedRemoteImageView(url: primaryImageURL)
 ```
+
+**Profiling Results After Optimization**
+
+CPU:
+<img width="2048" height="1330" alt="image" src="https://github.com/user-attachments/assets/8560080b-dbe7-4262-afd8-0bd4acd98b51" />
+
+* CPU reduced from ~63% → ~16%
+This means approximately 75% reduction in CPU usage
+This is a significant rendering optimization.
+
+Memory:
+<img width="2048" height="1204" alt="image" src="https://github.com/user-attachments/assets/9ee86345-88e4-45a0-b7b0-ec3f1d8fc7a5" />
+
+* Memory reduced to approximately 561 MB, compared to nearly 1 GB before.
+
+This means almost 44% reduction in memory usage
+
 
 **Why it works?**
 This optimization works because it significantly reduces the amount of UI rendering and image processing performed for each product card in the browse and search grids. Previously, every card created a TabView carousel containing multiple CachedRemoteImageView instances, which increased CPU usage, memory allocation, image decoding, and SwiftUI layout calculations. Since users typically only need to see the first image while browsing products, rendering multiple images and carousel gestures introduced unnecessary overhead. By replacing the carousel with a single CachedRemoteImageView using only product.primaryImageURL, the app now creates fewer views, performs fewer image loading operations, and reduces rendering complexity. As a result, scrolling becomes smoother, memory consumption decreases, and CPU usage is significantly improved, making the interface more efficient and responsive.
