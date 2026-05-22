@@ -139,6 +139,17 @@ Each completed order stores important purchase information such as the order num
 
 The database is intentionally local-only and is used to simulate a real order history system within the app. Orders are not synchronized with Firebase, shared across devices, or connected to real payment processing services. This approach provides a lightweight and reliable way to demonstrate checkout persistence and local data management while keeping all information securely stored on the device itself.
 
+**Multithreading**
+
+The app uses a multithreading strategy that keeps the interface responsive while protecting shared resources from being accessed at the same time. For local order storage, OrderSQLiteStore uses a dedicated serial queue for all SQLite operations. This means database reads and writes happen one at a time, which prevents conflicts or data corruption. At the same time, these database operations are exposed as asynchronous functions, so checkout can wait for the order to be saved without blocking or freezing the UI.
+
+**Eventual Connectivity**
+The app uses a local persistence strategy to ensure that completed orders remain accessible even without an internet connection. When a user successfully completes checkout, the checkout system sends the purchased cart items to OrderSQLiteStore, which saves the order into a local SQLite database stored directly on the device. This allows the order history to remain available across app restarts without depending on Firebase or online services.
+
+Each saved order contains its own complete snapshot of the transaction, including buyer information, subtotal, masked payment details, and purchased product information such as title, price, seller, and image. Because the order stores independent copies of this data, the order history remains accurate even if the original product listing is later updated, removed, or becomes unavailable.
+
+This strategy improves reliability and accessibility by allowing users to view their past orders at any time, including while offline. Since the data is persisted locally on the device, the application does not need to perform additional network requests to retrieve previously completed orders, resulting in faster access and a more consistent user experience.
+
 
 ---
 
