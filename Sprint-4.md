@@ -184,8 +184,10 @@ Additionally, the AI Outfit Stylist integrates with the UniMarket marketplace by
 
 ### Sprint 4
 
-* [BQ text]
-> [Type classification and justification. Describe what product or business decision the answer drives.]
+* “How many users who use the AI Outfit Stylist return to the app and interact with marketplace recommendations within 30 days compared to users who do not use the feature?”
+
+> This Type 5 question combines feature evaluation and business impact analysis by measuring whether the AI Outfit Stylist contributes to long-term user retention and marketplace engagement. The feature allows users to upload clothing images for AI-powered outfit analysis and receive personalized marketplace recommendations based on style, colors, and aesthetics. The analysis compares users who interact with the AI Outfit Stylist against users who do not use the feature, focusing on: 30-day return rate, recommendation clicks, saved listings, and marketplace interactions generated after using the AI Stylist. If users who use the AI Outfit Stylist consistently return more frequently and engage more with recommended products, the feature may be expanded and given greater visibility within the application. Conversely, if retention or interaction rates remain low, the recommendation strategy, AI prompts, or user experience may require redesign or optimization. The answer to this question helps determine whether AI-assisted outfit recommendations generate measurable long-term value for both users and the platform, directly informing future personalization and engagement strategies.
+
 
 * [BQ text]
 > [Type classification and justification.]
