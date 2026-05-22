@@ -317,9 +317,9 @@ This strategy improves reliability and accessibility by allowing users to view t
 
 ## 4. Micro-optimization Strategies
 
-Flutter
+### Flutter
 
-4.1.1 Selective Rebuilds with Selector
+**4.1.1 Selective Rebuilds with Selector**
 
 Problem identified:
 The application triggered unnecessary widget rebuilds across large UI sections when state updates occurred. In AIStylistView, the entire _HistorySection rebuilt whenever any property inside the AIStylistViewModel changed, even if the outfit history itself remained unchanged.
@@ -346,7 +346,7 @@ The optimization replaced Consumer with Selector so only the specific UI section
 
 
 
-4.1.2 Hive Box Caching
+**4.1.2 Hive Box Caching**
 
 Problem identified:
 The application repeatedly executed Hive.openBox() during local storage operations, introducing unnecessary asynchronous overhead and increasing cache access latency.
@@ -375,7 +375,7 @@ The optimization cached the Hive Box instance after the initial initialization, 
 
 
 
-4.1.3 Const Constructors for Stateless Widgets
+**4.1.3 Const Constructors for Stateless Widgets**
 
 Problem identified:
 Reusable stateless widgets were recreated unnecessarily during rebuilds because they were not declared using const constructors.
@@ -399,7 +399,7 @@ Using const constructors allows Flutter to reuse immutable widget instances inst
 
 
 
-4.1.4 Selector for Listings
+**4.1.4 Selector for Listings**
 
 Problem identified:
 The BrowseScreen rebuilt the entire listings grid whenever any ViewModel property changed because the grid depended on a broad Consumer widget.
@@ -430,7 +430,7 @@ The optimization isolated rebuilds to only occur when the filtered listings list
 
 
 
-4.1.5 Const Constructors for Listing Cards
+**4.1.5 Const Constructors for Listing Cards**
 
 Problem identified:
 Listing card widgets inside recommendation and browse grids were recreated unnecessarily during scrolling and state updates.
@@ -460,7 +460,7 @@ Adding const constructors allowed Flutter to reuse immutable widget instances, r
 
 
 
-4.1.6 Hive Box Caching for Listings
+**4.1.6 Hive Box Caching for Listings**
 
 Problem identified:
 The application repeatedly reopened the Hive listings cache during local listing operations, increasing asynchronous storage overhead.
@@ -487,7 +487,7 @@ Future<Box> _openListingsBox() async {
 Caching the Hive listings box reduced repeated initialization overhead and improved responsiveness during local listing access.
 
 
-4.1.7 Selector & GridView Optimization
+**4.1.7 Selector & GridView Optimization**
 
 Problem identified:
 The recommendation grid inside ForYouScreen rebuilt excessively and retained unnecessary offscreen widgets during scrolling, increasing memory usage and reducing scrolling smoothness.
@@ -526,7 +526,7 @@ Selector<BrowseViewModel, List<Listing>>(
 The optimization combined Selector-based rebuild isolation with GridView.builder configuration improvements such as cacheExtent and disabling unnecessary keep-alives. This reduced rendering overhead and improved scroll responsiveness.
 
 
-4.1.8 Debounce & Image Byte Caching
+**4.1.8 Debounce & Image Byte Caching**
 
 Problem identified:
 Image analysis operations executed too frequently during rapid user interactions, causing repeated image decoding and unnecessary processing overhead.
