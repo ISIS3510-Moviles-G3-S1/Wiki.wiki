@@ -121,7 +121,6 @@ private var reviews: [ReviewRecord]
 
 `ReviewsViewModel` manages the Firestore fetch lifecycle with an explicit `Task` reference that is cancelled at the top of every new fetch invocation. Network reads are dispatched on `Task.detached(priority: .background)` so Firestore I/O never occupies the main actor, and SwiftData write-backs use a background `ModelContext` separate from the view's environment context to avoid contention with `@Query`. Once data is ready, `MainActor.run` publishes the result to the UI. The `submitReview` path always writes to SwiftData first with `isSynced = false`, guaranteeing the review is never lost regardless of connectivity, and only attempts the Firestore push if `isConnected` is true at submission time. `PendingReviewsSyncer` subscribes to `NetworkMonitor.shared.$isConnected` via Combine and on every offline → online transition opens a background `ModelContext`, fetches all `ReviewRecord` entries where `isSynced == false`, pushes each to Firestore under the path `users/{sellerID}/reviews/{reviewID}`, and marks the record synced. `SellerReviewsView` shows a yellow inline banner when offline and continues displaying the last `@Query` snapshot without modification, ensuring the experience degrades gracefully rather than presenting an empty state.
 
----
 
 **Watchlist with Price-Drop Alert Caching (Swift)**
 
@@ -150,7 +149,6 @@ func lookup(productID: String) -> LookupResult {
 
 `WatchlistViewModel.refreshAllPrices()` fetches current prices in parallel using `withTaskGroup`, launching one child task per watched product ID at `.background` priority. The previous cached price for each item is captured on `@MainActor` before the group launches and used to compute the delta shown in each row's pill. As each Firestore read completes, the result is dispatched to `@MainActor` immediately inside the `for await` loop, producing a progressive fill-in effect rather than a single all-or-nothing refresh. The entire operation is stored in a typed `Task` reference that is cancelled on every new call and on view disappearance. Watched product IDs are persisted between sessions in `WatchlistUserDefaultsStore` under the key `unimarket.watchlist.<userID>`, and on init `WatchlistViewModel.hydrateFromCache()` reads `WatchlistPriceCache` for each stored ID so the view renders the last known prices instantly on cold launch without any network request. When the device is offline, `bindConnectivity()` replaces the "Refresh Prices" button with a disabled "Connect to refresh" label and prevents any `TaskGroup` sweep from launching, keeping the UI stable on cached data.
 
----
 
 **Concurrent Notifications Aggregator (Swift)**
 
@@ -335,6 +333,16 @@ This strategy improves reliability and accessibility by allowing users to view t
 
 * How does viewing product details influence users’ likelihood of adding items to the cart or favoriting products?
 > This Business Question aims to evaluate whether users who interact with product detail pages are more likely to demonstrate purchase intent and deeper engagement within the application. The analysis focuses on understanding whether viewing detailed product information encourages users to take meaningful actions such as saving products or adding them to their cart. This is considered a Type 3 analytics question because it assesses the effectiveness and business value of a key feature in the user journey by analyzing its relationship with engagement and conversion-related outcomes. To support this analysis, the analytics pipeline tracks events such as product_detail_viewed, favorite_toggled, and cart_item_added. By analyzing the relationship between these variables, the study can help determine whether product detail pages effectively increase user interest, encourage interaction with products, and contribute positively to conversion-oriented behavior within the platform.
+
+* What is the average star rating left by buyers broken down by the price bucket of the reviewed listing, and do lower-priced items receive systematically higher or lower ratings?
+
+> This is a Type 4 question because it transforms review data into a pricing and trust signal that is actionable for external stakeholders, not just internal product decisions. By segmenting ratings across price tiers, UniMarket can identify whether perceived value satisfaction correlates with price point, informing seller pricing recommendations, partnership pitches to sustainability brands that sponsor affordable listings, and ESG reporting where transaction trust scores are relevant. The event `review_submitted` is tracked in `ReviewsViewModel.submitReview` immediately after the local SwiftData write, carrying `sellerID`, `starRating`, and `priceBucket` parameters derived from the reviewed listing's price at the time of submission. A Firebase Analytics custom report charts average rating per price bucket over rolling 30-day windows, updated in real time as reviews sync from offline queues to Firestore.
+
+
+* What fraction of watchlisted products experience a price drop within 7 days, and how does this conversion rate vary by product category?
+
+> This is a Type 4 question because it turns watchlist and pricing behavior data into a monetizable marketplace intelligence asset. If certain product categories consistently show high price-drop rates within short windows, UniMarket can surface this pattern to sellers as a pricing optimization signal and to buyers as urgency-based recommendations, both of which drive transaction volume. The event `watchlist_price_drop_detected` is tracked inside `WatchlistViewModel.refreshAllPrices()` for every product where the freshly fetched price is lower than the value captured in `WatchlistPriceCache` before the `TaskGroup` sweep began, carrying `productID`, `priceDelta`, and `category` parameters. A Funnel Exploration in Firebase Analytics connects `watchlist_item_added` → `watchlist_price_drop_detected` → `product_detail_viewed` → `listing_marked_sold` to measure the full conversion path from watch intent to completed transaction, segmented by category.
+
 
 * [BQ text]
 > [Type classification and justification.]
