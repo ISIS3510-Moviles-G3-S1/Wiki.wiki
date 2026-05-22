@@ -516,4 +516,14 @@ and eventual connectivity synchronization for offline requests.
 
 Additionally, the view supports responsive UI updates, image previews, and navigation integration within the UniMarket application, providing a modern and intelligent user experience centered around AI-assisted fashion recommendations.
 
+## iOS
+
+**Cart View**
+
+<img width="368" height="776" alt="image" src="https://github.com/user-attachments/assets/e3b81978-6e11-45b0-959e-366e5d9364c0" />
+
+**Checkout View**
+
+<img width="378" height="784" alt="image" src="https://github.com/user-attachments/assets/4561eb89-3678-4c3d-990b-135dc07630d3" />
+
 ## Ethics Video
