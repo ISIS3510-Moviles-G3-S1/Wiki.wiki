@@ -121,6 +121,23 @@ The checkout flow simulates a real purchasing experience by validating user info
 
 [Description.]
 
+# Strategies implemented
+
+**Cache**
+
+The application uses an NSCache strategy to improve the performance of the cart system while keeping the cart data persistent on the device. The actual cart contents are permanently stored locally using UserDefaults, where each user or guest has their own unique storage key. This ensures that cart items remain available even after the app is closed or restarted.
+
+To avoid repeatedly loading and decoding the same cart data from storage, the app also uses NSCache as a temporary in-memory cache. When the cart is accessed, recently used cart contents can be retrieved directly from memory instead of decoding the JSON data again from UserDefaults. This makes cart operations faster and reduces unnecessary processing while the app is running.
+
+The cache acts only as a performance optimization layer and not as the main source of storage. If the cache is cleared automatically by the system or removed from memory, the cart can still be fully restored from the persistent data stored in UserDefaults. This approach combines fast access speeds with reliable local persistence while keeping the implementation lightweight and efficient.
+
+**Local Storage**
+
+The application uses a local storage strategy to save demo order history directly on the user’s device after checkout. When a user completes a purchase, the app stores the order information inside a local SQLite database file created within the app’s private storage. This allows the application to preserve order records even after the app is closed or restarted.
+
+Each completed order stores important purchase information such as the order number, purchase date, subtotal amount, buyer contact information, pickup location, and masked payment details. In addition, every purchased product is saved as a snapshot of the item at the moment of purchase, including the product title, price, seller information, and image URL. This ensures that the order history remains accurate even if the original product listing is later modified or removed from the marketplace.
+
+The database is intentionally local-only and is used to simulate a real order history system within the app. Orders are not synchronized with Firebase, shared across devices, or connected to real payment processing services. This approach provides a lightweight and reliable way to demonstrate checkout persistence and local data management while keeping all information securely stored on the device itself.
 ---
 
 ## 2. Implemented Business Questions
