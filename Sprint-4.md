@@ -111,6 +111,7 @@ Cart View
 <img width="368" height="776" alt="image" src="https://github.com/user-attachments/assets/e3b81978-6e11-45b0-959e-366e5d9364c0" />
 
 Checkout View
+
 <img width="378" height="784" alt="image" src="https://github.com/user-attachments/assets/4561eb89-3678-4c3d-990b-135dc07630d3" />
 
 
@@ -118,7 +119,7 @@ Checkout View
 
 1. How does interaction with the AI chatbot stylist influence user engagement and purchase-related behavior?
 
-
+This Business Question aims to evaluate whether the AI chatbot stylist positively impacts user engagement and purchase-related behavior within the application by analyzing if users who interact with the chatbot view more products, favorite more items, spend more time exploring the platform, or are more likely to complete actions such as listing submissions or purchases compared to users who do not use the feature. This is considered a Type 3 analytics question because it focuses on assessing whether the AI chatbot stylist contributes meaningful value to the application and improves both the user experience and business-related outcomes. To support this analysis, the analytics pipeline tracks chatbot-related events such as opening the chatbot, sending messages, and interacting with chatbot recommendations, and links them with other engagement events already collected in Firebase Analytics, including product_detail_viewed, favorite_toggled, and listing-related actions. By comparing behavioral patterns between chatbot users and non-chatbot users, the analysis helps determine whether the feature effectively increases engagement, encourages interaction with products, and contributes positively to overall platform activity.
 
 
 # Past Sprints
