@@ -102,7 +102,6 @@ To improve usability and prevent errors, the cart includes several validation ru
 The cart interface allows users to review all selected products, including the product image, seller name, and price. Users can remove individual items, clear the entire cart, and proceed to checkout. If a product becomes unavailable, the app clearly marks it and disables checkout until the unavailable item is removed. This helps ensure that users only purchase valid products currently available in the marketplace.
 
 The checkout flow simulates a real purchasing experience by validating user information, processing the order, generating an order number, and saving the completed order locally. After a successful checkout, the cart is automatically cleared to prepare for future purchases.
-[Description.]
 
 **[Feature name]**
 
