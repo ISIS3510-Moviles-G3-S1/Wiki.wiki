@@ -110,15 +110,6 @@ The Seller Reviews & Star Ratings feature allows buyers to read reviews left by 
 
 The primary technical pillar is local storage, implemented through two SwiftData `@Model` classes: `ReviewRecord` and `ReviewReplyRecord`. `ReviewRecord` stores the star rating, review text, seller and reviewer identifiers, creation date, and an `isSynced` flag that distinguishes reviews pending upload from those already written to Firestore. `ReviewReplyRecord` is linked to its parent via a `@Relationship(deleteRule: .cascade)` so that deleting a review automatically removes its replies. Both models are registered in a dedicated `ModelContainer` wired into `UniMarket_SwiftApp.swift`, storing data under `applicationSupportDirectory/UniMarket-Reviews.store` with `cloudKitDatabase: .none`. `SellerReviewsView` reads from the store reactively using the `@Query` macro with a `#Predicate` filter, which delegates the seller-scoped query directly to the SQLite engine instead of loading all reviews and filtering them in memory on the main thread.
 
-```swift
-@Query(
-    filter: #Predicate<ReviewRecord> { $0.sellerID == sellerID },
-    sort: \ReviewRecord.createdAt,
-    order: .reverse
-)
-private var reviews: [ReviewRecord]
-```
-
 `ReviewsViewModel` manages the Firestore fetch lifecycle with an explicit `Task` reference that is cancelled at the top of every new fetch invocation. Network reads are dispatched on `Task.detached(priority: .background)` so Firestore I/O never occupies the main actor, and SwiftData write-backs use a background `ModelContext` separate from the view's environment context to avoid contention with `@Query`. Once data is ready, `MainActor.run` publishes the result to the UI. The `submitReview` path always writes to SwiftData first with `isSynced = false`, guaranteeing the review is never lost regardless of connectivity, and only attempts the Firestore push if `isConnected` is true at submission time. `PendingReviewsSyncer` subscribes to `NetworkMonitor.shared.$isConnected` via Combine and on every offline → online transition opens a background `ModelContext`, fetches all `ReviewRecord` entries where `isSynced == false`, pushes each to Firestore under the path `users/{sellerID}/reviews/{reviewID}`, and marks the record synced. `SellerReviewsView` shows a yellow inline banner when offline and continues displaying the last `@Query` snapshot without modification, ensuring the experience degrades gracefully rather than presenting an empty state.
 
 
@@ -128,25 +119,6 @@ The Watchlist feature allows buyers to add any active listing to a personal watc
 
 The primary technical pillar is caching, implemented through `WatchlistPriceCache`, a `@MainActor`-isolated singleton backed by `NSCache<NSString, WatchlistPriceEntry>`. The cache is configured with `countLimit = 150`, covering even heavy users with deep watchlists, and `totalCostLimit = 256 KB` derived from a per-entry cost of 100 bytes set explicitly at insertion time via `setObject(_:forKey:cost:)`. Lookups return a typed `LookupResult` enum with three cases: `.hit` when the entry is within the 30-minute TTL, `.stale` when it exists but has expired, and `.miss` when no entry is present. Stale entries are returned to the caller rather than silently evicted, so the last-known price is always surfaced with a "Possibly outdated" chip and a "Last checked: \<relative time\>" caption, maintaining transparency about data freshness. The cache registers an observer on `Notification.userDidSignOut` to call `removeAllObjects()`, preventing cross-user data leakage on shared devices.
 
-```swift
-enum LookupResult {
-    case hit(WatchlistPriceSnapshot)
-    case stale(WatchlistPriceSnapshot)
-    case miss
-}
-
-func lookup(productID: String) -> LookupResult {
-    guard let entry = nsCache.object(forKey: productID as NSString) else { return .miss }
-    let age = Date().timeIntervalSince(entry.cachedAt)
-    let snapshot = WatchlistPriceSnapshot(
-        price: entry.price,
-        previousPrice: entry.previousPrice,
-        cachedAt: entry.cachedAt
-    )
-    return age < ttl ? .hit(snapshot) : .stale(snapshot)
-}
-```
-
 `WatchlistViewModel.refreshAllPrices()` fetches current prices in parallel using `withTaskGroup`, launching one child task per watched product ID at `.background` priority. The previous cached price for each item is captured on `@MainActor` before the group launches and used to compute the delta shown in each row's pill. As each Firestore read completes, the result is dispatched to `@MainActor` immediately inside the `for await` loop, producing a progressive fill-in effect rather than a single all-or-nothing refresh. The entire operation is stored in a typed `Task` reference that is cancelled on every new call and on view disappearance. Watched product IDs are persisted between sessions in `WatchlistUserDefaultsStore` under the key `unimarket.watchlist.<userID>`, and on init `WatchlistViewModel.hydrateFromCache()` reads `WatchlistPriceCache` for each stored ID so the view renders the last known prices instantly on cold launch without any network request. When the device is offline, `bindConnectivity()` replaces the "Refresh Prices" button with a disabled "Connect to refresh" label and prevents any `TaskGroup` sweep from launching, keeping the UI stable on cached data.
 
 
@@ -155,42 +127,6 @@ func lookup(productID: String) -> LookupResult {
 The Notifications Aggregator provides a unified activity timeline by simultaneously fetching data from four independent sources—unread chat messages, price drops on watched items, pending sync queue status, and recent Firestore activity—and rendering partial results progressively as each source resolves. The new `NotificationsView` presents a `List` with four named sections and a `ProgressView` that replaces the navigation title while at least one source is still in-flight, so the user sees the fastest sources populate within milliseconds of the view appearing rather than waiting for the slowest network query to complete. A bell icon entry point in the `HomeView` toolbar provides access without restructuring the existing tab layout. Each row in the list is a `NotificationRowView` with a system icon, title, subtitle, relative timestamp, and a `NavigationLink` that deep-links directly to the relevant destination view.
 
 The primary technical pillar is concurrency, implemented through `withTaskGroup` with four child tasks at differentiated priorities. Sources backed by in-memory or cache reads run at higher priorities—`.userInitiated` for the unread messages scan over `ChatStore`'s in-memory conversation list, and `.utility` for the price-drop scan over `WatchlistPriceCache` which requires no network call—while sources involving I/O run at `.background` to yield to any user-initiated work on the global executor. Two independent pre-flight reads—the current user ID from `SessionManager` and the watchlist product ID array from `WatchlistUserDefaultsStore`—are launched concurrently with `async let` before the group starts, collapsing two sequential awaits into a single parallel wait.
-
-```swift
-async let userID = SessionManager.shared.uid
-async let watchlistIDs = WatchlistUserDefaultsStore.shared.loadIDs()
-let (uid, ids) = await (userID, watchlistIDs)
-
-await withTaskGroup(of: NotificationBatch.self) { group in
-    group.addTask(priority: .userInitiated) {
-        let items = await NotificationAggregatorService.unreadMessageItems(chatStore: chatStore)
-        return NotificationBatch(section: .messages, items: items)
-    }
-    group.addTask(priority: .utility) {
-        let items = await NotificationAggregatorService.priceDropItems(watchlistIDs: ids)
-        return NotificationBatch(section: .priceDrops, items: items)
-    }
-    group.addTask(priority: .background) {
-        let items = await NotificationAggregatorService.syncStatusItems(userID: uid)
-        return NotificationBatch(section: .syncStatus, items: items)
-    }
-    group.addTask(priority: .background) {
-        let items = await NotificationAggregatorService.recentActivityItems(userID: uid)
-        return NotificationBatch(section: .recentActivity, items: items)
-    }
-    for await batch in group {
-        guard !Task.isCancelled else { break }
-        await MainActor.run { [weak self] in
-            switch batch.section {
-            case .messages:       self?.sections.unreadMessages = batch.items
-            case .priceDrops:     self?.sections.priceDrops = batch.items
-            case .syncStatus:     self?.sections.syncStatus = batch.items
-            case .recentActivity: self?.sections.recentActivity = batch.items
-            }
-        }
-    }
-}
-```
 
 Each result is dispatched to `@MainActor` immediately inside the `for await` loop as it arrives, producing a genuine progressive render—the message and price-drop sections typically populate within milliseconds while the Firestore section fills in behind them. `Task.isCancelled` is checked before each `@MainActor` dispatch, and the entire refresh is stored in a typed `Task` reference cancelled at the top of every new call and automatically by the `.task` modifier on view disappearance.
 
