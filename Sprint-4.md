@@ -1133,5 +1133,13 @@ Additionally, the view supports responsive UI updates, image previews, and navig
 <!-- Paste trade_proposal_detail_screen screenshot below -->
 <img width="338" height="760" alt="trade_proposal_detail_screen" src="" />
 
+**Cart icon in top nav bar**
+<img width="738" height="1600" alt="image" src="https://github.com/user-attachments/assets/ccb9b252-1002-4c05-937e-0c8a596dbfb0" />
+
+
+**Cart Screen**
+
+<img width="738" height="1600" alt="image" src="https://github.com/user-attachments/assets/a7ffabe9-6a4f-4be0-9250-4797210ebeac" />
+
 
 ## Ethics Video
