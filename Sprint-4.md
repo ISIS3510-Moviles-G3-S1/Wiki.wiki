@@ -603,11 +603,32 @@ Future<void> _analyzeFraming({List<int>? bytes}) async {
 A debounce delay reduced excessive repeated analysis calls while image byte reuse minimized redundant decoding operations. This lowered CPU overhead and improved responsiveness during local image analysis.
 
 **Profiling — Before:**
-<img width="1600" height="698" alt="WhatsApp Image 2026-05-23 at 12 01 20 AM" src="https://github.com/user-attachments/assets/6c16ddb3-23cc-4f23-8fe6-35537996e641" />
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/6c16ddb3-23cc-4f23-8fe6-35537996e641"
+    alt="Profiling screenshot 1"
+    width="900"
+    style="max-width: 100%; height: auto;"
+  />
+</p>
 
-<img width="1475" height="816" alt="WhatsApp Image 2026-05-23 at 12 02 59 AM" src="https://github.com/user-attachments/assets/06cc716e-f31d-4fcb-8d1f-891d2f263bc1" />
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/06cc716e-f31d-4fcb-8d1f-891d2f263bc1"
+    alt="Profiling screenshot 2"
+    width="900"
+    style="max-width: 100%; height: auto;"
+  />
+</p>
 
-<img width="1600" height="699" alt="WhatsApp Image 2026-05-23 at 12 04 47 AM" src="https://github.com/user-attachments/assets/b34355a1-4a20-4edc-8f17-fdaa03bdda2b" />
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/b34355a1-4a20-4edc-8f17-fdaa03bdda2b"
+    alt="Profiling screenshot 3"
+    width="900"
+    style="max-width: 100%; height: auto;"
+  />
+</p>
 
 **Profiling — After:**
 
