@@ -1039,4 +1039,99 @@ Additionally, the view supports responsive UI updates, image previews, and navig
 
 <img width="378" height="784" alt="image" src="https://github.com/user-attachments/assets/4561eb89-3678-4c3d-990b-135dc07630d3" />
 
+
+## Donation Flow Views
+
+### iOS
+
+**DonationsBrowseView**
+
+<!-- Paste DonationsBrowseView screenshot below -->
+<img width="368" height="776" alt="DonationsBrowseView" src="" />
+
+**DonationRequestSheet**
+
+<!-- Paste DonationRequestSheet screenshot below -->
+<img width="368" height="776" alt="DonationRequestSheet" src="" />
+
+**IncomingDonationRequestsView**
+
+<!-- Paste IncomingDonationRequestsView screenshot below -->
+<img width="368" height="776" alt="IncomingDonationRequestsView" src="" />
+
+**MyDonationsView**
+
+<!-- Paste MyDonationsView screenshot below -->
+<img width="368" height="776" alt="MyDonationsView" src="" />
+
+### Flutter
+
+**donations_browse_screen**
+
+<!-- Paste donations_browse_screen screenshot below -->
+<img width="338" height="760" alt="donations_browse_screen" src="" />
+
+**donation_request_sheet**
+
+<!-- Paste donation_request_sheet screenshot below -->
+<img width="338" height="760" alt="donation_request_sheet" src="" />
+
+**incoming_donation_requests_screen**
+
+<!-- Paste incoming_donation_requests_screen screenshot below -->
+<img width="338" height="760" alt="incoming_donation_requests_screen" src="" />
+
+**my_donations_screen**
+
+<!-- Paste my_donations_screen screenshot below -->
+<img width="338" height="760" alt="my_donations_screen" src="" />
+
+
+## Bartering / Trade Proposals Views
+
+### iOS
+
+**ProposeTradeSheet**
+
+<!-- Paste ProposeTradeSheet screenshot below -->
+<img width="368" height="776" alt="ProposeTradeSheet" src="" />
+
+**TradeProposalsInboxView**
+
+<!-- Paste TradeProposalsInboxView screenshot below -->
+<img width="368" height="776" alt="TradeProposalsInboxView" src="" />
+
+**MyTradeProposalsView**
+
+<!-- Paste MyTradeProposalsView screenshot below -->
+<img width="368" height="776" alt="MyTradeProposalsView" src="" />
+
+**TradeProposalDetailView**
+
+<!-- Paste TradeProposalDetailView screenshot below -->
+<img width="368" height="776" alt="TradeProposalDetailView" src="" />
+
+### Flutter
+
+**propose_trade_sheet**
+
+<!-- Paste propose_trade_sheet screenshot below -->
+<img width="338" height="760" alt="propose_trade_sheet" src="" />
+
+**trade_proposals_inbox_screen**
+
+<!-- Paste trade_proposals_inbox_screen screenshot below -->
+<img width="338" height="760" alt="trade_proposals_inbox_screen" src="" />
+
+**my_trade_proposals_screen**
+
+<!-- Paste my_trade_proposals_screen screenshot below -->
+<img width="338" height="760" alt="my_trade_proposals_screen" src="" />
+
+**trade_proposal_detail_screen**
+
+<!-- Paste trade_proposal_detail_screen screenshot below -->
+<img width="338" height="760" alt="trade_proposal_detail_screen" src="" />
+
+
 ## Ethics Video
