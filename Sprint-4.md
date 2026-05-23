@@ -1030,6 +1030,16 @@ Additionally, the view supports responsive UI updates, image previews, and navig
 
 <img width="338" height="760" alt="image" src="https://github.com/user-attachments/assets/646903f8-395f-4c8a-bcf4-6c2a4a1b1a26" />
 
+**Cart View**
+
+The Cart View provides users with a streamlined interface to review, update, and manage their shopping cart before checkout. It features real-time price updates, persistent local storage, and asynchronous item management for a smooth and reliable experience. Designed as an independent workflow, the Cart View integrates seamlessly with product listings and order history, ensuring efficient performance and robust error handling for both online and offline scenarios.
+
+<img width="338" height="760" alt="image" src="https://github.com/user-attachments/assets/ccb9b252-1002-4c05-937e-0c8a596dbfb0" />
+
+
+<img width="338" height="760" alt="image" src="https://github.com/user-attachments/assets/a7ffabe9-6a4f-4be0-9250-4797210ebeac" />
+
+
 
 ## iOS
 
@@ -1041,14 +1051,6 @@ Additionally, the view supports responsive UI updates, image previews, and navig
 
 <img width="378" height="784" alt="image" src="https://github.com/user-attachments/assets/4561eb89-3678-4c3d-990b-135dc07630d3" />
 
-**Cart Screen**
-
-The Cart View provides users with a streamlined interface to review, update, and manage their shopping cart before checkout. It features real-time price updates, persistent local storage, and asynchronous item management for a smooth and reliable experience. Designed as an independent workflow, the Cart View integrates seamlessly with product listings and order history, ensuring efficient performance and robust error handling for both online and offline scenarios.
-
-<img width="338" height="760" alt="image" src="https://github.com/user-attachments/assets/ccb9b252-1002-4c05-937e-0c8a596dbfb0" />
-
-
-<img width="338" height="760" alt="image" src="https://github.com/user-attachments/assets/a7ffabe9-6a4f-4be0-9250-4797210ebeac" />
 
 
 ## Donation Flow Views
