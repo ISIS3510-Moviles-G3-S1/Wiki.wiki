@@ -1001,6 +1001,8 @@ The optimisation eliminates the full blocking wait by running all four sources c
 
 ---
 ## New views implemented
+
+### Flutter
 **AI Outfit Stylist View**
 
 A new dedicated view called AI Outfit Stylist was implemented as part of Sprint 4. This screen provides users with an interactive AI-powered styling experience where they can upload clothing images and receive outfit analysis and fashion recommendations.
@@ -1039,6 +1041,15 @@ Additionally, the view supports responsive UI updates, image previews, and navig
 
 <img width="378" height="784" alt="image" src="https://github.com/user-attachments/assets/4561eb89-3678-4c3d-990b-135dc07630d3" />
 
+**Cart Screen**
+
+The Cart View provides users with a streamlined interface to review, update, and manage their shopping cart before checkout. It features real-time price updates, persistent local storage, and asynchronous item management for a smooth and reliable experience. Designed as an independent workflow, the Cart View integrates seamlessly with product listings and order history, ensuring efficient performance and robust error handling for both online and offline scenarios.
+
+<img width="338" height="760" alt="image" src="https://github.com/user-attachments/assets/ccb9b252-1002-4c05-937e-0c8a596dbfb0" />
+
+
+<img width="338" height="760" alt="image" src="https://github.com/user-attachments/assets/a7ffabe9-6a4f-4be0-9250-4797210ebeac" />
+
 
 ## Donation Flow Views
 
@@ -1064,7 +1075,7 @@ Additionally, the view supports responsive UI updates, image previews, and navig
 <!-- Paste MyDonationsView screenshot below -->
 <img width="368" height="776" alt="MyDonationsView" src="" />
 
-### Flutter
+
 
 **donations_browse_screen**
 
@@ -1133,13 +1144,6 @@ Additionally, the view supports responsive UI updates, image previews, and navig
 <!-- Paste trade_proposal_detail_screen screenshot below -->
 <img width="338" height="760" alt="trade_proposal_detail_screen" src="" />
 
-**Cart icon in top nav bar**
-<img width="738" height="1600" alt="image" src="https://github.com/user-attachments/assets/ccb9b252-1002-4c05-937e-0c8a596dbfb0" />
-
-
-**Cart Screen**
-
-<img width="738" height="1600" alt="image" src="https://github.com/user-attachments/assets/a7ffabe9-6a4f-4be0-9250-4797210ebeac" />
 
 
 ## Ethics Video
