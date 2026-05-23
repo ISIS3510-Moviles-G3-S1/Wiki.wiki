@@ -293,25 +293,17 @@ This strategy improves reliability and accessibility by allowing users to view t
 
 ## 3. Value Proposition
 
-[Introduce UniMarket's positioning in one paragraph: who it serves, what problem it solves, and what makes it defensible against generic marketplaces.]
+UniMarket’s value proposition is centered around creating an intelligent, sustainable, and highly personalized second-hand clothing marketplace specifically designed for university students. The platform combines AI-powered assistance, smart recommendations, offline-first functionality, contextual personalization, analytics-driven optimization, and seamless marketplace interactions to simplify and modernize the process of buying and selling second-hand clothing.
 
-**Features that deliver the value:**
+The implemented features provide value across multiple dimensions of the user experience. AI-powered functionalities such as automatic tag generation, AI-generated item descriptions, AI Photo Quality Analysis, AI Outfit Stylist, AI chatbot stylist, and image-based similarity recommendations reduce friction during listing creation and product discovery while increasing personalization and engagement. Personalized feeds such as the “For You” page and seasonal recommendations leverage user behavior and contextual information to surface more relevant marketplace content automatically. Marketplace-oriented features such as the cart and checkout system, seller reviews and ratings, QR-based secure meetup confirmation, watchlists with price-drop tracking, and smart re-engagement notifications improve trust, usability, and transaction completion rates within the platform.
 
-| Feature | Value delivered |
-|---|---|
-| [Feature] | [Concrete benefit to the user or platform] |
-| [Feature] | [Concrete benefit] |
-| [Feature] | [Concrete benefit] |
+Additionally, UniMarket differentiates itself through strong offline-first and performance-oriented engineering strategies. Features such as offline-aware favorites, offline listing management queues, offline chat outbox synchronization, local order persistence, caching systems, and eventual connectivity synchronization allow the app to remain functional and responsive even under unstable campus connectivity conditions. Concurrency and multithreading strategies, including isolates, task groups, async/await, Future.wait, NSCache, Hive, SQLite, and SwiftData integrations, improve scalability, responsiveness, and user experience while minimizing unnecessary processing and network usage.
 
-**Business questions that validate it:**
+The implemented business questions provide continuous product intelligence and directly support data-driven decision making. Analytics pipelines connected to Firebase Analytics evaluate feature effectiveness, recommendation quality, retention, engagement, transaction conversion, sustainability impact, and long-term business value. For example, the platform measures whether AI-generated recommendations increase product interactions, whether chat initiation predicts completed transactions, whether sustainability progress indicators improve retention, and whether AI Outfit Stylist users demonstrate higher marketplace engagement and 30-day retention rates. These insights allow UniMarket to continuously optimize user experience, recommendation systems, marketplace interactions, and monetization opportunities based on real behavioral data.
 
-| BQ | Insight | Decision it enables |
-|---|---|---|
-| [BQ] | [What the data shows] | [Action the platform takes] |
-| [BQ] | [What the data shows] | [Action the platform takes] |
+From a revenue perspective, UniMarket’s business model combines promoted listings, premium seller visibility, sustainability partnerships, and analytics-driven marketplace intelligence. The platform can generate revenue through featured products, partnerships with sustainable fashion organizations and ESG-focused brands, sponsored campus campaigns, and monetizable sustainability insights derived from clothing reuse patterns, transaction behavior, and environmental impact analytics. Features such as watchlist price-drop analytics, sustainability metrics, and pricing/rating intelligence also create opportunities for external business partnerships and marketplace optimization services.
 
-**Revenue model:**
-[Describe the monetization strategy and how the implemented features or collected data support it: e.g., sustainability data partnerships, premium seller tools, sponsored recommendations.]
+Finally, UniMarket delivers meaningful societal and environmental value by encouraging clothing reuse, reducing textile waste, and promoting sustainable consumption habits among students. By integrating AI assistance, personalization, and sustainability-focused engagement into a modern marketplace experience, UniMarket supports a more circular fashion ecosystem while making second-hand shopping more accessible, efficient, and engaging for young users
 
 ---
 
