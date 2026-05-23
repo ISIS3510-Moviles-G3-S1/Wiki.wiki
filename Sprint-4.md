@@ -1068,8 +1068,14 @@ The Cart View provides users with a streamlined interface to review, update, and
 **Donation and bartering view**
 We introduced native, dedicated views designed for managing community donations and bartering, aligning with our offgrid-first and paritive design patterns. The Donations Browse Screen acts as an offline-capable directory of free campus goods equipped with direct category chips, last-synced captions, and fallback asset loaders. For managing incoming requests, the Donation Claims Inbox groups incoming claims on donated items in real-time, while the My Donations view separates given and claimed items, adding clear "Sending..." labels for pending offline queues. The bartering subsystem is managed by the segmented Trade Proposals Inbox and My Trade Proposals feeds, utilizing color-coded status pills indicating whether a bid is pending, accepted, or withdrawn. Finally, the Trade Proposal Detail Screen shows frozen model snapshots directly from SQLite alongside primary buttons to trigger either QR generating or scanning views, facilitating secure offline face-to-face confirmation as well as online face-to-face meetups.
 
-<img width="1080" height="2400" alt="Screenshot_2026-05-23-02-18-32-577_com unimarket uni_market (1)" src="https://github.com/user-attachments/assets/654ea009-b28a-4bd2-b4ee-62f35ad30a24" />
-
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/654ea009-b28a-4bd2-b4ee-62f35ad30a24"
+    alt="UniMarket Screenshot"
+    width="350"
+    style="max-width: 100%; height: auto;"
+  />
+</p>
 
 
 ## iOS
