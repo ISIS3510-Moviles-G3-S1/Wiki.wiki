@@ -1,5 +1,3 @@
-#Wiki
-
 # Sprint 4 - Final Deliverable
 
 ## 1. Implemented Features
