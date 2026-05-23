@@ -1175,3 +1175,5 @@ The Cart View provides users with a streamlined interface to review, update, and
 
 
 ## Ethics Video
+
+https://youtu.be/UJ_7R9LkQzY
