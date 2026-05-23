@@ -327,9 +327,6 @@ This strategy improves reliability and accessibility by allowing users to view t
 * Do barter-enabled listings generate a higher rate of chat initiation compared to traditional listings?
 > This is a Type 3 business question because it evaluates whether enabling barter as a marketplace option increases meaningful user engagement within the platform. The feature allows sellers to mark products as available for trade, enabling buyers to propose item exchanges instead of only monetary purchases. The analysis compares barter-enabled listings against traditional listings by measuring how often users initiate conversations after viewing a product. To support this analysis, the application tracks events such as listing_viewed, barter_enabled, and chat_started_from_listing. If barter-enabled listings consistently produce higher chat-initiation rates, UniMarket can prioritize exchange-based interactions as a strategy to increase marketplace engagement, negotiation activity, and sustainable item circulation.
 
-* [BQ text]
-> [Type classification and justification.]
-
 ---
 
 ## 3. Value Proposition
@@ -632,7 +629,14 @@ A debounce delay reduced excessive repeated analysis calls while image byte reus
 
 **Profiling — After:**
 
-**[CPU spikes during image analysis decreased and user interactions became more responsive.]**
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/75fba607-ed56-427b-b869-e9c3e46bfdea"
+    alt="Profiling Screenshot"
+    width="900"
+    style="max-width: 100%; height: auto;"
+  />
+</p>
 
 ---
 
